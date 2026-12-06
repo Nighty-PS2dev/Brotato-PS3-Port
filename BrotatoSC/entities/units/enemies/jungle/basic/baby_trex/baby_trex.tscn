@@ -1,0 +1,59 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://entities/units/enemies/enemy.tscn" type="PackedScene" id=1]
+[ext_resource path="res://entities/units/enemies/jungle/basic/baby_trex/baby_trex_stats.tres" type="Resource" id=2]
+[ext_resource path="res://entities/units/enemies/jungle/basic/baby_trex/baby_trex.png" type="Texture" id=3]
+[ext_resource path="res://entities/units/enemies/jungle/basic/baby_trex/baby_trex.gd" type="Script" id=4]
+[ext_resource path="res://entities/units/movement_behaviors/follow_target_movement_behavior.gd" type="Script" id=5]
+[ext_resource path="res://entities/units/enemies/crash_zone/basic/pursuer/sci-fi_code_fail_13.wav" type="AudioStream" id=6]
+[ext_resource path="res://entities/units/enemies/jungle/basic/baby_trex/baby_trex_meca.png" type="Texture" id=7]
+[ext_resource path="res://entities/units/enemies/jungle/basic/baby_trex/baby_trex_mutant.png" type="Texture" id=8]
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 25.0
+
+[node name="Enemy3" instance=ExtResource( 1 )]
+script = ExtResource( 4 )
+stats = ExtResource( 2 )
+flash_shield_mat = null
+aim_shape_path = NodePath("")
+enemy_id = "baby_trex"
+is_flying = false
+evolution_meca = ExtResource( 7 )
+evolution_mutant = ExtResource( 8 )
+_is_mutant = false
+_is_meca = false
+_is_charmed = false
+boost_sound = ExtResource( 6 )
+boost_cooldown = 1.0
+max_boosts = 2
+speed_on_boost = 20
+damage_on_boost = 10
+size_on_boost = 0.1
+change_movement_behavior_after_x_boosts = 2
+bonus_speed_on_change_movement_behavior = 200
+reset_nb_times_boosted_on_hit = false
+max_player_speed_multiplier = 0.95
+
+[node name="Animation" parent="." index="0"]
+position = Vector2( 0, -20 )
+
+[node name="Sprite" parent="Animation" index="0"]
+position = Vector2( 3, -0.1252 )
+texture = ExtResource( 3 )
+
+[node name="Collision" parent="." index="1"]
+shape = SubResource( 2 )
+
+[node name="BoostTimer" type="Timer" parent="." index="11"]
+unique_name_in_owner = true
+autostart = true
+
+[node name="MovementBehaviorOnBoost" type="Node2D" parent="." index="12"]
+unique_name_in_owner = true
+script = ExtResource( 5 )
+
+[connection signal="timeout" from="BoostTimer" to="." method="_on_BoostTimer_timeout"]
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]

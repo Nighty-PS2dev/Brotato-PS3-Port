@@ -1,0 +1,157 @@
+[gd_scene load_steps=13 format=2]
+
+[ext_resource path="res://resources/themes/base_theme.tres" type="Theme" id=1]
+[ext_resource path="res://ui/menus/ingame/upgrades_ui_player_container.tscn" type="PackedScene" id=2]
+[ext_resource path="res://ui/menus/ingame/upgrades_ui.gd" type="Script" id=3]
+[ext_resource path="res://items/consumables/meca_parts/dismantle_weapon.wav" type="AudioStream" id=4]
+[ext_resource path="res://ui/menus/shop/stats_container.tscn" type="PackedScene" id=5]
+[ext_resource path="res://ui/menus/shop/stat_popup.tscn" type="PackedScene" id=6]
+[ext_resource path="res://ui/menus/global/popup_manager.tscn" type="PackedScene" id=7]
+[ext_resource path="res://ui/menus/shop/inventory_container.tscn" type="PackedScene" id=8]
+[ext_resource path="res://ui/menus/shop/item_popup.tscn" type="PackedScene" id=9]
+[ext_resource path="res://resources/sounds/metal_small_movement_03.wav" type="AudioStream" id=10]
+[ext_resource path="res://resources/sounds/metal_small_movement_06.wav" type="AudioStream" id=11]
+[ext_resource path="res://items/consumables/meca_parts/mechanize_weapon.wav" type="AudioStream" id=12]
+
+[node name="UpgradesUI" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+rect_pivot_offset = Vector2( -312, -488 )
+theme = ExtResource( 1 )
+script = ExtResource( 3 )
+combine_sounds = [ ExtResource( 10 ) ]
+recycle_sounds = [ ExtResource( 11 ) ]
+mechanize_weapons_sounds = [ ExtResource( 12 ) ]
+dismantle_weapons_sounds = [ ExtResource( 4 ) ]
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_constants/margin_right = 32
+custom_constants/margin_top = 32
+custom_constants/margin_left = 32
+custom_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+margin_left = 32.0
+margin_top = 32.0
+margin_right = 1899.0
+margin_bottom = 1596.0
+alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+margin_right = 1867.0
+margin_bottom = 1564.0
+custom_constants/separation = 15
+alignment = 1
+
+[node name="WeaponsColumn" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+visible = false
+custom_constants/margin_top = 100
+
+[node name="WeaponsContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/WeaponsColumn" instance=ExtResource( 8 )]
+unique_name_in_owner = true
+margin_top = 100.0
+margin_right = 394.0
+margin_bottom = 387.0
+size_flags_vertical = 0
+set_neighbour_right = true
+display_banned = false
+display_recently_mutated_icon = true
+reserve_column_count = 3
+
+[node name="UpgradesUIPlayerContainer1" parent="MarginContainer/VBoxContainer/HBoxContainer2" instance=ExtResource( 2 )]
+unique_name_in_owner = true
+anchor_right = 0.0
+anchor_bottom = 0.0
+margin_right = 1468.0
+margin_bottom = 1564.0
+rect_min_size = Vector2( 600, 780 )
+
+[node name="UpgradesContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1" index="1"]
+margin_left = 0.0
+margin_top = 117.0
+margin_right = 1468.0
+margin_bottom = 897.0
+
+[node name="ChooseButton" parent="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1/UpgradesContainer/HBoxContainer/UpgradeUI4/MarginContainer/VBoxContainer" index="2"]
+focus_neighbour_right = NodePath("../../../../../../../MarginContainer/StatsContainer/MarginContainer/VBoxContainer2/HBoxContainer/Primary")
+
+[node name="ItemsContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1" index="2"]
+margin_top = 947.0
+margin_right = 1468.0
+margin_bottom = 1447.0
+
+[node name="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1/ItemsContainer" index="0"]
+margin_left = 409.0
+margin_right = 1009.0
+margin_bottom = 500.0
+
+[node name="ItemPanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1/ItemsContainer/VBoxContainer" index="1"]
+margin_left = 114.0
+margin_right = 485.0
+margin_bottom = 163.0
+
+[node name="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1/ItemsContainer/VBoxContainer/ItemPanelContainer" index="0"]
+margin_right = 366.0
+margin_bottom = 35.0
+
+[node name="ItemDescriptionScroll" parent="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1/ItemsContainer/VBoxContainer/ItemPanelContainer/MarginContainer" index="0"]
+margin_right = 346.0
+margin_bottom = 15.0
+
+[node name="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1/ItemsContainer/VBoxContainer" index="2"]
+margin_top = 213.0
+margin_bottom = 500.0
+
+[node name="TakeButton" parent="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1/ItemsContainer/VBoxContainer/HBoxContainer" index="1"]
+focus_neighbour_left = NodePath("../../../../../MarginContainer/StatsContainer/MarginContainer/VBoxContainer2/HBoxContainer/Primary")
+icon_align = 2
+
+[node name="DiscardButton" parent="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1/ItemsContainer/VBoxContainer/HBoxContainer" index="2"]
+focus_neighbour_right = NodePath("../../../../../MarginContainer/StatsContainer/MarginContainer/VBoxContainer2/HBoxContainer/Primary")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+margin_left = 1483.0
+margin_right = 1867.0
+margin_bottom = 1564.0
+custom_constants/margin_top = 100
+
+[node name="StatsContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer" instance=ExtResource( 5 )]
+unique_name_in_owner = true
+margin_top = 100.0
+margin_bottom = 1564.0
+rect_min_size = Vector2( 384, 740 )
+size_flags_vertical = 0
+loop_focus_top = true
+loop_focus_bottom = true
+
+[node name="StatPopup1" parent="." instance=ExtResource( 6 )]
+unique_name_in_owner = true
+visible = false
+margin_left = 32.0
+margin_top = 1029.0
+margin_right = 1888.0
+margin_bottom = 1039.0
+
+[node name="PopupManager" parent="." instance=ExtResource( 7 )]
+
+[node name="BlockBackground" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+modulate = Color( 1, 1, 1, 0.686275 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0, 0, 0, 1 )
+
+[node name="ItemPopup" parent="." instance=ExtResource( 9 )]
+unique_name_in_owner = true
+visible = false
+buttons_enabled = true
+
+[editable path="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1"]
+[editable path="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1/UpgradesContainer/HBoxContainer/UpgradeUI"]
+[editable path="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1/UpgradesContainer/HBoxContainer/UpgradeUI2"]
+[editable path="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1/UpgradesContainer/HBoxContainer/UpgradeUI3"]
+[editable path="MarginContainer/VBoxContainer/HBoxContainer2/UpgradesUIPlayerContainer1/UpgradesContainer/HBoxContainer/UpgradeUI4"]

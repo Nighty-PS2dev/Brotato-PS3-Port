@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/stegosaurus.mp3-04a3e2f58681ec819709acf92e525f01.mp3str"
+
+[deps]
+
+source_file="res://kinematics_lab/stegosaurus.mp3"
+dest_files=[ "res://.import/stegosaurus.mp3-04a3e2f58681ec819709acf92e525f01.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

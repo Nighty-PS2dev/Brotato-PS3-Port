@@ -1,0 +1,23 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/gun_machinegun_auto_heavy_shot_04.wav-3cf21bf35035ceaff39b348759b07fae.sample"
+
+[deps]
+
+source_file="res://weapons/ranged/machinegun/gun_machinegun_auto_heavy_shot_04.wav"
+dest_files=[ "res://.import/gun_machinegun_auto_heavy_shot_04.wav-3cf21bf35035ceaff39b348759b07fae.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

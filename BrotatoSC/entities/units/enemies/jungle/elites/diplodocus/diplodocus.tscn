@@ -1,0 +1,107 @@
+[gd_scene load_steps=14 format=2]
+
+[ext_resource path="res://entities/units/enemies/bosses/boss.tscn" type="PackedScene" id=1]
+[ext_resource path="res://entities/units/enemies/jungle/elites/diplodocus/diplodocus_stats.tres" type="Resource" id=2]
+[ext_resource path="res://entities/units/enemies/jungle/elites/diplodocus/diplodocus.png" type="Texture" id=3]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/spawning_attack_behavior.gd" type="Script" id=4]
+[ext_resource path="res://entities/units/enemies/bosses/boss_state.tscn" type="PackedScene" id=5]
+[ext_resource path="res://entities/units/enemies/jungle/elites/diplodocus/diplodocus_mutant.png" type="Texture" id=6]
+[ext_resource path="res://entities/units/enemies/jungle/elites/diplodocus/diplodocus_meca.png" type="Texture" id=7]
+[ext_resource path="res://entities/units/enemies/jungle/basic/alamosaurus/alamosaurus.tscn" type="PackedScene" id=8]
+[ext_resource path="res://projectiles/slash/slash_projectile.tscn" type="PackedScene" id=9]
+[ext_resource path="res://entities/units/enemies/jungle/elites/diplodocus/diplodocus.gd" type="Script" id=10]
+
+[sub_resource type="CircleShape2D" id=1]
+radius = 56.5685
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 32.0
+
+[sub_resource type="CircleShape2D" id=3]
+radius = 40.7922
+
+[node name="Boss3" instance=ExtResource( 1 )]
+script = ExtResource( 10 )
+can_be_boosted = false
+crit_sounds = [  ]
+hurt_sounds = [  ]
+burn_sounds = [  ]
+dodge_sounds = [  ]
+stats = ExtResource( 2 )
+flash_shield_mat = null
+aim_shape_path = NodePath("")
+enemy_id = "diplodocus"
+is_flying = false
+evolution_meca = ExtResource( 7 )
+evolution_mutant = ExtResource( 6 )
+_is_mutant = false
+_is_meca = false
+_is_charmed = false
+use_fullscreen_lifebar = false
+fullscreen_boss_name = ""
+
+[node name="Sprite" parent="Animation" index="0"]
+position = Vector2( -24, -88.1252 )
+texture = ExtResource( 3 )
+
+[node name="Collision" parent="." index="1"]
+position = Vector2( 0, -32 )
+shape = SubResource( 1 )
+
+[node name="Collision" parent="Hurtbox" index="0"]
+position = Vector2( 0, 0 )
+shape = SubResource( 2 )
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 0, -16 )
+shape = SubResource( 3 )
+
+[node name="AttackBehavior" parent="." index="7"]
+script = ExtResource( 4 )
+__meta__ = {
+"_editor_description_": ""
+}
+enemy_to_spawn = ExtResource( 8 )
+cooldown = 165.0
+max_cd_randomization = 0
+attack_anim_speed = 1.0
+nb_to_spawn = 1
+spawn_random_pos_area = -1
+spawn_at_random_pos = false
+spawn_at_player_range = false
+spawn_at_player_radius = -1
+spawn_in_radius_around_unit = 200
+max_nb_of_spawns = 999
+
+[node name="State1" parent="States" index="0" instance=ExtResource( 5 )]
+hp_start = 0.5
+timer_start = 25.0
+
+[node name="AttackBehavior" parent="States/State1" index="1"]
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 9 )
+projectile_speed = 800
+cooldown = 10.0
+initial_cooldown = 45
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 2
+long_cooldown = 120
+damage_increase_each_wave = 1.15
+max_range = 1500
+attack_anim_speed = 2.0
+number_projectiles = 8
+projectile_spread = 0.3
+projectile_spawn_spread = 100
+shoot_in_unit_direction = true
+
+[node name="LifeBar" parent="." index="12"]
+margin_top = -300.0
+margin_bottom = -284.0
+
+[connection signal="wanted_to_spawn_an_enemy" from="AttackBehavior" to="." method="_on_AttackBehavior_wanted_to_spawn_an_enemy"]
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]
+[editable path="States/State1"]

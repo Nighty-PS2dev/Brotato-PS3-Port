@@ -1,0 +1,358 @@
+[gd_scene load_steps=30 format=2]
+
+[ext_resource path="res://entities/units/enemies/bosses/boss.tscn" type="PackedScene" id=1]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/tyrannosaurus/tyranosaurus_stats.tres" type="Resource" id=2]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/tyrannosaurus/tyrannosaurus_rex.png" type="Texture" id=3]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/tyrannosaurus/tyranosaurus_pivots.tscn" type="PackedScene" id=4]
+[ext_resource path="res://entities/units/enemies/bosses/boss_state.tscn" type="PackedScene" id=5]
+[ext_resource path="res://projectiles/laser_enemy/enemy_laser.tscn" type="PackedScene" id=6]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/shooting_attack_behavior.gd" type="Script" id=7]
+[ext_resource path="res://projectiles/laser_enemy/enemy_laser_follow.tscn" type="PackedScene" id=8]
+[ext_resource path="res://projectiles/acid_projectile/acid_projectile.tscn" type="PackedScene" id=9]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/tyrannosaurus/tyranosaurus.gd" type="Script" id=10]
+[ext_resource path="res://projectiles/slash/slash_projectile.tscn" type="PackedScene" id=11]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/tyrannosaurus/tyrannosaurus_rex_mutant.png" type="Texture" id=12]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/tyrannosaurus/tyrannosaurus_rex_mecha.png" type="Texture" id=13]
+[ext_resource path="res://projectiles/slash/slash_projectile_2.tscn" type="PackedScene" id=14]
+[ext_resource path="res://entities/units/movement_behaviors/detect_evolution_attack_behavior.gd" type="Script" id=15]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/tyrannosaurus/tyrannosaurus_rex_mouth_closed.png" type="Texture" id=16]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/tyrannosaurus/tyrannosaurus_rex_mutant_closed.png" type="Texture" id=17]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/tyrannosaurus/tyrannosaurus_rex_mecha_mouth_closed.png" type="Texture" id=18]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/tyrannosaurus/TRexAnimationPlayer.gd" type="Script" id=19]
+
+[sub_resource type="CircleShape2D" id=1]
+radius = 104.389
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 76.0592
+
+[sub_resource type="CircleShape2D" id=3]
+radius = 75.1066
+
+[sub_resource type="Animation" id=4]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 3 ) ]
+}
+
+[sub_resource type="Animation" id=5]
+resource_name = "closed_mouth_mecha"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 1.5 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 18 ) ]
+}
+
+[sub_resource type="Animation" id=6]
+resource_name = "closed_mouth_mutant"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 1.5 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 17 ) ]
+}
+
+[sub_resource type="Animation" id=7]
+resource_name = "closed_mouth_normal"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 1.5 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 16 ) ]
+}
+
+[sub_resource type="Animation" id=8]
+resource_name = "open_mouth_mecha"
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 13 ) ]
+}
+
+[sub_resource type="Animation" id=9]
+resource_name = "open_mouth_mutant"
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 12 ) ]
+}
+
+[sub_resource type="Animation" id=10]
+resource_name = "open_mouth_normal"
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 3 ) ]
+}
+
+[node name="Boss" instance=ExtResource( 1 )]
+script = ExtResource( 10 )
+can_be_boosted = false
+stats = ExtResource( 2 )
+mirror_sprite_with_movement = false
+flash_shield_mat = null
+aim_shape_path = NodePath("")
+flash_duration = 0.1
+shield_flash_duration = 0.05
+enemy_id = "tyranosaurus"
+is_flying = false
+evolution_meca = ExtResource( 13 )
+evolution_mutant = ExtResource( 12 )
+_is_mutant = false
+_is_meca = false
+_is_charmed = false
+is_elite = false
+use_fullscreen_lifebar = false
+fullscreen_boss_name = ""
+pivots_scene = ExtResource( 4 )
+
+[node name="Animation" parent="." index="0"]
+position = Vector2( 0, -23.9977 )
+
+[node name="Sprite" parent="Animation" index="0"]
+position = Vector2( 2, -127.002 )
+texture = ExtResource( 3 )
+
+[node name="Collision" parent="." index="1"]
+position = Vector2( 0, -77 )
+shape = SubResource( 1 )
+
+[node name="Collision" parent="Hurtbox" index="0"]
+position = Vector2( 0, -44 )
+shape = SubResource( 2 )
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 0, -60 )
+shape = SubResource( 3 )
+
+[node name="AttackBehavior" parent="." index="7"]
+script = ExtResource( 15 )
+
+[node name="AttackBehaviorNormal" type="Node2D" parent="AttackBehavior" index="0"]
+position = Vector2( 85, -221 )
+script = ExtResource( 7 )
+projectile_scene = ExtResource( 6 )
+projectile_speed = 0
+cooldown = 5.0
+initial_cooldown = 60
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 3
+long_cooldown = 300
+damage_increase_each_wave = 1.15
+max_range = 99999
+attack_anim_speed = 2.0
+base_direction_randomization = 0.1
+use_transform_offset = true
+move_locked = true
+autoturn_on_shoot = true
+recovery_cooldown = 80
+
+[node name="AttackBehaviorMeca" type="Node2D" parent="AttackBehavior" index="1"]
+position = Vector2( 85, -221 )
+script = ExtResource( 7 )
+projectile_scene = ExtResource( 6 )
+projectile_speed = 0
+cooldown = 5.0
+initial_cooldown = 60
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 3
+long_cooldown = 300
+damage_increase_each_wave = 1.15
+max_range = 99999
+attack_anim_speed = 2.0
+base_direction_randomization = 0.1
+use_transform_offset = true
+move_locked = true
+autoturn_on_shoot = true
+recovery_cooldown = 80
+
+[node name="AttackBehaviorMutant" type="Node2D" parent="AttackBehavior" index="2"]
+position = Vector2( 85, -221 )
+script = ExtResource( 7 )
+projectile_scene = ExtResource( 9 )
+projectile_speed = 750
+speed_change_after_each_projectile = 150
+cooldown = 3.0
+initial_cooldown = 40
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 3
+long_cooldown = 300
+damage_increase_each_wave = 1.15
+max_range = 99999
+attack_anim_speed = 4.0
+base_direction_randomization = 0.2
+number_projectiles = 3
+projectile_spawn_spread = 75
+use_transform_offset = true
+move_locked = true
+autoturn_on_shoot = true
+recovery_cooldown = 80
+
+[node name="ShootOnChangePhaseBehavior" type="Node2D" parent="." index="8"]
+script = ExtResource( 7 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 14 )
+projectile_speed = 200
+cooldown = 40.0
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 3
+long_cooldown = 250
+damage_increase_each_wave = 1.15
+max_range = 1000
+attack_anim_speed = 2.0
+number_projectiles = 2
+projectile_spread = 0.6
+constant_spread = true
+delete_projectile_on_death = true
+autoturn_on_shoot = true
+
+[node name="ShootOnChangePhaseBehavior2" type="Node2D" parent="." index="9"]
+script = ExtResource( 7 )
+projectile_scene = ExtResource( 11 )
+projectile_speed = 350
+cooldown = 40.0
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 3
+long_cooldown = 250
+damage_increase_each_wave = 1.15
+max_range = 1000
+attack_anim_speed = 2.0
+number_projectiles = 4
+projectile_spread = 2.4
+specific_degrees_spawns = [ 30, 0, 60, 80, 15, 25 ]
+constant_spread = true
+delete_projectile_on_death = true
+parallel_slashes = true
+parallel_spacing = 150.0
+parallel_angle_offset = 0.9
+scale_projectiles_with_count = true
+min_projectile_scale = 0.75
+forward_spawn_offset = 300.0
+autoturn_on_shoot = true
+
+[node name="ShootOnChargeLastPhaseBehavior" type="Node2D" parent="." index="10"]
+position = Vector2( 85, -221 )
+script = ExtResource( 7 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 8 )
+projectile_speed = 0
+cooldown = 5.0
+initial_cooldown = 60
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 3
+long_cooldown = 250
+damage_increase_each_wave = 1.15
+max_range = 99999
+attack_anim_speed = 2.0
+base_direction_randomization = 0.5
+use_transform_offset = true
+move_locked = true
+autoturn_on_shoot = true
+recovery_cooldown = 40
+
+[node name="BurningParticles" parent="." index="12"]
+position = Vector2( 0, -81 )
+scale = Vector2( 2.15129, 2.15129 )
+
+[node name="State1" parent="States" index="0" instance=ExtResource( 5 )]
+hp_start = 0.7
+timer_start = 15.0
+
+[node name="AttackBehavior" parent="States/State1" index="1"]
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 11 )
+projectile_speed = 50
+cooldown = 100.0
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 1
+long_cooldown = 99999
+damage_increase_each_wave = 1.15
+max_range = 1000
+number_projectiles = 2
+projectile_spread = 0.9
+spawn_projectiles_on_target = true
+specific_degrees_spawns = [ 30, 0, 60, 80, 15, 25 ]
+
+[node name="LifeBar" parent="." index="15"]
+margin_top = -351.0
+margin_bottom = -335.0
+
+[node name="TRexAnimationPlayer" type="AnimationPlayer" parent="." index="17"]
+unique_name_in_owner = true
+anims/RESET = SubResource( 4 )
+anims/closed_mouth_mecha = SubResource( 5 )
+anims/closed_mouth_mutant = SubResource( 6 )
+anims/closed_mouth_normal = SubResource( 7 )
+anims/open_mouth_mecha = SubResource( 8 )
+anims/open_mouth_mutant = SubResource( 9 )
+anims/open_mouth_normal = SubResource( 10 )
+script = ExtResource( 19 )
+
+[connection signal="finished_shooting" from="AttackBehavior/AttackBehaviorNormal" to="TRexAnimationPlayer" method="_anim_closed_mouth_normal"]
+[connection signal="shot" from="AttackBehavior/AttackBehaviorNormal" to="TRexAnimationPlayer" method="_anim_open_mouth_normal"]
+[connection signal="finished_shooting" from="AttackBehavior/AttackBehaviorMeca" to="TRexAnimationPlayer" method="_anim_closed_mouth_mecha"]
+[connection signal="shot" from="AttackBehavior/AttackBehaviorMeca" to="TRexAnimationPlayer" method="_anim_open_mouth_mecha"]
+[connection signal="finished_shooting" from="AttackBehavior/AttackBehaviorMutant" to="TRexAnimationPlayer" method="_anim_closed_mouth_mutant"]
+[connection signal="shot" from="AttackBehavior/AttackBehaviorMutant" to="TRexAnimationPlayer" method="_anim_open_mouth_mutant"]
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]
+[editable path="States/State1"]

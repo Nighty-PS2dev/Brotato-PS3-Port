@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Adonai - Chant.mp3-9175e6bc1404b4af373b045623216927.mp3str"
+
+[deps]
+
+source_file="res://resources/music/streamer_mode/Adonai - Chant.mp3"
+dest_files=[ "res://.import/Adonai - Chant.mp3-9175e6bc1404b4af373b045623216927.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

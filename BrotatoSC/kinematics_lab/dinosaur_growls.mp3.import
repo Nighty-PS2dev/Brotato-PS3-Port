@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/dinosaur_growls.mp3-59993d3fa019961e232f53acd8f32b28.mp3str"
+
+[deps]
+
+source_file="res://kinematics_lab/dinosaur_growls.mp3"
+dest_files=[ "res://.import/dinosaur_growls.mp3-59993d3fa019961e232f53acd8f32b28.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

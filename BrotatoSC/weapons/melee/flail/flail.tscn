@@ -1,0 +1,283 @@
+[gd_scene load_steps=25 format=2]
+
+[ext_resource path="res://weapons/weapon.tscn" type="PackedScene" id=1]
+[ext_resource path="res://weapons/melee/flail/flail.gd" type="Script" id=2]
+[ext_resource path="res://weapons/shooting_behaviors/animated_hitbox_shooting_behavior.gd" type="Script" id=3]
+[ext_resource path="res://weapons/melee/flail/flail_animation_0.png" type="Texture" id=4]
+[ext_resource path="res://weapons/melee/flail/flail_animation_2.png" type="Texture" id=5]
+[ext_resource path="res://resources/shaders/outline.gdshader" type="Shader" id=6]
+[ext_resource path="res://weapons/melee/flail/flail_impact_scale.png" type="Texture" id=7]
+[ext_resource path="res://weapons/melee/flail/flail_impact_tail.png" type="Texture" id=8]
+[ext_resource path="res://weapons/melee/flail/flail_animation_4.png" type="Texture" id=9]
+[ext_resource path="res://weapons/melee/flail/flail_animation_1.png" type="Texture" id=10]
+[ext_resource path="res://weapons/melee/flail/flail_animation_3.png" type="Texture" id=11]
+[ext_resource path="res://weapons/melee/flail/flail.png" type="Texture" id=12]
+[ext_resource path="res://entities/units/unit/crit_sounds/bullet_impact_metal_light_01.wav" type="AudioStream" id=13]
+[ext_resource path="res://entities/units/unit/crit_sounds/bullet_impact_metal_light_02.wav" type="AudioStream" id=14]
+[ext_resource path="res://entities/units/unit/crit_sounds/bullet_impact_metal_light_03.wav" type="AudioStream" id=15]
+[ext_resource path="res://entities/units/unit/crit_sounds/bullet_impact_metal_light_05.wav" type="AudioStream" id=16]
+[ext_resource path="res://particles/sprites/particle_29.png" type="Texture" id=19]
+[ext_resource path="res://particles/sprites/particle_9.png" type="Texture" id=20]
+
+[sub_resource type="ShaderMaterial" id=5]
+resource_local_to_scene = true
+shader = ExtResource( 6 )
+shader_param/width = 2.0
+shader_param/alpha = 1.0
+shader_param/desaturation = 0.0
+shader_param/texture_size = Vector2( 0, 0 )
+shader_param/outline_color_0 = Color( 0, 0, 0, 0 )
+shader_param/outline_color_1 = Color( 0, 0, 0, 0 )
+shader_param/outline_color_2 = Color( 0, 0, 0, 0 )
+shader_param/outline_color_3 = Color( 0, 0, 0, 0 )
+
+[sub_resource type="RectangleShape2D" id=6]
+extents = Vector2( 136.564, 18 )
+
+[sub_resource type="CircleShape2D" id=2]
+resource_local_to_scene = true
+radius = 72.4431
+
+[sub_resource type="Animation" id=3]
+resource_name = "RESET"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite/Hitbox/Lash:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Tail:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Sprite:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 12 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Sprite:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 46, 0 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Sprite:rotation_degrees")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.0 ]
+}
+
+[sub_resource type="Animation" id=4]
+resource_name = "lash"
+length = 0.32
+step = 0.01
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite/Hitbox/Lash:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.16, 0.2133 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ false, true, false ]
+}
+tracks/1/type = "method"
+tracks/1/path = NodePath("ShootingBehavior")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0.16, 0.2133 ),
+"transitions": PoolRealArray( 1, 1 ),
+"values": [ {
+"args": [  ],
+"method": "open_hitbox"
+}, {
+"args": [  ],
+"method": "close_hitbox"
+} ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Tail:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.16, 0.2133 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ false, true, false ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Sprite:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.0533, 0.1067, 0.16, 0.2133, 0.2667, 0.32 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ ExtResource( 12 ), ExtResource( 4 ), ExtResource( 10 ), ExtResource( 5 ), ExtResource( 11 ), ExtResource( 9 ), ExtResource( 12 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Sprite:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.0533, 0.1333, 0.16, 0.2133, 0.2667, 0.32 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 46, 0 ), Vector2( 14.6397, 0 ), Vector2( 13.885, 0 ), Vector2( 46, 0 ), Vector2( 46, 0 ), Vector2( 3.985, 0 ), Vector2( 46, 0 ) ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Sprite:rotation_degrees")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.0533, 0.1333, 0.16, 0.2133, 0.2667, 0.32 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 0.0, -16.0146, -16.4, 0.0, 0.0, 15.0, 0.0 ]
+}
+
+[sub_resource type="CanvasItemMaterial" id=7]
+blend_mode = 1
+
+[node name="Flail" instance=ExtResource( 1 )]
+script = ExtResource( 2 )
+custom_hit_sounds = [ ExtResource( 13 ), ExtResource( 14 ), ExtResource( 15 ), ExtResource( 16 ) ]
+outline_shader_mat = SubResource( 5 )
+
+[node name="Sprite" parent="." index="0"]
+position = Vector2( 46, 0 )
+texture = ExtResource( 12 )
+offset = Vector2( 40, 0 )
+
+[node name="Hitbox" parent="Sprite" index="0"]
+position = Vector2( -12, 0 )
+scale = Vector2( 1, 1.704 )
+
+[node name="Collision" parent="Sprite/Hitbox" index="0"]
+position = Vector2( 136.564, 0 )
+shape = SubResource( 6 )
+
+[node name="Lash" type="Sprite" parent="Sprite/Hitbox" index="1"]
+visible = false
+position = Vector2( 26.3673, 0.145664 )
+scale = Vector2( 0.5, 0.339 )
+texture = ExtResource( 7 )
+
+[node name="Lash" type="Sprite" parent="Sprite/Hitbox/Lash" index="0"]
+position = Vector2( 85.9999, -0.1294 )
+texture = ExtResource( 7 )
+
+[node name="Lash2" type="Sprite" parent="Sprite/Hitbox/Lash" index="1"]
+position = Vector2( 172, -0.24308 )
+texture = ExtResource( 7 )
+
+[node name="Lash3" type="Sprite" parent="Sprite/Hitbox/Lash" index="2"]
+position = Vector2( 256, -0.354115 )
+texture = ExtResource( 7 )
+
+[node name="Lash4" type="Sprite" parent="Sprite/Hitbox/Lash" index="3"]
+position = Vector2( 342, -0.467795 )
+texture = ExtResource( 7 )
+
+[node name="Lash5" type="Sprite" parent="Sprite/Hitbox/Lash" index="4"]
+position = Vector2( 428, -0.581474 )
+texture = ExtResource( 7 )
+
+[node name="Tailposition" type="Position2D" parent="Sprite/Hitbox/Lash" index="5"]
+unique_name_in_owner = true
+position = Vector2( 470.022, 1.9997 )
+
+[node name="Muzzle" parent="Sprite" index="1"]
+position = Vector2( 54, 0 )
+
+[node name="Attach" parent="Sprite" index="2"]
+position = Vector2( -1, 0 )
+
+[node name="CollisionShape2D" parent="Range" index="0"]
+shape = SubResource( 2 )
+
+[node name="ShootingBehavior" parent="." index="4"]
+script = ExtResource( 3 )
+animation_name = "lash"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="5"]
+playback_process_mode = 0
+anims/RESET = SubResource( 3 )
+anims/lash = SubResource( 4 )
+
+[node name="Tail" type="Node2D" parent="." index="6"]
+unique_name_in_owner = true
+visible = false
+position = Vector2( 295, 2 )
+
+[node name="fx_back" type="Sprite" parent="Tail" index="0"]
+modulate = Color( 0.407843, 0.360784, 0.227451, 1 )
+material = SubResource( 7 )
+position = Vector2( 35, -7 )
+scale = Vector2( 2.484, 2.484 )
+texture = ExtResource( 20 )
+offset = Vector2( 1.40063, 0.683663 )
+
+[node name="WhipImpactTail" type="Sprite" parent="Tail" index="1"]
+position = Vector2( 1.75, -3 )
+texture = ExtResource( 8 )
+offset = Vector2( 30.25, -2 )
+
+[node name="fx" type="Sprite" parent="Tail" index="2"]
+modulate = Color( 0.294118, 0.298039, 0.215686, 1 )
+material = SubResource( 7 )
+position = Vector2( 35.6192, -5.12692 )
+rotation = 0.837758
+scale = Vector2( 2.811, 2.811 )
+texture = ExtResource( 19 )
+offset = Vector2( 2.35142, -2.3141 )
+
+[editable path="Sprite/Hitbox"]

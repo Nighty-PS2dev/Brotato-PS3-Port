@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://items/all/00_base_game/sifds_relic/sifds_relic_effect_1.tres" type="Resource" id=1]
+[ext_resource path="res://items/all/00_base_game/sifds_relic/sifds_relic_effect_0.tres" type="Resource" id=2]
+[ext_resource path="res://items/all/00_base_game/sifds_relic/sifds_relic_appearance.tres" type="Resource" id=3]
+[ext_resource path="res://items/all/00_base_game/sifds_relic/sifds_relic_icon.png" type="Texture" id=4]
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=5]
+
+[resource]
+script = ExtResource( 5 )
+my_id = "item_sifds_relic"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 4 )
+name = "ITEM_SIFDS_RELIC"
+tier = 3
+value = 100
+effects = [ ExtResource( 2 ), ExtResource( 1 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+max_nb = 1
+item_appearances = [ ExtResource( 3 ) ]
+tags = [ "pickup", "stat_armor" ]
+minimum_difficulty = 0

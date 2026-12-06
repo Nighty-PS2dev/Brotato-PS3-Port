@@ -1,0 +1,19 @@
+[remap]
+
+importer="texture_atlas"
+type="Texture"
+path="res://.import/hhd_sp_body.png-762920fca7b62788d81d83219a64d8b1.res"
+group_file="res://entities/units/pet/hungry_hungry_dinosaur/hungry_hungry_dinosaur.png"
+valid=true
+[deps]
+
+
+source_file="res://entities/units/pet/hungry_hungry_dinosaur/hhd_sp_body.png"
+dest_files=[ "res://.import/hhd_sp_body.png-762920fca7b62788d81d83219a64d8b1.res" ]
+
+[params]
+
+atlas_file="res://entities/units/pet/hungry_hungry_dinosaur/hungry_hungry_dinosaur.png"
+import_mode=0
+crop_to_region=false
+trim_alpha_border_from_region=true

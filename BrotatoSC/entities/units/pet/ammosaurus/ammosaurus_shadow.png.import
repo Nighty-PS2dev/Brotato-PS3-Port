@@ -1,0 +1,19 @@
+[remap]
+
+importer="texture_atlas"
+type="Texture"
+path="res://.import/ammosaurus_shadow.png-3a9d52124b572068d35aec6467015d53.res"
+group_file="res://entities/units/pet/ammosaurus/ammosaurus.png"
+valid=true
+[deps]
+
+
+source_file="res://entities/units/pet/ammosaurus/ammosaurus_shadow.png"
+dest_files=[ "res://.import/ammosaurus_shadow.png-3a9d52124b572068d35aec6467015d53.res" ]
+
+[params]
+
+atlas_file="res://entities/units/pet/ammosaurus/ammosaurus.png"
+import_mode=0
+crop_to_region=false
+trim_alpha_border_from_region=true

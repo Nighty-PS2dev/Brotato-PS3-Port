@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://zones/generation_elements/random_entities_generation.gd" type="Script" id=1]
+[ext_resource path="res://zones/zone_3_jungle/structures/ferns/fern_alien.tscn" type="PackedScene" id=2]
+
+[resource]
+script = ExtResource( 1 )
+density = 0.1
+grid_generation = Vector2( 32, 32 )
+random_offset = Vector2( 15, 15 )
+can_ride_border = true
+spawn_on_ground = false
+scene_to_instance = ExtResource( 2 )

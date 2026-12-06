@@ -1,0 +1,29 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://entities/units/enemies/enemy.tscn" type="PackedScene" id=1]
+[ext_resource path="res://entities/units/enemies/jungle/basic/baby_triceratops/baby_triceratops_stats.tres" type="Resource" id=2]
+[ext_resource path="res://entities/units/enemies/jungle/basic/baby_triceratops/baby_triceratops.png" type="Texture" id=3]
+[ext_resource path="res://entities/units/enemies/jungle/basic/baby_triceratops/baby_triceratops_mutant.png" type="Texture" id=4]
+[ext_resource path="res://entities/units/enemies/jungle/basic/baby_triceratops/baby_triceratops_mecha.png" type="Texture" id=5]
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 22.0
+
+[node name="Enemy" instance=ExtResource( 1 )]
+stats = ExtResource( 2 )
+flash_shield_mat = null
+enemy_id = "baby_triceratops"
+to_be_removed_in_priority = true
+evolution_meca = ExtResource( 5 )
+evolution_mutant = ExtResource( 4 )
+_is_mutant = false
+_is_meca = false
+
+[node name="Sprite" parent="Animation" index="0"]
+texture = ExtResource( 3 )
+
+[node name="Collision" parent="." index="1"]
+shape = SubResource( 2 )
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]

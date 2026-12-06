@@ -1,0 +1,31 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
+[ext_resource path="res://items/sets/medical/medical_set_data.tres" type="Resource" id=2]
+[ext_resource path="res://weapons/melee/meat_tenderizer/4/meat_tenderizer_4_stats.tres" type="Resource" id=3]
+[ext_resource path="res://items/sets/blunt/blunt_set_data.tres" type="Resource" id=5]
+[ext_resource path="res://weapons/melee/meat_tenderizer/meat_tenderizer_icon.png" type="Texture" id=6]
+[ext_resource path="res://weapons/melee/meat_tenderizer/meat_tenderizer.tscn" type="PackedScene" id=7]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "weapon_meat_tenderizer_4"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 6 )
+name = "WEAPON_MEAT_TENDERIZER"
+tier = 3
+value = 149
+effects = [  ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+weapon_id = "weapon_meat_tenderizer"
+type = 0
+sets = [ ExtResource( 5 ), ExtResource( 2 ) ]
+scene = ExtResource( 7 )
+stats = ExtResource( 3 )

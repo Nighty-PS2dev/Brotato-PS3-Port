@@ -1,0 +1,41 @@
+[gd_resource type="Resource" load_steps=18 format=2]
+
+[ext_resource path="res://zones/generation_elements/sprite_with_random_parameters.gd" type="Script" id=1]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/fern_5.PNG" type="Texture" id=2]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/fern_1.PNG" type="Texture" id=3]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/fern_3.PNG" type="Texture" id=4]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/fern_alien_1.PNG" type="Texture" id=5]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/fern_8.PNG" type="Texture" id=6]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/fern_6.PNG" type="Texture" id=7]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/fern_7.PNG" type="Texture" id=8]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/fern_2.PNG" type="Texture" id=9]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/fern_alien_2.PNG" type="Texture" id=10]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/fern_alien_4.PNG" type="Texture" id=11]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/fern_4.PNG" type="Texture" id=12]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/fern_alien_3.PNG" type="Texture" id=13]
+[ext_resource path="res://visual_effects/shader_noise_displacement.tres" type="Shader" id=18]
+
+[sub_resource type="Gradient" id=5]
+
+[sub_resource type="GradientTexture2D" id=6]
+gradient = SubResource( 5 )
+fill_from = Vector2( 1, 0.852083 )
+
+[sub_resource type="ShaderMaterial" id=4]
+resource_local_to_scene = true
+shader = ExtResource( 18 )
+shader_param/wave_speed = 0.693
+shader_param/wave_size = 2.102
+shader_param/wave_strenght = 0.092
+shader_param/Mask = SubResource( 6 )
+
+[resource]
+script = ExtResource( 1 )
+all_sprites = [ ExtResource( 3 ), ExtResource( 9 ), ExtResource( 4 ), ExtResource( 12 ), ExtResource( 2 ), ExtResource( 7 ), ExtResource( 8 ), ExtResource( 6 ), ExtResource( 5 ), ExtResource( 10 ), ExtResource( 13 ), ExtResource( 11 ) ]
+can_be_flip_horizontally = true
+can_be_flip_vertically = false
+custom_material = SubResource( 4 )
+modulate_color = Color( 0.333333, 0.470588, 0.431373, 1 )
+pivot = Vector2( 0.5, 0.75 )
+noise_material_random_wave_size = 0.002
+noise_material_random_wave_speed = 0.002

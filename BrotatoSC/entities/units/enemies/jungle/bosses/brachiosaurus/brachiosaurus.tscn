@@ -1,0 +1,584 @@
+[gd_scene load_steps=40 format=2]
+
+[ext_resource path="res://entities/units/enemies/bosses/boss.tscn" type="PackedScene" id=1]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_head.png" type="Texture" id=2]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_foot/brachiosaurus_foot.tscn" type="PackedScene" id=3]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus.gd" type="Script" id=4]
+[ext_resource path="res://entities/units/enemies/bosses/boss_state.tscn" type="PackedScene" id=5]
+[ext_resource path="res://projectiles/laser_enemy/enemy_laser_infinite.tscn" type="PackedScene" id=6]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/shooting_attack_behavior.gd" type="Script" id=7]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_pivots.tscn" type="PackedScene" id=8]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/spawning_attack_behavior.gd" type="Script" id=9]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_stats.tres" type="Resource" id=10]
+[ext_resource path="res://entities/units/movement_behaviors/stay_edges_of_map_movement_behavior.gd" type="Script" id=11]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_head_mutant.png" type="Texture" id=12]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_head_meca.png" type="Texture" id=13]
+[ext_resource path="res://entities/units/movement_behaviors/detect_evolution_attack_behavior.gd" type="Script" id=14]
+[ext_resource path="res://projectiles/acid_projectile/acid_projectile.tscn" type="PackedScene" id=15]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/BrachiosaurusAnimationPlayer.gd" type="Script" id=16]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_head_closed.png" type="Texture" id=17]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_head_meca_closed.png" type="Texture" id=18]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_head_mutant_closed.png" type="Texture" id=19]
+[ext_resource path="res://particles/sprites/particle_1.png" type="Texture" id=20]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_attack_01.wav" type="AudioStream" id=21]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_attack_00.wav" type="AudioStream" id=22]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_attack_02.wav" type="AudioStream" id=23]
+[ext_resource path="res://projectiles/laser_enemy/enemy_laser_follow.tscn" type="PackedScene" id=24]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_shoot_00.wav" type="AudioStream" id=25]
+
+[sub_resource type="Curve" id=13]
+_data = [ Vector2( 0, 1 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), 0.0, 0.0, 0, 0 ]
+
+[sub_resource type="Gradient" id=14]
+offsets = PoolRealArray( 0, 0.0769231, 1 )
+colors = PoolColorArray( 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0 )
+
+[sub_resource type="Gradient" id=15]
+offsets = PoolRealArray( 0, 0.371237, 1 )
+colors = PoolColorArray( 0, 0, 0, 1, 0.371237, 0.371237, 0.371237, 1, 0.463867, 0.463867, 0.463867, 1 )
+
+[sub_resource type="CapsuleShape2D" id=3]
+radius = 60.0
+height = 440.0
+
+[sub_resource type="CapsuleShape2D" id=16]
+radius = 60.0
+height = 440.0
+
+[sub_resource type="CapsuleShape2D" id=4]
+radius = 50.0
+height = 337.44
+
+[sub_resource type="Animation" id=5]
+resource_name = "death_boss"
+length = 2.0
+step = 0.025
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.5, 0.6, 0.775 ),
+"transitions": PoolRealArray( 1, 0.297302, 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ), Color( 0.34902, 0.34902, 0.34902, 1 ), Color( 0.34902, 0.34902, 0.34902, 1 ), Color( 0.34902, 0.34902, 0.34902, 0 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Animation/Sprite:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.0 ]
+}
+tracks/2/type = "method"
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0.25, 1.975 ),
+"transitions": PoolRealArray( 1, 1 ),
+"values": [ {
+"args": [  ],
+"method": "stop_burning"
+}, {
+"args": [  ],
+"method": "death_animation_finished"
+} ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Animation:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.375 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ), Vector2( 1, 0.653 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Animation/Sprite:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.375 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 8, 37.7778 ), Vector2( 8, 116.386 ) ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Animation/death_particles:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.6, 0.7 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ false, true, false ]
+}
+
+[sub_resource type="Animation" id=6]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 2 ) ]
+}
+
+[sub_resource type="Animation" id=7]
+resource_name = "closed_mouth_base"
+length = 1.6
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 17 ) ]
+}
+
+[sub_resource type="Animation" id=8]
+resource_name = "closed_mouth_mecha"
+length = 1.6
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.3 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ ExtResource( 13 ), ExtResource( 18 ) ]
+}
+
+[sub_resource type="Animation" id=9]
+resource_name = "closed_mouth_mutant"
+length = 1.6
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 19 ) ]
+}
+
+[sub_resource type="Animation" id=10]
+resource_name = "open_mouth_base"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 2 ) ]
+}
+
+[sub_resource type="Animation" id=11]
+resource_name = "open_mouth_mecha"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 13 ) ]
+}
+
+[sub_resource type="Animation" id=12]
+resource_name = "open_mouth_mutant"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 12 ) ]
+}
+
+[node name="Brachiosaurus" instance=ExtResource( 1 )]
+collision_mask = 4
+script = ExtResource( 4 )
+can_be_boosted = false
+stats = ExtResource( 10 )
+flash_shield_mat = null
+aim_shape_path = NodePath("Hurtbox/Collision")
+flash_duration = 0.1
+shield_flash_duration = 0.05
+enemy_id = "brachiosaurus"
+is_flying = false
+evolution_meca = ExtResource( 13 )
+evolution_mutant = ExtResource( 12 )
+_is_mutant = false
+_is_meca = false
+_is_charmed = false
+is_elite = false
+use_fullscreen_lifebar = true
+fullscreen_boss_name = "BRACHIOSAURUS_NAME"
+pivots_scene = ExtResource( 8 )
+attack_sounds = [ ExtResource( 22 ), ExtResource( 21 ), ExtResource( 23 ) ]
+
+[node name="Animation" parent="." index="0"]
+position = Vector2( 0, -20 )
+
+[node name="death_particles" type="CPUParticles2D" parent="Animation" index="0"]
+position = Vector2( 3, 168.453 )
+z_index = 1025
+emitting = false
+amount = 18
+explosiveness = 1.0
+texture = ExtResource( 20 )
+emission_shape = 2
+emission_rect_extents = Vector2( 200, 50 )
+spread = 180.0
+initial_velocity = 600.0
+initial_velocity_random = 0.17
+damping = 200.0
+angle = 720.0
+angle_random = 1.0
+scale_amount = 4.0
+scale_amount_random = 1.0
+scale_amount_curve = SubResource( 13 )
+color_ramp = SubResource( 14 )
+color_initial_ramp = SubResource( 15 )
+
+[node name="Sprite" parent="Animation" index="1"]
+position = Vector2( 8, 37.7778 )
+z_index = 1024
+texture = ExtResource( 2 )
+
+[node name="Collision" parent="." index="1"]
+position = Vector2( 0, 65 )
+rotation = 1.5708
+shape = SubResource( 3 )
+
+[node name="Hurtbox" parent="." index="2"]
+position = Vector2( 0, 0 )
+
+[node name="Collision" parent="Hurtbox" index="0"]
+position = Vector2( 0, 65 )
+rotation = 1.5708
+shape = SubResource( 16 )
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 0, 65 )
+rotation = 1.5708
+shape = SubResource( 4 )
+
+[node name="AnimationPlayer" parent="." index="4"]
+anims/death_boss = SubResource( 5 )
+
+[node name="MovementBehavior" parent="." index="6"]
+script = ExtResource( 11 )
+corner_margin = 100
+border_offset = -800
+appear_distance = 800.0
+appear_duration = 0.75
+disappear_distance = 800.0
+disappear_duration = 0.75
+should_follow_player = true
+
+[node name="AttackBehavior" parent="." index="7"]
+script = ExtResource( 9 )
+__meta__ = {
+"_editor_description_": ""
+}
+enemy_to_spawn = ExtResource( 3 )
+cooldown = 240.0
+max_cd_randomization = 0
+attack_anim_speed = 0.5
+nb_to_spawn = 1
+spawn_random_pos_area = -1
+spawn_at_random_pos = false
+spawn_at_player_range = true
+spawn_at_player_radius = 200
+spawn_in_radius_around_unit = -1
+max_nb_of_spawns = -1
+max_unit_to_spawn = 1
+
+[node name="ChargingShootProjectilesBehavior" type="Node2D" parent="." index="9"]
+script = ExtResource( 9 )
+enemy_to_spawn = ExtResource( 3 )
+cooldown = 15.0
+max_cd_randomization = 0
+attack_anim_speed = 1.5
+spawn_at_player_range = true
+spawn_at_player_radius = 200
+max_unit_to_spawn = 1
+
+[node name="ShootOnChargeLastPhaseBehavior" type="Node2D" parent="." index="10"]
+script = ExtResource( 9 )
+enemy_to_spawn = ExtResource( 3 )
+cooldown = 15.0
+max_cd_randomization = 0
+spawn_at_player_range = true
+spawn_at_player_radius = 200
+max_unit_to_spawn = 1
+
+[node name="LaserPhaseBehavior" type="Node2D" parent="." index="11"]
+script = ExtResource( 14 )
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="AttackBehaviorNormal" type="Node2D" parent="LaserPhaseBehavior" index="0"]
+position = Vector2( 270, 75 )
+script = ExtResource( 7 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_speed = 400
+speed_change_after_each_projectile = 150
+initial_cooldown = 20
+max_cd_randomization = 0
+damage_increase_each_wave = 1.15
+max_range = 99999
+attack_anim_speed = 1.5
+base_direction_constant_spread = true
+number_projectiles = 10
+projectile_spawn_spread = 15
+rotate_projectile = false
+use_transform_offset = true
+recovery_cooldown = 45
+
+[node name="AttackBehaviorMutant" type="Node2D" parent="LaserPhaseBehavior" index="1"]
+position = Vector2( 270, 75 )
+script = ExtResource( 7 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 15 )
+projectile_speed = 400
+speed_change_after_each_projectile = 150
+initial_cooldown = 20
+max_cd_randomization = 0
+damage_increase_each_wave = 1.15
+max_range = 99999
+attack_anim_speed = 1.5
+base_direction_constant_spread = true
+number_projectiles = 10
+projectile_spawn_spread = 15
+rotate_projectile = false
+use_transform_offset = true
+recovery_cooldown = 45
+
+[node name="AttackBehaviorMeca" type="Node2D" parent="LaserPhaseBehavior" index="2"]
+position = Vector2( 270, 75 )
+script = ExtResource( 7 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 24 )
+projectile_speed = 0
+initial_cooldown = 30
+max_cd_randomization = 0
+damage_increase_each_wave = 1.15
+max_range = 99999
+attack_anim_speed = 1.5
+specific_degrees_spawns = [ 0, 180 ]
+use_specific_angle = true
+rotate_projectile = false
+scale_projectiles_with_count = true
+min_projectile_scale = 1.75
+use_transform_offset = true
+recovery_cooldown = 60
+
+[node name="State1" parent="States" index="0" instance=ExtResource( 5 )]
+hp_start = 0.7
+timer_start = 15.0
+
+[node name="MovementBehavior" parent="States/State1" index="0"]
+script = ExtResource( 11 )
+corner_margin = 100
+border_offset = -800
+appear_distance = 800.0
+appear_duration = 0.75
+disappear_distance = 800.0
+disappear_duration = 0.75
+should_follow_player = true
+
+[node name="AttackBehavior" parent="States/State1" index="1"]
+script = ExtResource( 14 )
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="AttackBehaviorMeca" type="Node2D" parent="States/State1/AttackBehavior" index="0"]
+position = Vector2( 270, 75 )
+script = ExtResource( 7 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 6 )
+projectile_speed = 0
+initial_cooldown = 45
+max_cd_randomization = 0
+damage_increase_each_wave = 1.15
+max_range = 99999
+attack_anim_speed = 1.5
+spawn_projectiles_on_target = true
+specific_degrees_spawns = [ 0, 180 ]
+use_specific_angle = true
+rotate_projectile = false
+use_transform_offset = true
+
+[node name="AttackBehaviorMutant" type="Node2D" parent="States/State1/AttackBehavior" index="1"]
+position = Vector2( 270, 75 )
+script = ExtResource( 7 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 15 )
+projectile_speed = 750
+speed_change_after_each_projectile = 150
+initial_cooldown = 45
+max_cd_randomization = 0
+damage_increase_each_wave = 1.15
+max_range = 99999
+attack_anim_speed = 4.0
+number_projectiles = 10
+spawn_projectiles_on_target = true
+projectile_spawn_spread = 75
+rotate_projectile = false
+use_transform_offset = true
+
+[node name="AttackBehaviorNormal" type="Node2D" parent="States/State1/AttackBehavior" index="2"]
+position = Vector2( 270, 75 )
+script = ExtResource( 7 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 6 )
+projectile_speed = 0
+initial_cooldown = 45
+max_cd_randomization = 0
+damage_increase_each_wave = 1.15
+max_range = 99999
+attack_anim_speed = 1.5
+spawn_projectiles_on_target = true
+specific_degrees_spawns = [ 0, 180 ]
+use_specific_angle = true
+rotate_projectile = false
+use_transform_offset = true
+
+[node name="State2" parent="States" index="1" instance=ExtResource( 5 )]
+hp_start = 0.3
+timer_start = 75.0
+
+[node name="MovementBehavior" parent="States/State2" index="0"]
+script = ExtResource( 11 )
+corner_margin = 100
+border_offset = -800
+appear_distance = 800.0
+appear_duration = 0.75
+disappear_distance = 800.0
+disappear_duration = 0.75
+should_follow_player = true
+
+[node name="AttackBehavior" parent="States/State2" index="1"]
+position = Vector2( 270, 75 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 6 )
+projectile_speed = 0
+initial_cooldown = 60
+max_cd_randomization = 0
+damage_increase_each_wave = 1.15
+max_range = 99999
+attack_anim_speed = 1.5
+specific_degrees_spawns = [ 0, 180 ]
+use_specific_angle = true
+rotate_projectile = false
+use_transform_offset = true
+
+[node name="CheckStateTimer" parent="." index="14"]
+wait_time = 20.0
+
+[node name="LifeBar" parent="." index="15"]
+anchor_right = 100.0
+margin_left = -25.0
+margin_top = -150.0
+margin_right = 39.0
+margin_bottom = -134.0
+
+[node name="BrachiosaurusAnimationPlayer" type="AnimationPlayer" parent="." index="17"]
+unique_name_in_owner = true
+anims/RESET = SubResource( 6 )
+anims/closed_mouth_base = SubResource( 7 )
+anims/closed_mouth_mecha = SubResource( 8 )
+anims/closed_mouth_mutant = SubResource( 9 )
+anims/open_mouth_base = SubResource( 10 )
+anims/open_mouth_mecha = SubResource( 11 )
+anims/open_mouth_mutant = SubResource( 12 )
+script = ExtResource( 16 )
+
+[node name="audio_stream" type="AudioStreamPlayer2D" parent="." index="18"]
+unique_name_in_owner = true
+volume_db = 15.0
+
+[node name="audio_shoot" type="AudioStreamPlayer2D" parent="." index="19"]
+unique_name_in_owner = true
+stream = ExtResource( 25 )
+volume_db = 12.0
+
+[connection signal="wanted_to_spawn_an_enemy" from="AttackBehavior" to="." method="_on_AttackBehavior_wanted_to_spawn_an_enemy"]
+[connection signal="wanted_to_spawn_an_enemy" from="ChargingShootProjectilesBehavior" to="." method="_on_AttackBehavior_wanted_to_spawn_an_enemy"]
+[connection signal="wanted_to_spawn_an_enemy" from="ShootOnChargeLastPhaseBehavior" to="." method="_on_ShootOnChargeLastPhaseBehavior_wanted_to_spawn_an_enemy"]
+[connection signal="finished_shooting" from="LaserPhaseBehavior/AttackBehaviorNormal" to="BrachiosaurusAnimationPlayer" method="_closed_mouth_animation_base"]
+[connection signal="shot" from="LaserPhaseBehavior/AttackBehaviorNormal" to="BrachiosaurusAnimationPlayer" method="_open_mouth_animation_base"]
+[connection signal="finished_shooting" from="LaserPhaseBehavior/AttackBehaviorMutant" to="BrachiosaurusAnimationPlayer" method="_closed_mouth_animation_mutant"]
+[connection signal="shot" from="LaserPhaseBehavior/AttackBehaviorMutant" to="BrachiosaurusAnimationPlayer" method="_open_mouth_animation_mutant"]
+[connection signal="finished_shooting" from="LaserPhaseBehavior/AttackBehaviorMeca" to="BrachiosaurusAnimationPlayer" method="_closed_mouth_animation_mecha"]
+[connection signal="shot" from="LaserPhaseBehavior/AttackBehaviorMeca" to="BrachiosaurusAnimationPlayer" method="_open_mouth_animation_mecha"]
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]
+[editable path="States/State1"]
+[editable path="States/State2"]

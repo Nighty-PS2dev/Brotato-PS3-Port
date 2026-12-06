@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://dlcs/dlc_1/resources/tiles/bg_abyss_icon.png" type="Texture" id=1]
+[ext_resource path="res://zones/backgrounds/background_data.gd" type="Script" id=2]
+[ext_resource path="res://dlcs/dlc_1/resources/tiles/tiles_2.png" type="Texture" id=3]
+[ext_resource path="res://zones/zone_2_abyss/resources/fruit.png" type="Texture" id=4]
+[ext_resource path="res://zones/zone_2_abyss/resources/item_box.png" type="Texture" id=5]
+[ext_resource path="res://zones/zone_2_abyss/resources/legendary_item_box.png" type="Texture" id=6]
+
+[resource]
+script = ExtResource( 2 )
+name = "BG_ABYSS"
+icon = ExtResource( 1 )
+outline_color = Color( 0.235294, 0.239216, 0.270588, 1 )
+tiles_sprite = ExtResource( 3 )
+structures_generation = [  ]
+ambient_volume_db = 0.0
+fruit_sprite = ExtResource( 4 )
+item_box_sprite = ExtResource( 5 )
+legendary_box_sprite = ExtResource( 6 )

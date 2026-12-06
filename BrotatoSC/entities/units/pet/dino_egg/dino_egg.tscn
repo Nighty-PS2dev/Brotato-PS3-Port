@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://entities/units/pet/pet.tscn" type="PackedScene" id=1]
+[ext_resource path="res://entities/units/pet/dino_egg/dino_egg.gd" type="Script" id=2]
+[ext_resource path="res://entities/units/pet/dino_egg/dino_egg_stats.tres" type="Resource" id=3]
+[ext_resource path="res://items/all/04_primal_dread/dino_egg/dino_egg_icon_3.png" type="Texture" id=4]
+[ext_resource path="res://ui/hud/ui_progress_bar.tscn" type="PackedScene" id=5]
+
+[sub_resource type="CircleShape2D" id=1]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 20.0
+
+[node name="DinoEgg" instance=ExtResource( 1 )]
+collision_mask = 644
+script = ExtResource( 2 )
+stats = ExtResource( 3 )
+can_be_targeted_by_enemies = true
+can_be_targeted_by_bosses = false
+
+[node name="Animation" parent="." index="0"]
+position = Vector2( 0, -10 )
+
+[node name="Sprite" parent="Animation" index="0"]
+texture = ExtResource( 4 )
+
+[node name="Collision" parent="." index="1"]
+position = Vector2( 0, 6 )
+shape = SubResource( 1 )
+
+[node name="Hurtbox" parent="." index="2"]
+visible = false
+collision_mask = 20
+
+[node name="Collision" parent="Hurtbox" index="0"]
+shape = SubResource( 2 )
+
+[node name="LifeBar" parent="." index="10" instance=ExtResource( 5 )]
+unique_name_in_owner = true
+visible = false
+margin_left = -32.0
+margin_top = -60.0
+margin_right = 32.0
+margin_bottom = -44.0
+nine_patch_stretch = true
+progress_color = Color( 0.721569, 0, 0, 1 )
+
+[editable path="Hurtbox"]

@@ -1,0 +1,58 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://entities/units/enemies/ItemEnemy.gd" type="Script" id=1]
+[ext_resource path="res://entities/units/unit/stats.gd" type="Script" id=2]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_foot_icon.png" type="Texture" id=3]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_foot/brachiosaurus_foot_screen.png" type="Texture" id=4]
+
+[sub_resource type="Resource" id=1]
+script = ExtResource( 2 )
+icon = ExtResource( 3 )
+health = 2500
+health_increase_each_wave = 500.0
+speed = 100
+speed_randomization = 25
+damage = 1
+damage_increase_each_wave = 1.5
+attack_cd = 30.0
+value = 3
+knockback_resistance = 1.0
+gold_spread = 0
+can_drop_consumables = true
+always_drop_consumables = false
+base_drop_chance = 0.01
+item_drop_chance = 0.01
+min_consumable_tier = 0
+max_consumable_tier = 0
+armor = 0
+armor_increase_each_wave = 0.0
+generate_blood = true
+
+[resource]
+script = ExtResource( 1 )
+my_id = "brachiosaurus_foot"
+unlocked_by_default = false
+can_be_looted = true
+icon = ExtResource( 3 )
+name = "BRACHIOSAURUS_FOOT_NAME"
+tier = 0
+value = 1
+effects = [  ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+stats = SubResource( 1 )
+behaviour_description = "BRACHIOSAURUS_FOOT_BEHAVIOUR_DESCRIPTION"
+show_hp = true
+show_dammage = true
+show_speed = true
+show_knoback_resistance = true
+show_material_dropped = true
+screen_example = ExtResource( 4 )
+is_boss = true
+is_elite = false

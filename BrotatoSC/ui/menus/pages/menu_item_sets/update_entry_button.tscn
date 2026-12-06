@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://ui/menus/title_screen/title_screen_u32_pawsAndClaws/keyart_u31_paws_n_claws_LOGO.PNG" type="Texture" id=1]
+[ext_resource path="res://ui/menus/pages/menu_item_sets/update_entry_button.gd" type="Script" id=2]
+[ext_resource path="res://resources/themes/buttons_physic.tres" type="Theme" id=3]
+[ext_resource path="res://ui/menus/pages/menu_item_sets/light_switch_physic_off.png" type="Texture" id=4]
+[ext_resource path="res://ui/menus/global/my_menu_button.gd" type="Script" id=5]
+[ext_resource path="res://ui/menus/pages/menu_item_sets/light_switch_physic_on.png" type="Texture" id=6]
+
+[node name="update_entry_button" type="HBoxContainer"]
+margin_right = 600.0
+margin_bottom = 150.0
+rect_min_size = Vector2( 0, 130 )
+size_flags_horizontal = 3
+theme = ExtResource( 3 )
+script = ExtResource( 2 )
+texture_on = ExtResource( 6 )
+texture_off = ExtResource( 4 )
+
+[node name="Button" type="Button" parent="."]
+margin_right = 496.0
+margin_bottom = 150.0
+size_flags_horizontal = 3
+toggle_mode = true
+icon = ExtResource( 1 )
+icon_align = 1
+expand_icon = true
+script = ExtResource( 5 )
+
+[node name="TextureRect" type="TextureRect" parent="."]
+margin_left = 500.0
+margin_right = 600.0
+margin_bottom = 150.0
+rect_min_size = Vector2( 100, 0 )
+texture = ExtResource( 4 )
+expand = true
+stretch_mode = 6
+
+[connection signal="toggled" from="Button" to="." method="_on_Button_toggled"]

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://effects/items/slow_time_when_below_hp_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = "slow_time_when_below_hp"
+text_key = "effect_slow_time_when_below_hp"
+value = 75
+custom_key = ""
+storage_method = 0
+effect_sign = 3
+custom_args = [  ]
+duration_secs = 5.0
+hp_threshold = 40

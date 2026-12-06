@@ -1,0 +1,23 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/PufferFish_single_pop.wav-9411a2df572dd0a4aebf6c6a73c70a22.sample"
+
+[deps]
+
+source_file="res://entities/units/enemies/abyss/basic/pufferfish/PufferFish_single_pop.wav"
+dest_files=[ "res://.import/PufferFish_single_pop.wav-9411a2df572dd0a4aebf6c6a73c70a22.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

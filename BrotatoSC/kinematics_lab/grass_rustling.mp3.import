@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/grass_rustling.mp3-8239465ef877f6f0956d9d6d5a9b0ee4.mp3str"
+
+[deps]
+
+source_file="res://kinematics_lab/grass_rustling.mp3"
+dest_files=[ "res://.import/grass_rustling.mp3-8239465ef877f6f0956d9d6d5a9b0ee4.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,133 @@
+[gd_scene load_steps=20 format=2]
+
+[ext_resource path="res://entities/gpe/dig_site/dig_site.gd" type="Script" id=1]
+[ext_resource path="res://items/consumables/item_box/item_box_data.tres" type="Resource" id=2]
+[ext_resource path="res://items/consumables/item_box/item_box_pickup.wav" type="AudioStream" id=3]
+[ext_resource path="res://entities/gpe/dig_site/dig_site_3.png" type="Texture" id=4]
+[ext_resource path="res://entities/gpe/dig_site/dig_site_4.png" type="Texture" id=5]
+[ext_resource path="res://entities/gpe/dig_site/dig_site_0.png" type="Texture" id=6]
+[ext_resource path="res://entities/gpe/dig_site/dig_site_2.png" type="Texture" id=7]
+[ext_resource path="res://particles/sprites/particle_28.png" type="Texture" id=8]
+[ext_resource path="res://entities/gpe/dig_site/dig_site_1.png" type="Texture" id=9]
+[ext_resource path="res://entities/gpe/dig_site/hit_dirt_01.mp3" type="AudioStream" id=10]
+[ext_resource path="res://entities/gpe/dig_site/hit_dirt_05.mp3" type="AudioStream" id=11]
+[ext_resource path="res://entities/gpe/dig_site/hit_dirt_03.mp3" type="AudioStream" id=12]
+[ext_resource path="res://entities/gpe/dig_site/hit_dirt_02.mp3" type="AudioStream" id=13]
+[ext_resource path="res://entities/gpe/dig_site/hit_dirt_04.mp3" type="AudioStream" id=14]
+
+[sub_resource type="Animation" id=4]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ) ]
+}
+
+[sub_resource type="Animation" id=5]
+resource_name = "body_enter"
+length = 0.2
+step = 0.025
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.075, 0.2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0.9, 1.1 ), Vector2( 1.05, 0.95 ), Vector2( 1, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1.5, 1.5, 1.5, 1 ), Color( 1, 1, 1, 1 ) ]
+}
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 90, 90 )
+
+[sub_resource type="Gradient" id=2]
+offsets = PoolRealArray( 0.648829, 1 )
+colors = PoolColorArray( 1, 1, 1, 1, 1, 1, 1, 0 )
+
+[sub_resource type="Gradient" id=3]
+interpolation_mode = 1
+offsets = PoolRealArray( 0, 0.143813, 0.341137, 0.662207 )
+colors = PoolColorArray( 0.4, 0.313726, 0.235294, 1, 0.45098, 0.329412, 0.286275, 1, 0.560784, 0.423529, 0.356863, 1, 0.635294, 0.490196, 0.407843, 1 )
+
+[node name="DigSite" type="Node2D"]
+script = ExtResource( 1 )
+crate_data = ExtResource( 2 )
+textures = [ ExtResource( 6 ), ExtResource( 9 ), ExtResource( 7 ), ExtResource( 4 ), ExtResource( 5 ) ]
+dig_sounds = [ ExtResource( 10 ), ExtResource( 13 ), ExtResource( 12 ), ExtResource( 14 ), ExtResource( 11 ) ]
+dug_up_sounds = [ ExtResource( 3 ) ]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+anims/RESET = SubResource( 4 )
+anims/body_enter = SubResource( 5 )
+
+[node name="Area" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area"]
+shape = SubResource( 1 )
+
+[node name="Sprite" type="Sprite" parent="Area"]
+unique_name_in_owner = true
+texture = ExtResource( 4 )
+
+[node name="dig_particles" type="CPUParticles2D" parent="Area"]
+unique_name_in_owner = true
+emitting = false
+amount = 6
+lifetime = 0.2
+explosiveness = 0.79
+texture = ExtResource( 8 )
+emission_shape = 2
+emission_rect_extents = Vector2( 50, 50 )
+direction = Vector2( 0, -1 )
+spread = 66.04
+gravity = Vector2( 0, 8000 )
+initial_velocity = 1000.0
+initial_velocity_random = 0.02
+angle = 720.0
+angle_random = 1.0
+scale_amount = 0.25
+scale_amount_random = 0.43
+color_ramp = SubResource( 2 )
+color_initial_ramp = SubResource( 3 )
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+unique_name_in_owner = true
+bus = "Sound"

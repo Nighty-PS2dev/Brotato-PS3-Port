@@ -1,0 +1,37 @@
+[gd_resource type="Resource" load_steps=13 format=2]
+
+[ext_resource path="res://items/all/00_base_game/potato/potato_effect_4.tres" type="Resource" id=1]
+[ext_resource path="res://items/all/00_base_game/potato/potato_effect_3.tres" type="Resource" id=2]
+[ext_resource path="res://items/all/00_base_game/potato/potato_effect_2.tres" type="Resource" id=3]
+[ext_resource path="res://items/all/00_base_game/potato/potato_effect_1.tres" type="Resource" id=4]
+[ext_resource path="res://items/all/00_base_game/potato/potato_effect_5.tres" type="Resource" id=5]
+[ext_resource path="res://items/all/00_base_game/potato/potato_appearance.tres" type="Resource" id=6]
+[ext_resource path="res://items/all/00_base_game/potato/potato_effect_3c.tres" type="Resource" id=7]
+[ext_resource path="res://items/all/00_base_game/potato/potato_effect_3a.tres" type="Resource" id=8]
+[ext_resource path="res://items/all/00_base_game/potato/potato_effect_2b.tres" type="Resource" id=9]
+[ext_resource path="res://items/all/00_base_game/potato/potato_effect_3b.tres" type="Resource" id=10]
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=11]
+[ext_resource path="res://items/all/00_base_game/potato/potato_icon.png" type="Texture" id=12]
+
+[resource]
+script = ExtResource( 11 )
+my_id = "item_potato"
+unlocked_by_default = false
+can_be_looted = true
+icon = ExtResource( 12 )
+name = "ITEM_POTATO"
+tier = 3
+value = 95
+effects = [ ExtResource( 4 ), ExtResource( 3 ), ExtResource( 9 ), ExtResource( 2 ), ExtResource( 8 ), ExtResource( 10 ), ExtResource( 7 ), ExtResource( 1 ), ExtResource( 5 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+max_nb = -1
+item_appearances = [ ExtResource( 6 ) ]
+tags = [ "stat_max_hp", "stat_hp_regeneration", "stat_percent_damage", "stat_speed", "stat_luck" ]
+minimum_difficulty = 0

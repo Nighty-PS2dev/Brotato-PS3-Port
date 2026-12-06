@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/tyranosaurus_rex.mp3-1ff1c5ff94fca54423cae96cec2750a7.mp3str"
+
+[deps]
+
+source_file="res://kinematics_lab/tyranosaurus_rex.mp3"
+dest_files=[ "res://.import/tyranosaurus_rex.mp3-1ff1c5ff94fca54423cae96cec2750a7.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

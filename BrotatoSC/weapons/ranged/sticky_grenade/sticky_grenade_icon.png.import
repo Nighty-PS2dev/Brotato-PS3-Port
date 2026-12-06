@@ -1,0 +1,35 @@
+[remap]
+
+importer="texture"
+type="StreamTexture"
+path="res://.import/sticky_grenade_icon.png-f07d7c9271a35dc67ba008a70e6d7af1.stex"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://weapons/ranged/sticky_grenade/sticky_grenade_icon.png"
+dest_files=[ "res://.import/sticky_grenade_icon.png-f07d7c9271a35dc67ba008a70e6d7af1.stex" ]
+
+[params]
+
+compress/mode=0
+compress/lossy_quality=0.7
+compress/hdr_mode=0
+compress/bptc_ldr=0
+compress/normal_map=0
+flags/repeat=0
+flags/filter=true
+flags/mipmaps=false
+flags/anisotropic=false
+flags/srgb=2
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/HDR_as_SRGB=false
+process/invert_color=false
+process/normal_map_invert_y=false
+stream=false
+size_limit=0
+detect_3d=true
+svg/scale=1.0

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://items/all/00_base_game/fairy/fairy_effect_1.tres" type="Resource" id=1]
+[ext_resource path="res://items/all/00_base_game/fairy/fairy_appearance.tres" type="Resource" id=2]
+[ext_resource path="res://items/all/00_base_game/fairy/fairy_effect_2.tres" type="Resource" id=3]
+[ext_resource path="res://items/all/00_base_game/fairy/fairy_icon.png" type="Texture" id=4]
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=5]
+
+[resource]
+script = ExtResource( 5 )
+my_id = "item_fairy"
+unlocked_by_default = false
+can_be_looted = true
+icon = ExtResource( 4 )
+name = "ITEM_FAIRY"
+tier = 2
+value = 85
+effects = [ ExtResource( 1 ), ExtResource( 3 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+max_nb = 1
+item_appearances = [ ExtResource( 2 ) ]
+tags = [ "stat_hp_regeneration" ]
+minimum_difficulty = 0

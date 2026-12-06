@@ -1,0 +1,19 @@
+[remap]
+
+importer="texture_atlas"
+type="Texture"
+path="res://.import/mosquitor_body_top.png-ac893de17d4abc91a1f283f68352ad6a.res"
+group_file="res://entities/units/pet/mosquitor/mosquitor.png"
+valid=true
+[deps]
+
+
+source_file="res://entities/units/pet/mosquitor/mosquitor_body_top.png"
+dest_files=[ "res://.import/mosquitor_body_top.png-ac893de17d4abc91a1f283f68352ad6a.res" ]
+
+[params]
+
+atlas_file="res://entities/units/pet/mosquitor/mosquitor.png"
+import_mode=0
+crop_to_region=false
+trim_alpha_border_from_region=true

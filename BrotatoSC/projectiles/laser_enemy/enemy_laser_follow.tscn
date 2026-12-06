@@ -1,0 +1,405 @@
+[gd_scene load_steps=15 format=2]
+
+[ext_resource path="res://projectiles/projectile.tscn" type="PackedScene" id=1]
+[ext_resource path="res://projectiles/laser_enemy/laser_enemy_long_finite.png" type="Texture" id=2]
+[ext_resource path="res://projectiles/laser_enemy/enemy_laser_follow.gd" type="Script" id=3]
+[ext_resource path="res://resources/shaders/projectile_outline_shadermat.tres" type="Material" id=4]
+[ext_resource path="res://projectiles/laser_enemy/laser_enemy.png" type="Texture" id=5]
+[ext_resource path="res://dlcs/dlc_1/items/lantern/effects/lantern_effect_4.png" type="Texture" id=6]
+[ext_resource path="res://entities/units/enemies/jungle/basic/dilophosaurus/dilophosaurus_light.png" type="Texture" id=7]
+[ext_resource path="res://projectiles/bullet_enemy/bullet_enemy.png" type="Texture" id=8]
+
+[sub_resource type="Animation" id=6]
+resource_name = "New Anim"
+length = 0.1
+loop = true
+step = 0.025
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 63, 0.84 ), Vector2( 63, 0.705 ), Vector2( 63, 0.84 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("../aura_0:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.21763, 1.21763 ), Vector2( 0.975, 0.975 ), Vector2( 1.21763, 1.21763 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("../aura_2:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.42008, 1.42008 ), Vector2( 1.167, 1.167 ), Vector2( 1.42008, 1.42008 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("../aura_1:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.11735, 1.11735 ), Vector2( 0.833, 0.833 ), Vector2( 1.11735, 1.11735 ) ]
+}
+
+[sub_resource type="Animation" id=7]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 63, 0.84 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("../aura_0:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 1.21763, 1.21763 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("../aura_2:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 1.42008, 1.42008 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("../aura_1:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 1.11735, 1.11735 ) ]
+}
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 2000, 15 )
+
+[sub_resource type="Animation" id=2]
+resource_name = "Charge"
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite2:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.3, 0.6, 0.7 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0.0312547, 2.9375 ), Vector2( 12.0156, 1.9375 ), Vector2( 62.9687, 0.9375 ), Vector2( 62.969, 0 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Sprite2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("aura_0:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("aura_2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("aura_1:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Sprite2:position")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.3, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0.999851, 0 ), Vector2( 384.5, 0 ), Vector2( 2015, 0 ) ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("aura_0:self_modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0, 0.4 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ) ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("aura_2:self_modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0, 0.4 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ) ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("aura_1:self_modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0, 0.4 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ) ]
+}
+
+[sub_resource type="Animation" id=8]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("aura_0:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("aura_2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("aura_1:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Sprite2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 2015, 0 ) ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Sprite2:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 62.9688, 2 ) ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("aura_0:self_modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ) ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("aura_2:self_modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ) ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("aura_1:self_modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ) ]
+}
+
+[sub_resource type="CanvasItemMaterial" id=9]
+blend_mode = 1
+
+[node name="EnemyLaser2" instance=ExtResource( 1 )]
+script = ExtResource( 3 )
+tracking_speed = 1.5
+
+[node name="Sprite" parent="." index="0"]
+material = ExtResource( 4 )
+position = Vector2( 2012.75, 0 )
+scale = Vector2( 63, 0.84 )
+texture = ExtResource( 5 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite" index="0"]
+autoplay = "New Anim"
+"anims/New Anim" = SubResource( 6 )
+anims/RESET = SubResource( 7 )
+
+[node name="Hitbox" parent="." index="1"]
+collision_layer = 16
+collision_mask = 2
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 2000, 0 )
+shape = SubResource( 3 )
+
+[node name="AnimationPlayer" parent="." index="2"]
+anims/Charge = SubResource( 2 )
+anims/RESET = SubResource( 8 )
+
+[node name="Sprite2" type="Sprite" parent="." index="3"]
+self_modulate = Color( 0.603922, 0.603922, 0.603922, 0.454902 )
+material = ExtResource( 4 )
+position = Vector2( 2015, 0 )
+scale = Vector2( 62.9688, 2 )
+texture = ExtResource( 2 )
+
+[node name="aura_0" type="Sprite" parent="." index="4"]
+unique_name_in_owner = true
+visible = false
+material = ExtResource( 4 )
+position = Vector2( 1, 2 )
+scale = Vector2( 1.21763, 1.21763 )
+texture = ExtResource( 8 )
+
+[node name="aura_2" type="Sprite" parent="." index="5"]
+unique_name_in_owner = true
+visible = false
+modulate = Color( 0.890196, 0.407843, 0.407843, 1 )
+position = Vector2( -4, -1 )
+scale = Vector2( 1.42008, 1.42008 )
+texture = ExtResource( 6 )
+
+[node name="aura_1" type="Sprite" parent="." index="6"]
+unique_name_in_owner = true
+visible = false
+material = SubResource( 9 )
+position = Vector2( 0, 2.38419e-07 )
+scale = Vector2( 1.11735, 1.11735 )
+texture = ExtResource( 7 )
+
+[connection signal="hit_something" from="Hitbox" to="." method="_on_Hitbox_hit_something"]
+
+[editable path="Hitbox"]

@@ -1,0 +1,23 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/pan_flute_01.wav-ee5914e97b768a61d8e4fa83f84faf02.sample"
+
+[deps]
+
+source_file="res://weapons/ranged/pan_flute/pan_flute_01.wav"
+dest_files=[ "res://.import/pan_flute_01.wav-ee5914e97b768a61d8e4fa83f84faf02.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

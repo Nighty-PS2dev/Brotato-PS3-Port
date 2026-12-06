@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://effects/items/multiply_value_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = "stat_evolution"
+text_key = "EFFECT_MULTIPLY_VALUE"
+value = 2
+custom_key = ""
+storage_method = 0
+effect_sign = 7
+custom_args = [  ]
+tracking_text = "item_mut_evolved_leap"

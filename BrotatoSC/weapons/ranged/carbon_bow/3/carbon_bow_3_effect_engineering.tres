@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://effects/weapons/carbon_bow_stat_effect.gd" type="Script" id=1]
+[ext_resource path="res://items/all/00_base_game/landmines/landmines_effect_1.tres" type="Resource" id=2]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "EFFECT_CARBON_BOW_ENGINEERING"
+value = 4
+custom_key = ""
+storage_method = 0
+effect_sign = 3
+custom_args = [  ]
+stat_name = "stat_engineering"
+duration = 0.0
+structure_effect = ExtResource( 2 )
+hides_damage_scaling = false

@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://addons/tres_to_json/dock.gd" type="Script" id=1]
+
+[node name="TresToJsonDock" type="VBoxContainer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_constants/separation = 6
+script = ExtResource( 1 )
+
+[node name="Title" type="Label" parent="."]
+margin_right = 1920.0
+margin_bottom = 14.0
+text = "Tres → JSON"
+
+[node name="ButtonsRow" type="HBoxContainer" parent="."]
+margin_top = 20.0
+margin_right = 1920.0
+margin_bottom = 40.0
+
+[node name="ExportButton" type="Button" parent="ButtonsRow"]
+margin_right = 52.0
+margin_bottom = 20.0
+text = "Export"

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" load_steps=5 format=2]
+
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
+[ext_resource path="res://items/all/04_primal_dread/chimera_cells/chimera_cells_icon.png" type="Texture" id=2]
+[ext_resource path="res://items/all/04_primal_dread/chimera_cells/chimera_cells_effect_0.tres" type="Resource" id=3]
+[ext_resource path="res://items/all/04_primal_dread/chimera_cells/chimera_cells_eyes_app.tres" type="Resource" id=4]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "item_chimera_cells"
+unlocked_by_default = false
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "ITEM_CHIMERA_CELLS"
+tier = 1
+value = 30
+effects = [ ExtResource( 3 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+max_nb = 4
+item_appearances = [ ExtResource( 4 ) ]
+tags = [  ]
+minimum_difficulty = 0

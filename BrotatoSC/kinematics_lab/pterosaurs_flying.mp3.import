@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/pterosaurs_flying.mp3-1423e67562a9be49383de9b732ba6952.mp3str"
+
+[deps]
+
+source_file="res://kinematics_lab/pterosaurs_flying.mp3"
+dest_files=[ "res://.import/pterosaurs_flying.mp3-1423e67562a9be49383de9b732ba6952.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

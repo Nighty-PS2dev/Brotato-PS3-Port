@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://resources/shaders/shader_double_color.gdshader" type="Shader" id=1]
+[ext_resource path="res://entities/gpe/puddle/puddle_0.png" type="Texture" id=2]
+[ext_resource path="res://entities/gpe/puddle/puddle_1.png" type="Texture" id=4]
+[ext_resource path="res://entities/gpe/puddle/puddle_2.png" type="Texture" id=5]
+
+[sub_resource type="GDScript" id=2]
+script/source = "extends Node2D
+
+onready var sprite : Sprite = $\"%sprite\"
+export(Array, Texture) var puddle_sprites : Array
+
+
+func _setup(color_a : Color, color_b : Color, size : Vector2 = Vector2(1,1)):
+	sprite.texture = puddle_sprites.pick_random()
+	sprite.material.set(\"shader_param/color_A\",color_a)
+	sprite.material.set(\"shader_param/color_B\",color_b)
+	sprite.rotation_degrees = rand_range(0,360)
+	scale = size
+"
+
+[sub_resource type="ShaderMaterial" id=1]
+resource_local_to_scene = true
+shader = ExtResource( 1 )
+shader_param/color_A = Color( 0.74902, 0.784314, 0.129412, 1 )
+shader_param/color_B = Color( 0.878431, 1, 0.109804, 1 )
+
+[node name="puddle" type="Node2D"]
+position = Vector2( 115, 80 )
+script = SubResource( 2 )
+puddle_sprites = [ ExtResource( 2 ), ExtResource( 4 ), ExtResource( 5 ) ]
+
+[node name="Node2D" type="Node2D" parent="."]
+scale = Vector2( 1, 0.8 )
+
+[node name="sprite" type="Sprite" parent="Node2D"]
+unique_name_in_owner = true
+material = SubResource( 1 )
+texture = ExtResource( 2 )

@@ -1,0 +1,75 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://entities/units/enemies/enemy.tscn" type="PackedScene" id=1]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/spawning_attack_behavior.gd" type="Script" id=2]
+[ext_resource path="res://entities/units/enemies/jungle/basic/dino_egg/dino_egg_stats.tres" type="Resource" id=3]
+[ext_resource path="res://entities/units/enemies/jungle/basic/dino_egg/dino_egg.png" type="Texture" id=4]
+[ext_resource path="res://entities/units/enemies/jungle/basic/dino_egg/dino_egg.gd" type="Script" id=5]
+[ext_resource path="res://entities/units/enemies/jungle/basic/baby_trex/baby_trex.tscn" type="PackedScene" id=6]
+[ext_resource path="res://entities/units/movement_behaviors/stay_in_range_from_player_movement_behavior.gd" type="Script" id=7]
+[ext_resource path="res://entities/units/enemies/jungle/basic/dino_egg/dino_egg_meca.png" type="Texture" id=8]
+[ext_resource path="res://entities/units/enemies/jungle/basic/dino_egg/dino_egg_mutant.png" type="Texture" id=9]
+
+[sub_resource type="CircleShape2D" id=4]
+radius = 22.0
+
+[sub_resource type="CircleShape2D" id=5]
+radius = 31.0
+
+[node name="Enemy3" instance=ExtResource( 1 )]
+script = ExtResource( 5 )
+stats = ExtResource( 3 )
+mirror_sprite_with_movement = false
+flash_shield_mat = null
+enemy_id = "dino_egg"
+is_flying = false
+evolution_meca = ExtResource( 8 )
+evolution_mutant = ExtResource( 9 )
+_is_mutant = false
+_is_meca = false
+_is_charmed = false
+
+[node name="Sprite" parent="Animation" index="0"]
+texture = ExtResource( 4 )
+
+[node name="Collision" parent="." index="1"]
+position = Vector2( 0, -8 )
+shape = SubResource( 4 )
+
+[node name="Hurtbox" parent="." index="2"]
+position = Vector2( 0, -24 )
+
+[node name="Collision" parent="Hurtbox" index="0"]
+position = Vector2( 0, 5 )
+
+[node name="Hitbox" parent="." index="3"]
+position = Vector2( 0, -8 )
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 0, -6 )
+shape = SubResource( 5 )
+
+[node name="MovementBehavior" parent="." index="6"]
+script = ExtResource( 7 )
+target_range = 400
+target_range_randomization = 50
+should_turn_to_player_side = false
+
+[node name="AttackBehavior" parent="." index="7"]
+script = ExtResource( 2 )
+enemy_to_spawn = ExtResource( 6 )
+cooldown = 160.0
+max_cd_randomization = 0
+attack_anim_speed = 0.5
+nb_to_spawn = 1
+spawn_random_pos_area = -1
+spawn_at_random_pos = false
+spawn_at_player_range = false
+spawn_at_player_radius = -1
+spawn_in_radius_around_unit = 50
+max_nb_of_spawns = -1
+
+[connection signal="wanted_to_spawn_an_enemy" from="AttackBehavior" to="." method="_on_AttackBehavior_wanted_to_spawn_an_enemy"]
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]

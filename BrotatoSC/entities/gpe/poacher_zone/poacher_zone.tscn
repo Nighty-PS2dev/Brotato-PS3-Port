@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://visual_effects/shader_noise_displacement_and_replace_color.tres" type="Shader" id=1]
+[ext_resource path="res://entities/gpe/poacher_zone/poacher_zone.png" type="Texture" id=2]
+[ext_resource path="res://entities/gpe/poacher_zone/poacher_zone.gd" type="Script" id=9]
+[ext_resource path="res://visual_effects/shader_noise_displacement.tres" type="Shader" id=10]
+
+[sub_resource type="OpenSimplexNoise" id=15]
+period = 105.6
+persistence = 0.677
+
+[sub_resource type="NoiseTexture" id=16]
+seamless = true
+noise = SubResource( 15 )
+
+[sub_resource type="ShaderMaterial" id=1]
+shader = ExtResource( 1 )
+shader_param/color_A = Color( 0.886275, 0.713726, 0.458824, 1 )
+shader_param/color_B = Color( 0.92549, 0.741176, 0.388235, 0.454902 )
+shader_param/wave_speed = 0.319
+shader_param/wave_size = -0.774
+shader_param/wave_strenght = -0.018
+shader_param/texture_noise = SubResource( 16 )
+
+[sub_resource type="ShaderMaterial" id=5]
+shader = ExtResource( 10 )
+shader_param/wave_speed = 1.4
+shader_param/wave_size = 1.372
+shader_param/wave_strenght = 0.045
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 350.0
+
+[node name="poacher_zone" type="Area2D"]
+collision_layer = 4096
+collision_mask = 5
+script = ExtResource( 9 )
+
+[node name="Sprite" type="Sprite" parent="."]
+unique_name_in_owner = true
+material = SubResource( 1 )
+texture = ExtResource( 2 )
+
+[node name="outline_sprite" type="Sprite" parent="Sprite"]
+unique_name_in_owner = true
+visible = false
+modulate = Color( 0.376471, 0.176471, 0.0784314, 1 )
+material = SubResource( 5 )
+texture = ExtResource( 2 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+scale = Vector2( 1.05, 0.886 )
+shape = SubResource( 2 )
+
+[node name="Tween" type="Tween" parent="."]
+
+[node name="LifetimeTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="DespawnTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true
+
+[connection signal="timeout" from="LifetimeTimer" to="." method="_on_LifetimeTimer_timeout"]
+[connection signal="timeout" from="DespawnTimer" to="." method="_on_DespawnTimer_timeout"]

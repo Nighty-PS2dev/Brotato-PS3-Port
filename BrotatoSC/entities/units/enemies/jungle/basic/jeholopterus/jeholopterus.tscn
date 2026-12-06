@@ -1,0 +1,88 @@
+[gd_scene load_steps=13 format=2]
+
+[ext_resource path="res://entities/units/enemies/jungle/basic/jeholopterus/jeholopterus_stats.tres" type="Resource" id=1]
+[ext_resource path="res://entities/units/enemies/enemy.tscn" type="PackedScene" id=2]
+[ext_resource path="res://entities/units/enemies/jungle/basic/jeholopterus/jeholopterus.png" type="Texture" id=3]
+[ext_resource path="res://entities/units/enemies/jungle/basic/jeholopterus/jeholopterus_meca.png" type="Texture" id=4]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/charging_attack_behavior.gd" type="Script" id=5]
+[ext_resource path="res://entities/units/enemies/jungle/basic/jeholopterus/jeholopterus_mutant.png" type="Texture" id=6]
+[ext_resource path="res://entities/units/movement_behaviors/follow_target_movement_behavior.gd" type="Script" id=7]
+[ext_resource path="res://entities/units/movement_behaviors/detect_target_movement_behavior.gd" type="Script" id=8]
+[ext_resource path="res://entities/units/movement_behaviors/anticipate_target_movement_behavior.gd" type="Script" id=9]
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id=3]
+radius = 25.0
+
+[sub_resource type="CircleShape2D" id=4]
+radius = 20.0
+
+[node name="Enemy4" instance=ExtResource( 2 )]
+collision_mask = 4
+stats = ExtResource( 1 )
+flash_shield_mat = null
+enemy_id = "jeholopterus"
+is_flying = true
+evolution_meca = ExtResource( 4 )
+evolution_mutant = ExtResource( 6 )
+_is_mutant = false
+_is_meca = false
+_is_charmed = false
+
+[node name="Sprite" parent="Animation" index="0"]
+position = Vector2( -7, -14.1252 )
+texture = ExtResource( 3 )
+
+[node name="Collision" parent="." index="1"]
+position = Vector2( 0, -27 )
+shape = SubResource( 2 )
+
+[node name="Collision" parent="Hurtbox" index="0"]
+position = Vector2( 0, -18 )
+shape = SubResource( 3 )
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 0, -27 )
+shape = SubResource( 4 )
+
+[node name="MovementBehavior" parent="." index="6"]
+script = ExtResource( 8 )
+detection_range = 450
+speed_bonus_on_target_detection = 150
+
+[node name="MovementBehaviorBeforeTargetDetection" type="Node2D" parent="MovementBehavior" index="0"]
+script = ExtResource( 7 )
+distance_to_target = 100.0
+
+[node name="MovementBehaviorAfterTargetDetection" type="Node2D" parent="MovementBehavior" index="1"]
+script = ExtResource( 9 )
+distance_to_target = 25.0
+anticipation_time = 0.2
+
+[node name="AttackBehavior" parent="." index="7"]
+script = ExtResource( 5 )
+cooldown = 15.0
+long_cooldown_every_x_shoots = 2
+long_cooldown = 45.0
+max_cd_randomization = 0
+min_range = 0
+max_range = 350
+range_X = -1
+range_Y = -1
+attack_anim_speed = 4.0
+charge_duration = 0.3
+charge_speed = 400.0
+target_calculation_timing = 0
+target = 0
+rand_target_size = -1
+only_positions_in_target_direction = false
+scale_charge_duration_with_range = false
+recovery_duration = 0.05
+
+[node name="BoostTimer" type="Timer" parent="." index="11"]
+autostart = true
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]

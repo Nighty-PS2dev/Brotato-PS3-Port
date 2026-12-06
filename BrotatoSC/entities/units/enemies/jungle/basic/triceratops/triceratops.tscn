@@ -1,0 +1,90 @@
+[gd_scene load_steps=11 format=2]
+
+[ext_resource path="res://entities/units/enemies/attack_behaviors/charging_attack_behavior.gd" type="Script" id=1]
+[ext_resource path="res://entities/units/enemies/enemy.tscn" type="PackedScene" id=2]
+[ext_resource path="res://entities/units/enemies/jungle/basic/triceratops/triceratops_meca.png" type="Texture" id=3]
+[ext_resource path="res://entities/units/enemies/jungle/basic/triceratops/triceratops_stats.tres" type="Resource" id=4]
+[ext_resource path="res://entities/units/enemies/jungle/basic/triceratops/triceratops.png" type="Texture" id=5]
+[ext_resource path="res://entities/units/enemies/jungle/basic/triceratops/triceratops_mutant.png" type="Texture" id=6]
+[ext_resource path="res://entities/units/movement_behaviors/detect_evolution_attack_behavior.gd" type="Script" id=7]
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 55.0
+
+[sub_resource type="CircleShape2D" id=3]
+radius = 47.0106
+
+[sub_resource type="CircleShape2D" id=4]
+radius = 40.0
+
+[node name="Enemy" instance=ExtResource( 2 )]
+stats = ExtResource( 4 )
+flash_shield_mat = null
+enemy_id = "triceratops"
+is_flying = false
+evolution_meca = ExtResource( 3 )
+evolution_mutant = ExtResource( 6 )
+_is_mutant = false
+_is_meca = false
+_is_charmed = false
+
+[node name="Sprite" parent="Animation" index="0"]
+position = Vector2( 2, -38.1252 )
+texture = ExtResource( 5 )
+
+[node name="Collision" parent="." index="1"]
+position = Vector2( 0, -36 )
+shape = SubResource( 2 )
+
+[node name="Collision" parent="Hurtbox" index="0"]
+position = Vector2( 0, -13 )
+shape = SubResource( 3 )
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 0, -20 )
+shape = SubResource( 4 )
+
+[node name="MovementBehavior" parent="." index="6"]
+should_target_vertically = true
+distance_to_target = 15.0
+
+[node name="AttackBehavior" parent="." index="7"]
+script = ExtResource( 7 )
+
+[node name="AttackBehaviorNormal" type="Node2D" parent="AttackBehavior" index="0"]
+script = ExtResource( 1 )
+__meta__ = {
+"_editor_description_": ""
+}
+max_range = 100
+range_Y = 15
+attack_anim_speed = 1.5
+charge_speed = 750.0
+target = 3
+
+[node name="AttackBehaviorMutant" type="Node2D" parent="AttackBehavior" index="1"]
+script = ExtResource( 1 )
+__meta__ = {
+"_editor_description_": ""
+}
+max_range = 100
+range_Y = 15
+attack_anim_speed = 1.5
+charge_duration = 0.7
+charge_speed = 850.0
+target = 3
+
+[node name="AttackBehaviorMeca" type="Node2D" parent="AttackBehavior" index="2"]
+script = ExtResource( 1 )
+__meta__ = {
+"_editor_description_": ""
+}
+max_range = 100
+range_Y = 15
+attack_anim_speed = 1.5
+charge_duration = 1.2
+charge_speed = 600.0
+target = 3
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]

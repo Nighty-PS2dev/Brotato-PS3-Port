@@ -1,0 +1,32 @@
+[gd_resource type="Resource" load_steps=8 format=2]
+
+[ext_resource path="res://items/all/00_base_game/night_goggles/night_goggles_effect_4.tres" type="Resource" id=1]
+[ext_resource path="res://items/all/00_base_game/night_goggles/night_goggles_effect_1.tres" type="Resource" id=2]
+[ext_resource path="res://items/all/00_base_game/night_goggles/night_goggles_effect_3.tres" type="Resource" id=3]
+[ext_resource path="res://items/all/00_base_game/night_goggles/night_goggles_appearance.tres" type="Resource" id=4]
+[ext_resource path="res://items/all/00_base_game/night_goggles/night_goggles_effect_2.tres" type="Resource" id=5]
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=6]
+[ext_resource path="res://items/all/00_base_game/night_goggles/night_goggles_icon.png" type="Texture" id=7]
+
+[resource]
+script = ExtResource( 6 )
+my_id = "item_night_goggles"
+unlocked_by_default = false
+can_be_looted = true
+icon = ExtResource( 7 )
+name = "ITEM_NIGHT_GOGGLES"
+tier = 3
+value = 95
+effects = [ ExtResource( 2 ), ExtResource( 5 ), ExtResource( 3 ), ExtResource( 1 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+max_nb = -1
+item_appearances = [ ExtResource( 4 ) ]
+tags = [ "stat_crit_chance", "stat_range" ]
+minimum_difficulty = 0

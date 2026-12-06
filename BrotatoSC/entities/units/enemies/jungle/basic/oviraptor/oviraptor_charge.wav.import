@@ -1,0 +1,23 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/oviraptor_charge.wav-8fa8c4ab0a450c2ae4b03dd49b92d458.sample"
+
+[deps]
+
+source_file="res://entities/units/enemies/jungle/basic/oviraptor/oviraptor_charge.wav"
+dest_files=[ "res://.import/oviraptor_charge.wav-8fa8c4ab0a450c2ae4b03dd49b92d458.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

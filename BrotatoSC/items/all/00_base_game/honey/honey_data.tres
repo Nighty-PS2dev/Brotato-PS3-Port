@@ -1,0 +1,33 @@
+[gd_resource type="Resource" load_steps=9 format=2]
+
+[ext_resource path="res://items/all/00_base_game/honey/honey_icon.png" type="Texture" id=1]
+[ext_resource path="res://items/all/00_base_game/honey/effects/honey_effect_4.tres" type="Resource" id=2]
+[ext_resource path="res://items/all/00_base_game/honey/effects/honey_effect_0.tres" type="Resource" id=3]
+[ext_resource path="res://items/all/00_base_game/honey/effects/honey_effect_1.tres" type="Resource" id=4]
+[ext_resource path="res://items/all/00_base_game/honey/appearances/honey_app_0.tres" type="Resource" id=5]
+[ext_resource path="res://items/all/00_base_game/honey/effects/honey_effect_3.tres" type="Resource" id=6]
+[ext_resource path="res://items/all/00_base_game/honey/effects/honey_effect_2.tres" type="Resource" id=7]
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=8]
+
+[resource]
+script = ExtResource( 8 )
+my_id = "item_honey"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 1 )
+name = "ITEM_HONEY"
+tier = 2
+value = 70
+effects = [ ExtResource( 3 ), ExtResource( 4 ), ExtResource( 7 ), ExtResource( 6 ), ExtResource( 2 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+max_nb = -1
+item_appearances = [ ExtResource( 5 ) ]
+tags = [ "stat_ranged_damage", "explosive" ]
+minimum_difficulty = 0

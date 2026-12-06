@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=4 format=2]
+
+[ext_resource path="res://effects/items/dart_trap_effect.gd" type="Script" id=1]
+[ext_resource path="res://entities/structures/dart_trap/dart_trap.tscn" type="PackedScene" id=2]
+[ext_resource path="res://items/all/04_primal_dread/dart_trap/dart_trap_stats.tres" type="Resource" id=3]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "effect_dart_trap"
+value = 1
+custom_key = ""
+storage_method = 0
+effect_sign = 3
+custom_args = [  ]
+spawn_cooldown = 6
+scene = ExtResource( 2 )
+stats = ExtResource( 3 )
+effects = [  ]
+spawn_in_center = -1
+spawn_around_player = -1
+can_be_grouped = false
+is_pet = false
+tracking_key = ""
+nb_darts = 9

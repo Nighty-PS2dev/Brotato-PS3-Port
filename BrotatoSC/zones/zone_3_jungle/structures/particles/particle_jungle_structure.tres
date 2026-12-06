@@ -1,0 +1,8 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://zones/generation_elements/particles_above.gd" type="Script" id=1]
+[ext_resource path="res://zones/zone_3_jungle/structures/particles/particle_jungle.tscn" type="PackedScene" id=2]
+
+[resource]
+script = ExtResource( 1 )
+particles_scene = ExtResource( 2 )

@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/big_laser_loop.mp3-a2a8968a64733e307c9964b102de4ab5.mp3str"
+
+[deps]
+
+source_file="res://kinematics_lab/big_laser_loop.mp3"
+dest_files=[ "res://.import/big_laser_loop.mp3-a2a8968a64733e307c9964b102de4ab5.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,19 @@
+[remap]
+
+importer="texture_atlas"
+type="Texture"
+path="res://.import/dig_site_1.png-89e8e410778046c6610b56a8c52bdac1.res"
+group_file="res://entities/gpe/dig_site/dig_site.png"
+valid=true
+[deps]
+
+
+source_file="res://entities/gpe/dig_site/dig_site_1.png"
+dest_files=[ "res://.import/dig_site_1.png-89e8e410778046c6610b56a8c52bdac1.res" ]
+
+[params]
+
+atlas_file="res://entities/gpe/dig_site/dig_site.png"
+import_mode=0
+crop_to_region=false
+trim_alpha_border_from_region=true

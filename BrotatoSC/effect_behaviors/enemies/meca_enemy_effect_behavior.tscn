@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://particles/curse/curse_particles.tscn" type="PackedScene" id=1]
+[ext_resource path="res://effect_behaviors/enemies/meca_enemy_effect_behavior.gd" type="Script" id=2]
+[ext_resource path="res://particles/sprites/particle_techno_animation.png" type="Texture" id=3]
+
+[sub_resource type="CanvasItemMaterial" id=1]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 11
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="Gradient" id=2]
+offsets = PoolRealArray( 0, 0.379242, 0.482759, 1 )
+colors = PoolColorArray( 0.308273, 0.669802, 0.886719, 0, 0.433594, 0.986725, 1, 1, 0.175873, 0.518297, 0.882813, 1, 0.117615, 0.236109, 0.640625, 0 )
+
+[sub_resource type="Gradient" id=3]
+offsets = PoolRealArray( 0, 0.34471, 1 )
+colors = PoolColorArray( 1, 1, 1, 0, 0.414062, 0.794006, 1, 1, 0.195313, 0, 1, 0 )
+
+[node name="MecaEnemyEffectBehavior" type="Node2D"]
+script = ExtResource( 2 )
+
+[node name="CurseParticles" parent="." instance=ExtResource( 1 )]
+material = SubResource( 1 )
+texture = ExtResource( 3 )
+emission_sphere_radius = 23.66
+orbit_velocity = 0.0
+damping = 48.88
+scale_amount = 0.6
+color = Color( 1, 1, 1, 0.305882 )
+color_ramp = SubResource( 2 )
+anim_speed = 1.2
+anim_speed_random = 0.02
+
+[node name="CPUParticles2D" parent="CurseParticles" index="0"]
+lifetime = 0.5
+scale_amount = 0.9
+color = Color( 0.27, 0.27, 0.27, 1 )
+color_initial_ramp = SubResource( 3 )
+
+[editable path="CurseParticles"]

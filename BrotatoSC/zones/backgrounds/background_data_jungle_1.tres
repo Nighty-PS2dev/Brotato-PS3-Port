@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=16 format=2]
+
+[ext_resource path="res://zones/backgrounds/background_data.gd" type="Script" id=1]
+[ext_resource path="res://resources/tiles/icon_jungle_1.png" type="Texture" id=2]
+[ext_resource path="res://resources/tiles/tiles_jungle_1.png" type="Texture" id=3]
+[ext_resource path="res://zones/zone_3_jungle/structures/jungle_multiply_texture.tres" type="Resource" id=4]
+[ext_resource path="res://zones/zone_3_jungle/structures/jungle_add_texture.tres" type="Resource" id=5]
+[ext_resource path="res://zones/zone_3_jungle/structures/god_rays/god_ray_structure.tres" type="Resource" id=6]
+[ext_resource path="res://zones/zone_3_jungle/structures/ferns/ferns_structure.tres" type="Resource" id=7]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/rocks_jungle_structure.tres" type="Resource" id=8]
+[ext_resource path="res://zones/zone_3_jungle/structures/particles/particle_jungle_structure.tres" type="Resource" id=9]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/ferns_jungle_structure.tres" type="Resource" id=10]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/trees_jungle_structure.tres" type="Resource" id=11]
+[ext_resource path="res://items/consumables/legendary_item_box/legendary_item_box_jungle.png" type="Texture" id=12]
+[ext_resource path="res://items/consumables/fruit/fruit_jungle.png" type="Texture" id=13]
+[ext_resource path="res://items/consumables/item_box/item_box_jungle.png" type="Texture" id=14]
+[ext_resource path="res://zones/zone_3_jungle/ambiant_jungle.mp3" type="AudioStream" id=15]
+
+[resource]
+script = ExtResource( 1 )
+name = "BG_JUNGLE_1"
+icon = ExtResource( 2 )
+outline_color = Color( 0.25098, 0.376471, 0.341176, 1 )
+tiles_sprite = ExtResource( 3 )
+structures_generation = [ ExtResource( 11 ), ExtResource( 6 ), ExtResource( 7 ), ExtResource( 10 ), ExtResource( 8 ), ExtResource( 9 ), ExtResource( 5 ), ExtResource( 4 ) ]
+ambient_stream = ExtResource( 15 )
+ambient_volume_db = 1.0
+fruit_sprite = ExtResource( 13 )
+item_box_sprite = ExtResource( 14 )
+legendary_box_sprite = ExtResource( 12 )

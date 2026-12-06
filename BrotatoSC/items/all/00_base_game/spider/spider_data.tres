@@ -1,0 +1,32 @@
+[gd_resource type="Resource" load_steps=8 format=2]
+
+[ext_resource path="res://items/all/00_base_game/spider/spider_effect_3.tres" type="Resource" id=1]
+[ext_resource path="res://items/all/00_base_game/spider/spider_effect_4.tres" type="Resource" id=2]
+[ext_resource path="res://items/all/00_base_game/spider/spider_appearance.tres" type="Resource" id=3]
+[ext_resource path="res://items/all/00_base_game/spider/spider_effect_2.tres" type="Resource" id=4]
+[ext_resource path="res://items/all/00_base_game/spider/spider_effect_1.tres" type="Resource" id=5]
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=6]
+[ext_resource path="res://items/all/00_base_game/spider/spider_icon.png" type="Texture" id=7]
+
+[resource]
+script = ExtResource( 6 )
+my_id = "item_spider"
+unlocked_by_default = false
+can_be_looted = true
+icon = ExtResource( 7 )
+name = "ITEM_SPIDER"
+tier = 3
+value = 110
+effects = [ ExtResource( 5 ), ExtResource( 4 ), ExtResource( 1 ), ExtResource( 2 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+max_nb = -1
+item_appearances = [ ExtResource( 3 ) ]
+tags = [ "stat_percent_damage", "stat_attack_speed" ]
+minimum_difficulty = 0

@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Primal Dread - 1st track (V2).mp3-45e53044de4e3968c6756af71045788c.mp3str"
+
+[deps]
+
+source_file="res://resources/music/streamer_mode/Primal Dread - 1st track (V2).mp3"
+dest_files=[ "res://.import/Primal Dread - 1st track (V2).mp3-45e53044de4e3968c6756af71045788c.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

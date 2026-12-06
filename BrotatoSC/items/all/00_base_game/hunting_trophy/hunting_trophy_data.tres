@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
+[ext_resource path="res://items/all/00_base_game/hunting_trophy/hunting_trophy_appearance_1.tres" type="Resource" id=2]
+[ext_resource path="res://items/all/00_base_game/hunting_trophy/hunting_trophy_effect_1.tres" type="Resource" id=3]
+[ext_resource path="res://items/all/00_base_game/hunting_trophy/hunting_trophy_appearance_2.tres" type="Resource" id=4]
+[ext_resource path="res://items/all/00_base_game/hunting_trophy/hunting_trophy_icon.png" type="Texture" id=5]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "item_hunting_trophy"
+unlocked_by_default = false
+can_be_looted = true
+icon = ExtResource( 5 )
+name = "ITEM_HUNTING_TROPHY"
+tier = 2
+value = 55
+effects = [ ExtResource( 3 ) ]
+tracking_text = "MATERIALS_GAINED"
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+max_nb = 3
+item_appearances = [ ExtResource( 2 ), ExtResource( 4 ) ]
+tags = [ "stat_crit_chance" ]
+minimum_difficulty = 0

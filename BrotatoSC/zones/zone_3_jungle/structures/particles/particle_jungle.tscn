@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://particles/sprites/particle_11.png" type="Texture" id=1]
+
+[sub_resource type="CanvasItemMaterial" id=14]
+blend_mode = 1
+
+[sub_resource type="Gradient" id=15]
+offsets = PoolRealArray( 0, 0.412037, 1 )
+colors = PoolColorArray( 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0 )
+
+[sub_resource type="Gradient" id=16]
+offsets = PoolRealArray( 0, 0.993056 )
+colors = PoolColorArray( 0.655762, 1, 0.53125, 1, 0.115417, 0.476563, 0.205704, 1 )
+
+[node name="CPUParticles2D" type="CPUParticles2D"]
+material = SubResource( 14 )
+position = Vector2( 1916, 1080 )
+amount = 26
+lifetime = 12.0
+preprocess = 25.0
+randomness = 0.17
+lifetime_randomness = 0.32
+texture = ExtResource( 1 )
+emission_shape = 2
+emission_rect_extents = Vector2( 1920, 1080 )
+spread = 180.0
+gravity = Vector2( 0, 10 )
+initial_velocity = 25.52
+initial_velocity_random = 0.28
+angle = 720.0
+angle_random = 1.0
+scale_amount = 0.1
+scale_amount_random = 0.68
+color_ramp = SubResource( 15 )
+color_initial_ramp = SubResource( 16 )

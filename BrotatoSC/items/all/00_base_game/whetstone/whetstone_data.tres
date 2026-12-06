@@ -1,0 +1,29 @@
+[gd_resource type="Resource" load_steps=5 format=2]
+
+[ext_resource path="res://items/all/00_base_game/whetstone/whetstone_effect_2.tres" type="Resource" id=1]
+[ext_resource path="res://items/all/00_base_game/whetstone/whetstone_effect_1.tres" type="Resource" id=2]
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=3]
+[ext_resource path="res://items/all/00_base_game/whetstone/whetstone_icon.png" type="Texture" id=4]
+
+[resource]
+script = ExtResource( 3 )
+my_id = "item_whetstone"
+unlocked_by_default = false
+can_be_looted = true
+icon = ExtResource( 4 )
+name = "ITEM_WHETSTONE"
+tier = 1
+value = 40
+effects = [ ExtResource( 2 ), ExtResource( 1 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+max_nb = -1
+item_appearances = [  ]
+tags = [ "stat_lifesteal" ]
+minimum_difficulty = 0

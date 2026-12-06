@@ -1,0 +1,29 @@
+[gd_resource type="Resource" load_steps=5 format=2]
+
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
+[ext_resource path="res://items/all/04_primal_dread/cybernetic_arm/cybernetic_arm_icon.png" type="Texture" id=2]
+[ext_resource path="res://items/all/04_primal_dread/cybernetic_arm/cybernetic_arm_effect_0.tres" type="Resource" id=3]
+[ext_resource path="res://items/all/04_primal_dread/cybernetic_arm/cybernetic_arm_appearance.tres" type="Resource" id=5]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "item_cybernetic_arm"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "ITEM_CYBERNETIC_ARM"
+tier = 3
+value = 100
+effects = [ ExtResource( 3 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+max_nb = 1
+item_appearances = [ ExtResource( 5 ) ]
+tags = [ "stat_percent_damage" ]
+minimum_difficulty = 0

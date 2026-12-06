@@ -1,0 +1,32 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://items/consumables/consumable_data.gd" type="Script" id=1]
+[ext_resource path="res://items/consumables/fruit/comedy_bite_chew_01.wav" type="AudioStream" id=2]
+[ext_resource path="res://items/consumables/fruit/comedy_bite_chew_02.wav" type="AudioStream" id=3]
+[ext_resource path="res://items/consumables/fruit/comedy_bite_chew_03.wav" type="AudioStream" id=4]
+[ext_resource path="res://items/consumables/mutant_fruit/mutant_fruit_effect.tres" type="Resource" id=5]
+[ext_resource path="res://items/consumables/mutant_fruit/mutant_fruit.png" type="Texture" id=6]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "mutant_consumable_fruit"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 6 )
+name = "MUTANT_CONSUMABLE_FRUIT"
+tier = 0
+value = 1
+effects = [ ExtResource( 5 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 5
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+max_nb = -1
+item_appearances = [  ]
+tags = [  ]
+to_be_processed_at_end_of_wave = false
+attracted_at_end_of_wave = false
+pickup_sounds = [ ExtResource( 2 ), ExtResource( 3 ), ExtResource( 4 ) ]

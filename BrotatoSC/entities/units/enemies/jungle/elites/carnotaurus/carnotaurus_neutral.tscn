@@ -1,0 +1,232 @@
+[gd_scene load_steps=17 format=2]
+
+[ext_resource path="res://entities/units/enemies/attack_behaviors/shooting_attack_behavior.gd" type="Script" id=1]
+[ext_resource path="res://entities/units/enemies/jungle/elites/carnotaurus/carnotaurus_stats.tres" type="Resource" id=2]
+[ext_resource path="res://entities/units/enemies/bosses/boss.tscn" type="PackedScene" id=3]
+[ext_resource path="res://entities/units/enemies/bosses/boss_state.tscn" type="PackedScene" id=4]
+[ext_resource path="res://entities/units/enemies/jungle/elites/carnotaurus/carnotaurus_meca.png" type="Texture" id=5]
+[ext_resource path="res://entities/units/enemies/jungle/elites/carnotaurus/shadow.png" type="Texture" id=6]
+[ext_resource path="res://entities/units/enemies/jungle/elites/carnotaurus/land_shadow_warning.png" type="Texture" id=7]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/jump_attack_behavior.gd" type="Script" id=8]
+[ext_resource path="res://entities/units/enemies/jungle/elites/carnotaurus/carnotaurus.gd" type="Script" id=9]
+[ext_resource path="res://entities/units/enemies/jungle/elites/carnotaurus/carnotaurus.png" type="Texture" id=10]
+[ext_resource path="res://entities/units/enemies/jungle/elites/carnotaurus/carnotaurus_mutant.png" type="Texture" id=11]
+
+[sub_resource type="CircleShape2D" id=1]
+radius = 56.5685
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 32.0
+
+[sub_resource type="CircleShape2D" id=3]
+radius = 40.7922
+
+[sub_resource type="Animation" id=4]
+resource_name = "jump_land"
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.4 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 0.65 ), Vector2( 1, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Animation/Sprite:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.4 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 2, -10 ), Vector2( 2, -35 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Animation/Sprite:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.4 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.15, 0.65 ), Vector2( 1, 1 ) ]
+}
+
+[sub_resource type="Animation" id=5]
+resource_name = "jump_prepare"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.001, 1.3, 1.4 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ), Vector2( 1, 1 ), Vector2( 1, 0.75 ), Vector2( 1, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Animation/Sprite:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 1.3, 1.4 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 2, -38.1252 ), Vector2( 2, -15 ), Vector2( 2, -45 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Animation/Sprite:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 1.3, 1.4 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ), Vector2( 1.25, 0.65 ), Vector2( 0.75, 1.15 ) ]
+}
+
+[node name="Boss4" instance=ExtResource( 3 )]
+script = ExtResource( 9 )
+can_be_boosted = false
+stats = ExtResource( 2 )
+flash_shield_mat = null
+aim_shape_path = NodePath("")
+flash_duration = 0.1
+shield_flash_duration = 0.05
+enemy_id = "carnotaurus"
+is_flying = false
+evolution_meca = ExtResource( 5 )
+evolution_mutant = ExtResource( 11 )
+_is_mutant = false
+_is_meca = false
+_is_charmed = false
+use_fullscreen_lifebar = false
+fullscreen_boss_name = ""
+
+[node name="Animation" parent="." index="0"]
+position = Vector2( 0, -20 )
+
+[node name="Sprite" parent="Animation" index="0"]
+position = Vector2( 2, -45 )
+z_index = 1
+texture = ExtResource( 10 )
+
+[node name="Collision" parent="." index="1"]
+position = Vector2( 0, -32 )
+shape = SubResource( 1 )
+
+[node name="Collision" parent="Hurtbox" index="0"]
+position = Vector2( 0, 0 )
+shape = SubResource( 2 )
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 0, -16 )
+shape = SubResource( 3 )
+
+[node name="AnimationPlayer" parent="." index="4"]
+anims/jump_land = SubResource( 4 )
+anims/jump_prepare = SubResource( 5 )
+
+[node name="AttackBehavior" parent="." index="7"]
+script = ExtResource( 8 )
+cooldown = 3.0
+jump_duration = 1.2
+jump_height = 150.0
+jump_delay = 0.6
+landing_radius = 250.0
+landing_cooldown = 1.0
+damage = 50
+min_range = 200
+max_range = 1000
+
+[node name="Shadow" type="Sprite" parent="AttackBehavior" index="0"]
+unique_name_in_owner = true
+position = Vector2( -2, -10 )
+scale = Vector2( 1.5, 1.5 )
+texture = ExtResource( 6 )
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="Land_shadow_warning" type="Sprite" parent="AttackBehavior" index="1"]
+unique_name_in_owner = true
+visible = false
+position = Vector2( -2, -10 )
+scale = Vector2( 2, 2 )
+texture = ExtResource( 7 )
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="State1" parent="States" index="0" instance=ExtResource( 4 )]
+hp_start = 0.5
+timer_start = 40.0
+
+[node name="AttackBehavior" parent="States/State1" index="1"]
+position = Vector2( 50, -100 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_speed = 600
+cooldown = 30.0
+initial_cooldown = 45
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 3
+long_cooldown = 120
+damage_increase_each_wave = 1.15
+max_range = 850
+attack_anim_speed = 2.0
+number_projectiles = 12
+projectile_spread = 0.3
+projectile_spawn_spread = 150
+delete_projectile_on_death = true
+parallel_spacing = 0.0
+use_transform_offset = true
+move_locked = true
+recovery_cooldown = 45
+
+[node name="CheckStateTimer" parent="." index="11"]
+wait_time = 20.0
+
+[node name="LifeBar" parent="." index="12"]
+margin_top = -184.0
+margin_bottom = -168.0
+
+[node name="LandShoot" type="Node2D" parent="." index="14"]
+unique_name_in_owner = true
+script = ExtResource( 1 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_speed = 400
+cooldown = 45.0
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 1
+long_cooldown = 45
+damage_increase_each_wave = 1.15
+max_range = 99999
+number_projectiles = 14
+projectile_spawn_spread = 25
+projectile_spawn_only_on_borders = true
+constant_spread = true
+shoot_away_from_unit = true
+rotate_projectile = false
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]
+[editable path="States/State1"]

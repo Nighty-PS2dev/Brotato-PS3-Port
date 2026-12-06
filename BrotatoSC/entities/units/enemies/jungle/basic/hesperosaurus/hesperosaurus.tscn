@@ -1,0 +1,107 @@
+[gd_scene load_steps=15 format=2]
+
+[ext_resource path="res://entities/units/enemies/jungle/basic/hesperosaurus/hesperosaurus_stats.tres" type="Resource" id=1]
+[ext_resource path="res://entities/units/enemies/enemy.tscn" type="PackedScene" id=2]
+[ext_resource path="res://entities/units/enemies/jungle/basic/hesperosaurus/hesperosaurus.png" type="Texture" id=3]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/shooting_attack_behavior.gd" type="Script" id=4]
+[ext_resource path="res://entities/units/movement_behaviors/target_rand_pos_around_player_movement_behavior.gd" type="Script" id=5]
+[ext_resource path="res://projectiles/slash/slash_projectile_2.tscn" type="PackedScene" id=7]
+[ext_resource path="res://entities/units/enemies/jungle/basic/hesperosaurus/hesperosaurus_mutant.png" type="Texture" id=8]
+[ext_resource path="res://entities/units/enemies/jungle/basic/hesperosaurus/hesperosaurus_meca.png" type="Texture" id=9]
+[ext_resource path="res://projectiles/acid_projectile/acid_projectile.tscn" type="PackedScene" id=10]
+[ext_resource path="res://projectiles/pillar_enemy/pillar_projectile.tscn" type="PackedScene" id=11]
+[ext_resource path="res://entities/units/movement_behaviors/detect_evolution_attack_behavior.gd" type="Script" id=12]
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 53.0
+
+[sub_resource type="CircleShape2D" id=3]
+radius = 47.0106
+
+[sub_resource type="CircleShape2D" id=4]
+radius = 35.0571
+
+[node name="Enemy" instance=ExtResource( 2 )]
+stats = ExtResource( 1 )
+flash_shield_mat = null
+enemy_id = "hesperosaurus"
+evolution_meca = ExtResource( 9 )
+evolution_mutant = ExtResource( 8 )
+_is_mutant = false
+_is_meca = false
+
+[node name="Sprite" parent="Animation" index="0"]
+position = Vector2( 0, -21 )
+texture = ExtResource( 3 )
+
+[node name="Collision" parent="." index="1"]
+position = Vector2( 0, -36 )
+shape = SubResource( 2 )
+
+[node name="Collision" parent="Hurtbox" index="0"]
+position = Vector2( 0, -13 )
+shape = SubResource( 3 )
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 0, -17 )
+shape = SubResource( 4 )
+
+[node name="MovementBehavior" parent="." index="6"]
+script = ExtResource( 5 )
+range_around_player = 300
+range_randomization = 100
+update_every_x_frames = -1
+
+[node name="AttackBehavior" parent="." index="7"]
+script = ExtResource( 12 )
+
+[node name="AttackBehaviorNormal" type="Node2D" parent="AttackBehavior" index="0"]
+script = ExtResource( 4 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 11 )
+projectile_speed = 500
+speed_change_after_each_projectile = -35
+number_projectiles = 3
+projectile_spread = 0.6
+constant_spread = true
+constant_spread_rand_base_pos = 1.0
+min_projectile_scale = 0.55
+
+[node name="AttackBehaviorMutant" type="Node2D" parent="AttackBehavior" index="1"]
+script = ExtResource( 4 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 10 )
+projectile_speed = 600
+speed_change_after_each_projectile = -35
+cooldown = 45.0
+max_cd_randomization = 5
+number_projectiles = 4
+projectile_spread = 0.6
+constant_spread = true
+constant_spread_rand_base_pos = 1.0
+min_projectile_scale = 0.55
+
+[node name="AttackBehaviorMeca" type="Node2D" parent="AttackBehavior" index="2"]
+script = ExtResource( 4 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 7 )
+projectile_speed = 600
+speed_change_after_each_projectile = -35
+cooldown = 80.0
+max_cd_randomization = 20
+damage = 3
+number_projectiles = 4
+projectile_spread = 0.5
+constant_spread = true
+constant_spread_rand_base_pos = 1.0
+scale_projectiles_with_count = true
+min_projectile_scale = 0.55
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]

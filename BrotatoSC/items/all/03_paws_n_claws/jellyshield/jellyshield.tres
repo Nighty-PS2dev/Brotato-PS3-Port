@@ -1,0 +1,29 @@
+[gd_resource type="Resource" load_steps=5 format=2]
+
+[ext_resource path="res://items/all/03_paws_n_claws/jellyshield/jellyshield_effect_1.tres" type="Resource" id=1]
+[ext_resource path="res://items/all/03_paws_n_claws/jellyshield/jellyshield_effect_0.tres" type="Resource" id=2]
+[ext_resource path="res://items/all/03_paws_n_claws/jellyshield/jellyshield_egg_icon.png" type="Texture" id=3]
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=4]
+
+[resource]
+script = ExtResource( 4 )
+my_id = "item_jellyshield"
+unlocked_by_default = false
+can_be_looted = true
+icon = ExtResource( 3 )
+name = "ITEM_JELLYSHIELD"
+tier = 2
+value = 50
+effects = [ ExtResource( 2 ), ExtResource( 1 ) ]
+tracking_text = "INTERCEPTED_PROJECTILES"
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+max_nb = 3
+item_appearances = [  ]
+tags = [ "pet" ]
+minimum_difficulty = 0

@@ -1,0 +1,92 @@
+[gd_resource type="Resource" load_steps=61 format=2]
+
+[ext_resource path="res://dlcs/dlc_2/dlc_2_data.gd" type="Script" id=1]
+[ext_resource path="res://zones/backgrounds/background_data_jungle_1.tres" type="Resource" id=2]
+[ext_resource path="res://effects/items/modular_effect.gd" type="Script" id=3]
+[ext_resource path="res://items/consumables/meca_fruit/meca_fruit_data.tres" type="Resource" id=4]
+[ext_resource path="res://items/consumables/mutant_fruit/mutant_fruit_data.tres" type="Resource" id=5]
+[ext_resource path="res://items/consumables/mutation_fruit/mutation_fruit_data.tres" type="Resource" id=6]
+[ext_resource path="res://items/all/04_primal_dread/tumor/tumor_data.tres" type="Resource" id=7]
+[ext_resource path="res://effects/items/effect_option.gd" type="Script" id=8]
+[ext_resource path="res://items/consumables/meca_parts/meca_parts_data.tres" type="Resource" id=9]
+[ext_resource path="res://ui/menus/title_screen/title_screen_dlc2_primalDread/keyart_dlc2_data.tres" type="Resource" id=10]
+[ext_resource path="res://resources/music/streamer_mode/Adonai - Chant.mp3" type="AudioStream" id=11]
+[ext_resource path="res://resources/music/streamer_mode/Adonai - Howler.mp3" type="AudioStream" id=12]
+[ext_resource path="res://resources/music/streamer_mode/Adonai - Voodoo ft. Subkey.mp3" type="AudioStream" id=13]
+[ext_resource path="res://resources/music/streamer_mode/Adonai - Mechasaurus ft. Subkey.mp3" type="AudioStream" id=14]
+[ext_resource path="res://resources/music/streamer_mode/Adonai - The Assembly ft. Subkey.mp3" type="AudioStream" id=15]
+[ext_resource path="res://resources/music/streamer_mode/Adonai - 303 Acid Frogs ft. lahvi.mp3" type="AudioStream" id=16]
+[ext_resource path="res://zones/backgrounds/background_data_jungle_2.tres" type="Resource" id=17]
+[ext_resource path="res://effects/weapons/spawn_structure_every_killed_enemies_effect.gd" type="Script" id=18]
+[ext_resource path="res://entities/units/enemies/jungle/elites/carnotaurus/carnotaurus_meca_item.tres" type="Resource" id=19]
+[ext_resource path="res://entities/units/enemies/jungle/elites/therizinosaurus/therizinosaurus_item.tres" type="Resource" id=20]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_item.tres" type="Resource" id=21]
+[ext_resource path="res://entities/units/enemies/jungle/elites/silesaurus/silesaurus_item.tres" type="Resource" id=22]
+[ext_resource path="res://entities/units/enemies/jungle/basic/dimetrodon/dimetrodon_item.tres" type="Resource" id=23]
+[ext_resource path="res://entities/units/enemies/jungle/basic/lystrosaurus/lystrosaurus_item.tres" type="Resource" id=24]
+[ext_resource path="res://entities/units/enemies/jungle/basic/parasaurolus/parasaurolorus_item.tres" type="Resource" id=25]
+[ext_resource path="res://entities/units/enemies/jungle/basic/iguanodon/iguanodon_item.tres" type="Resource" id=26]
+[ext_resource path="res://entities/units/enemies/jungle/basic/graciliceratops/graciliceratops_item.tres" type="Resource" id=27]
+[ext_resource path="res://entities/units/enemies/jungle/basic/dilophosaurus/dilophosaurus_item.tres" type="Resource" id=28]
+[ext_resource path="res://entities/units/enemies/jungle/basic/giant_dragonfly/giant_dragonfly_item.tres" type="Resource" id=29]
+[ext_resource path="res://entities/units/enemies/jungle/basic/baby_triceratops/baby_triceratops_item.tres" type="Resource" id=30]
+[ext_resource path="res://entities/units/enemies/jungle/basic/pachycephalosaurus/pachycephalosaurus_item.tres" type="Resource" id=31]
+[ext_resource path="res://entities/units/enemies/jungle/basic/baby_trex/baby_trex_item.tres" type="Resource" id=32]
+[ext_resource path="res://entities/units/enemies/jungle/basic/stintaosaurus/stintaosaurus_item.tres" type="Resource" id=33]
+[ext_resource path="res://entities/units/enemies/jungle/basic/velociraptor/velociraptor_item.tres" type="Resource" id=34]
+[ext_resource path="res://entities/units/enemies/jungle/basic/oviraptor/oviraptor_item.tres" type="Resource" id=35]
+[ext_resource path="res://entities/units/enemies/jungle/basic/hesperosaurus/hesperosaurus_item.tres" type="Resource" id=36]
+[ext_resource path="res://entities/units/enemies/jungle/basic/gallimimus/gallimimus_item.tres" type="Resource" id=37]
+[ext_resource path="res://entities/units/enemies/jungle/basic/pachyrhinosaurus/pachyrhinosaurus_item.tres" type="Resource" id=38]
+[ext_resource path="res://entities/units/enemies/jungle/basic/enigmacursor/enigmacursor_item.tres" type="Resource" id=39]
+[ext_resource path="res://entities/units/enemies/jungle/basic/stegosaurus/stegosaurus_item.tres" type="Resource" id=40]
+[ext_resource path="res://entities/units/enemies/jungle/basic/baby_pterosaur/baby_pterosaur_item.tres" type="Resource" id=41]
+[ext_resource path="res://entities/units/enemies/jungle/basic/triceratops/triceratops_item.tres" type="Resource" id=42]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/tyrannosaurus/tyranosaurus_item.tres" type="Resource" id=43]
+[ext_resource path="res://entities/units/enemies/jungle/elites/diplodocus/diplodocus_item.tres" type="Resource" id=44]
+[ext_resource path="res://entities/units/enemies/jungle/basic/dino_egg/dino_egg_item.tres" type="Resource" id=45]
+[ext_resource path="res://entities/units/enemies/jungle/basic/alamosaurus/alamosaurus_item.tres" type="Resource" id=46]
+[ext_resource path="res://entities/units/enemies/jungle/elites/baryonyx/baryonyx_item.tres" type="Resource" id=47]
+[ext_resource path="res://entities/units/enemies/jungle/basic/pterosaur/pterosaur_item.tres" type="Resource" id=48]
+[ext_resource path="res://entities/units/enemies/jungle/basic/ankylosaurus/ankylosaurus_item.tres" type="Resource" id=49]
+[ext_resource path="res://entities/units/enemies/jungle/basic/carnivorus_plant/carnivorus_plant_item.tres" type="Resource" id=50]
+[ext_resource path="res://entities/units/enemies/jungle/elites/quetzalcoatlus/quetzalcoatlus_item.tres" type="Resource" id=51]
+[ext_resource path="res://entities/units/enemies/jungle/basic/pyroraptor/pyroraptor_item.tres" type="Resource" id=52]
+[ext_resource path="res://entities/units/enemies/jungle/basic/carnivorous_plant_mother/carnivorus_plant_mother_item.tres" type="Resource" id=53]
+[ext_resource path="res://entities/units/enemies/jungle/elites/spinosaurus/spinosaurus_item.tres" type="Resource" id=54]
+[ext_resource path="res://entities/units/enemies/jungle/basic/harpymimus_looter/harpymimus_looter_item.tres" type="Resource" id=55]
+[ext_resource path="res://entities/units/enemies/jungle/basic/evil_mob_jungle/evil_mob_jungle_item.tres" type="Resource" id=57]
+[ext_resource path="res://entities/units/pet/hungry_hungry_dinosaur/hungry_hungry_dinosaur_item.tres" type="Resource" id=58]
+[ext_resource path="res://entities/units/pet/mosquitor/mosquitor_item.tres" type="Resource" id=59]
+[ext_resource path="res://entities/units/pet/ammosaurus/ammosaurus_item.tres" type="Resource" id=60]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_foot/brachiosaurus_foot_item.tres" type="Resource" id=61]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "primal_dread"
+groups_in_all_zones = [  ]
+backgrounds = [ ExtResource( 2 ), ExtResource( 17 ) ]
+entities_items = [ ExtResource( 46 ), ExtResource( 49 ), ExtResource( 41 ), ExtResource( 32 ), ExtResource( 30 ), ExtResource( 53 ), ExtResource( 50 ), ExtResource( 28 ), ExtResource( 23 ), ExtResource( 45 ), ExtResource( 39 ), ExtResource( 57 ), ExtResource( 37 ), ExtResource( 29 ), ExtResource( 27 ), ExtResource( 55 ), ExtResource( 36 ), ExtResource( 26 ), ExtResource( 24 ), ExtResource( 35 ), ExtResource( 31 ), ExtResource( 38 ), ExtResource( 25 ), ExtResource( 48 ), ExtResource( 52 ), ExtResource( 40 ), ExtResource( 33 ), ExtResource( 42 ), ExtResource( 34 ), ExtResource( 47 ), ExtResource( 19 ), ExtResource( 44 ), ExtResource( 51 ), ExtResource( 22 ), ExtResource( 54 ), ExtResource( 20 ), ExtResource( 21 ), ExtResource( 61 ), ExtResource( 43 ), ExtResource( 58 ), ExtResource( 59 ), ExtResource( 60 ) ]
+effect_scripts = [ ExtResource( 3 ), ExtResource( 8 ), ExtResource( 18 ) ]
+music_tracks = [ ExtResource( 11 ), ExtResource( 12 ), ExtResource( 14 ), ExtResource( 15 ), ExtResource( 13 ), ExtResource( 16 ) ]
+title_screen_backgrounds = [ ExtResource( 10 ) ]
+tracked_items = {
+}
+base_item_meca_chance = 0.0
+max_meca_item_chance = 0.81
+meca_item_chance_scale = 70.0
+item_base_percent_modifier = 40
+item_random_percent_modifier = 30
+item_percent_modifier_increase_each_wave = 2
+dismantle_base_price = 11
+evolution_fruit_base_chance = 0.02
+meca_fruit = ExtResource( 4 )
+mutant_fruit = ExtResource( 5 )
+mutation_fruit = ExtResource( 6 )
+meca_parts_consumable = ExtResource( 9 )
+tumor = ExtResource( 7 )
+mutation_fruit_chance = 0.04
+meca_parts_chance = 0.025
+mutation_fruit_pity_scale = 20
+mutation_fruit_min_items = 3
+evolution_drop_diminishing = 0.5

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=5 format=2]
+
+[ext_resource path="res://zones/generation_elements/full_screen_texture.gd" type="Script" id=1]
+
+[sub_resource type="CanvasItemMaterial" id=14]
+blend_mode = 3
+
+[sub_resource type="Gradient" id=15]
+offsets = PoolRealArray( 0.326347, 0.994012 )
+colors = PoolColorArray( 1, 1, 1, 1, 0.555771, 0.832031, 0.754333, 1 )
+
+[sub_resource type="GradientTexture2D" id=16]
+gradient = SubResource( 15 )
+fill = 1
+fill_from = Vector2( 0.5, 0.5 )
+fill_to = Vector2( 1, 1 )
+
+[resource]
+script = ExtResource( 1 )
+texture = SubResource( 16 )
+material = SubResource( 14 )

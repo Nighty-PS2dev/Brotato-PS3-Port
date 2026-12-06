@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=11 format=2]
+
+[ext_resource path="res://global/item_set_data.gd" type="Script" id=1]
+[ext_resource path="res://items/all/03_paws_n_claws/catling_gun/catling_gun.tres" type="Resource" id=2]
+[ext_resource path="res://items/all/03_paws_n_claws/lootworm/lootworm.tres" type="Resource" id=3]
+[ext_resource path="res://items/all/03_paws_n_claws/scapegoat/scapegoat.tres" type="Resource" id=4]
+[ext_resource path="res://items/all/03_paws_n_claws/bot_o_mine/bot_o_mine.tres" type="Resource" id=5]
+[ext_resource path="res://items/all/03_paws_n_claws/jellyshield/jellyshield.tres" type="Resource" id=6]
+[ext_resource path="res://items/all/03_paws_n_claws/blazemander/blazemander.tres" type="Resource" id=7]
+[ext_resource path="res://items/all/03_paws_n_claws/doc_moth/doc_moth.tres" type="Resource" id=8]
+[ext_resource path="res://items/all/03_paws_n_claws/bonk_dog/bonk_dog.tres" type="Resource" id=9]
+[ext_resource path="res://items/all/03_paws_n_claws/ratzilla/ratzilla.tres" type="Resource" id=10]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "paws_n_claws_set"
+items = [ ExtResource( 3 ), ExtResource( 8 ), ExtResource( 9 ), ExtResource( 4 ), ExtResource( 2 ), ExtResource( 5 ), ExtResource( 6 ), ExtResource( 7 ), ExtResource( 10 ) ]
+weapons = [  ]
+stats = [  ]
+characters = [  ]
+challenges = [  ]

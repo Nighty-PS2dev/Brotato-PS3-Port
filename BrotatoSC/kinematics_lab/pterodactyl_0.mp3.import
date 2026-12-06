@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/pterodactyl_0.mp3-757b8e8c3888aabec4359f6040534db2.mp3str"
+
+[deps]
+
+source_file="res://kinematics_lab/pterodactyl_0.mp3"
+dest_files=[ "res://.import/pterodactyl_0.mp3-757b8e8c3888aabec4359f6040534db2.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

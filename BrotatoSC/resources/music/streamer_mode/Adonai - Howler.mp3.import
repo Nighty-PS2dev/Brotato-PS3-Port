@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Adonai - Howler.mp3-081e14847370be7875ab68e61654d397.mp3str"
+
+[deps]
+
+source_file="res://resources/music/streamer_mode/Adonai - Howler.mp3"
+dest_files=[ "res://.import/Adonai - Howler.mp3-081e14847370be7875ab68e61654d397.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

@@ -1,0 +1,10 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://effect_behaviors/scenes/evolution_scene_effect_behavior.gd" type="Script" id=1]
+[ext_resource path="res://effect_behaviors/enemies/mutant_enemy_effect_behavior_data.tres" type="Resource" id=2]
+[ext_resource path="res://effect_behaviors/enemies/meca_enemy_effect_behavior_data.tres" type="Resource" id=3]
+
+[node name="EvolutionSceneEffectBehavior" type="Node"]
+script = ExtResource( 1 )
+mutant_enemy_effect_behavior_data = ExtResource( 2 )
+meca_enemy_effect_behavior_data = ExtResource( 3 )

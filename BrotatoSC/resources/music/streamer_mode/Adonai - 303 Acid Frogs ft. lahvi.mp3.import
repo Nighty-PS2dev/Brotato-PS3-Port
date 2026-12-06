@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Adonai - 303 Acid Frogs ft. lahvi.mp3-697ce0eb4f67ab58db83213127bb4f43.mp3str"
+
+[deps]
+
+source_file="res://resources/music/streamer_mode/Adonai - 303 Acid Frogs ft. lahvi.mp3"
+dest_files=[ "res://.import/Adonai - 303 Acid Frogs ft. lahvi.mp3-697ce0eb4f67ab58db83213127bb4f43.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

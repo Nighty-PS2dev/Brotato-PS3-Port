@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://zones/backgrounds/background_data.gd" type="Script" id=1]
+[ext_resource path="res://dlcs/dlc_1/resources/tiles/tiles_0.png" type="Texture" id=2]
+[ext_resource path="res://dlcs/dlc_1/resources/tiles/bg_ocean_icon.png" type="Texture" id=3]
+[ext_resource path="res://zones/zone_2_abyss/resources/fruit.png" type="Texture" id=4]
+[ext_resource path="res://zones/zone_2_abyss/resources/item_box.png" type="Texture" id=5]
+[ext_resource path="res://zones/zone_2_abyss/resources/legendary_item_box.png" type="Texture" id=6]
+
+[resource]
+script = ExtResource( 1 )
+name = "BG_OCEAN"
+icon = ExtResource( 3 )
+outline_color = Color( 0.25098, 0.309804, 0.321569, 1 )
+tiles_sprite = ExtResource( 2 )
+structures_generation = [  ]
+ambient_volume_db = 0.0
+fruit_sprite = ExtResource( 4 )
+item_box_sprite = ExtResource( 5 )
+legendary_box_sprite = ExtResource( 6 )

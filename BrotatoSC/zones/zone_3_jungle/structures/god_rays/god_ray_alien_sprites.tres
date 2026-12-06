@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://zones/generation_elements/sprite_with_random_parameters.gd" type="Script" id=1]
+[ext_resource path="res://zones/zone_3_jungle/structures/god_rays/god_ray_1.PNG" type="Texture" id=2]
+[ext_resource path="res://zones/zone_3_jungle/structures/god_rays/god_ray_0.PNG" type="Texture" id=3]
+[ext_resource path="res://zones/zone_3_jungle/structures/god_rays/god_ray_2.PNG" type="Texture" id=4]
+
+[sub_resource type="CanvasItemMaterial" id=1]
+blend_mode = 1
+
+[resource]
+script = ExtResource( 1 )
+all_sprites = [ ExtResource( 3 ), ExtResource( 2 ), ExtResource( 4 ) ]
+can_be_flip_horizontally = false
+can_be_flip_vertically = false
+custom_material = SubResource( 1 )
+modulate_color = Color( 0.207843, 0.121569, 0.25098, 1 )
+pivot = Vector2( 0.5, 0.94 )
+noise_material_random_wave_size = 0.0
+noise_material_random_wave_speed = 0.0

@@ -1,0 +1,306 @@
+[gd_resource type="VisualShader" load_steps=32 format=2]
+
+[sub_resource type="VisualShaderNodeScalarUniform" id=70]
+uniform_name = "scan_offset"
+hint = 1
+max = 2.0
+default_value_enabled = true
+default_value = 100.0
+
+[sub_resource type="VisualShaderNodeScalarOp" id=71]
+default_input_values = [ 0, 0.0, 1, 100.0 ]
+operator = 2
+
+[sub_resource type="VisualShaderNodeScalarOp" id=72]
+default_input_values = [ 0, 0.0, 1, -100.0 ]
+
+[sub_resource type="VisualShaderNodeVectorOp" id=83]
+
+[sub_resource type="OpenSimplexNoise" id=84]
+lacunarity = 1.12
+
+[sub_resource type="NoiseTexture" id=85]
+seamless = true
+noise = SubResource( 84 )
+
+[sub_resource type="VisualShaderNodeTexture" id=86]
+texture = SubResource( 85 )
+
+[sub_resource type="VisualShaderNodeScalarUniform" id=87]
+uniform_name = "noise_strenght"
+hint = 1
+default_value_enabled = true
+default_value = 0.2
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id=88]
+
+[sub_resource type="VisualShaderNodeInput" id=73]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeScalarOp" id=89]
+operator = 2
+
+[sub_resource type="VisualShaderNodeScalarOp" id=90]
+default_input_values = [ 0, 0.0, 1, -0.5 ]
+
+[sub_resource type="VisualShaderNodeScalarOp" id=91]
+default_input_values = [ 0, 0.0, 1, 0.2 ]
+operator = 2
+
+[sub_resource type="VisualShaderNodeInput" id=92]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeScalarOp" id=93]
+operator = 2
+
+[sub_resource type="VisualShaderNodeScalarUniform" id=94]
+uniform_name = "noise_speed"
+default_value_enabled = true
+default_value = 1.0
+
+[sub_resource type="VisualShaderNodeVectorOp" id=95]
+
+[sub_resource type="VisualShaderNodeInput" id=96]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeInput" id=74]
+input_name = "texture"
+
+[sub_resource type="VisualShaderNodeIf" id=97]
+default_input_values = [ 0, 0.0, 1, 100.0, 2, 1e-05, 3, Vector3( 0, 0, 0 ), 4, Vector3( 0, 0, 0 ), 5, Vector3( 0, 0, 0 ) ]
+
+[sub_resource type="VisualShaderNodeScalarOp" id=98]
+default_input_values = [ 0, 0.0, 1, -100.0 ]
+
+[sub_resource type="VisualShaderNodeScalarOp" id=99]
+default_input_values = [ 0, 0.0, 1, -1.0 ]
+operator = 2
+
+[sub_resource type="VisualShaderNodeScalarOp" id=100]
+default_input_values = [ 0, 0.0, 1, 5.0 ]
+operator = 2
+
+[sub_resource type="VisualShaderNodeScalarOp" id=101]
+operator = 2
+
+[sub_resource type="VisualShaderNodeVectorOp" id=102]
+
+[sub_resource type="VisualShaderNodeScalarOp" id=75]
+default_input_values = [ 0, 0.0, 1, -50.0 ]
+
+[sub_resource type="VisualShaderNodeScalarOp" id=76]
+output_port_for_preview = 0
+operator = 2
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id=77]
+
+[sub_resource type="VisualShaderNodeTexture" id=78]
+source = 5
+
+[sub_resource type="VisualShaderNodeScalarOp" id=79]
+default_input_values = [ 0, 0.0, 1, 100.0 ]
+operator = 2
+
+[sub_resource type="VisualShaderNodeScalarClamp" id=80]
+
+[resource]
+code = "shader_type canvas_item;
+uniform float noise_strenght : hint_range(0, 1) = 0.2;
+uniform float noise_speed = 1;
+uniform sampler2D tex_frg_15;
+uniform float scan_offset : hint_range(0, 2) = 100;
+
+
+
+void vertex() {
+// Output:0
+
+}
+
+void fragment() {
+// Input:3
+
+// Texture:7
+	vec3 n_out7p0;
+	float n_out7p1;
+	{
+		vec4 TEXTURE_tex_read = texture(TEXTURE, UV.xy);
+		n_out7p0 = TEXTURE_tex_read.rgb;
+		n_out7p1 = TEXTURE_tex_read.a;
+	}
+
+// Input:2
+	vec3 n_out2p0 = vec3(UV, 0.0);
+
+// ScalarUniform:17
+	float n_out17p0 = noise_strenght;
+
+// ScalarOp:33
+	float n_in33p1 = 5.00000;
+	float n_out33p0 = n_out17p0 * n_in33p1;
+
+// Input:23
+	float n_out23p0 = TIME;
+
+// ScalarUniform:25
+	float n_out25p0 = noise_speed;
+
+// ScalarOp:24
+	float n_out24p0 = n_out23p0 * n_out25p0;
+
+// Input:27
+	vec3 n_out27p0 = vec3(UV, 0.0);
+
+// VectorOp:26
+	vec3 n_out26p0 = vec3(n_out24p0) + n_out27p0;
+
+// Texture:15
+	vec4 tex_frg_15_read = texture(tex_frg_15, n_out26p0.xy);
+	vec3 n_out15p0 = tex_frg_15_read.rgb;
+	float n_out15p1 = tex_frg_15_read.a;
+
+// VectorDecompose:19
+	float n_out19p0 = n_out15p0.x;
+	float n_out19p1 = n_out15p0.y;
+	float n_out19p2 = n_out15p0.z;
+
+// ScalarOp:21
+	float n_in21p1 = -0.50000;
+	float n_out21p0 = n_out19p0 + n_in21p1;
+
+// ScalarOp:34
+	float n_out34p0 = n_out33p0 * n_out21p0;
+
+// VectorOp:35
+	vec3 n_out35p0 = n_out2p0 + vec3(n_out34p0);
+
+// VectorDecompose:6
+	float n_out6p0 = n_out35p0.x;
+	float n_out6p1 = n_out35p0.y;
+	float n_out6p2 = n_out35p0.z;
+
+// ScalarOp:8
+	float n_in8p1 = 100.00000;
+	float n_out8p0 = n_out6p0 * n_in8p1;
+
+// ScalarUniform:10
+	float n_out10p0 = scan_offset;
+
+// ScalarOp:11
+	float n_in11p1 = 100.00000;
+	float n_out11p0 = n_out10p0 * n_in11p1;
+
+// ScalarOp:12
+	float n_in12p1 = -100.00000;
+	float n_out12p0 = n_out11p0 + n_in12p1;
+
+// ScalarOp:4
+	float n_out4p0 = n_out8p0 + n_out12p0;
+
+// ScalarOp:31
+	float n_in31p1 = -100.00000;
+	float n_out31p0 = n_out4p0 + n_in31p1;
+
+// ScalarOp:32
+	float n_in32p1 = -1.00000;
+	float n_out32p0 = n_out31p0 * n_in32p1;
+
+// If:30
+	float n_in30p1 = 100.00000;
+	float n_in30p2 = 0.00001;
+	vec3 n_out30p0;
+	if(abs(n_out4p0 - n_in30p1) < n_in30p2)
+	{
+		n_out30p0 = vec3(n_out4p0);
+	}
+	else if(n_out4p0 < n_in30p1)
+	{
+		n_out30p0 = vec3(n_out4p0);
+	}
+	else
+	{
+		n_out30p0 = vec3(n_out32p0);
+	}
+
+// ScalarClamp:9
+	float n_in9p1 = 0.00000;
+	float n_in9p2 = 1.00000;
+	float n_out9p0 = clamp(dot(n_out30p0, vec3(0.333333, 0.333333, 0.333333)), n_in9p1, n_in9p2);
+
+// ScalarOp:5
+	float n_out5p0 = n_out9p0 * n_out7p1;
+
+// Output:0
+	COLOR.rgb = n_out7p0;
+	COLOR.a = n_out5p0;
+
+}
+
+void light() {
+// Output:0
+
+}
+"
+graph_offset = Vector2( -2319.02, -27.2393 )
+mode = 1
+flags/light_only = false
+nodes/fragment/0/position = Vector2( 1020, -80 )
+nodes/fragment/2/node = SubResource( 73 )
+nodes/fragment/2/position = Vector2( -1860, 0 )
+nodes/fragment/3/node = SubResource( 74 )
+nodes/fragment/3/position = Vector2( -500, 360 )
+nodes/fragment/4/node = SubResource( 75 )
+nodes/fragment/4/position = Vector2( -400, -260 )
+nodes/fragment/5/node = SubResource( 76 )
+nodes/fragment/5/position = Vector2( 720, -80 )
+nodes/fragment/6/node = SubResource( 77 )
+nodes/fragment/6/position = Vector2( -1100, -280 )
+nodes/fragment/7/node = SubResource( 78 )
+nodes/fragment/7/position = Vector2( -240, 320 )
+nodes/fragment/8/node = SubResource( 79 )
+nodes/fragment/8/position = Vector2( -860, -280 )
+nodes/fragment/9/node = SubResource( 80 )
+nodes/fragment/9/position = Vector2( 460, -180 )
+nodes/fragment/10/node = SubResource( 70 )
+nodes/fragment/10/position = Vector2( -1120, -100 )
+nodes/fragment/11/node = SubResource( 71 )
+nodes/fragment/11/position = Vector2( -820, -100 )
+nodes/fragment/12/node = SubResource( 72 )
+nodes/fragment/12/position = Vector2( -640, -100 )
+nodes/fragment/13/node = SubResource( 83 )
+nodes/fragment/13/position = Vector2( -1651.83, 69.3701 )
+nodes/fragment/15/node = SubResource( 86 )
+nodes/fragment/15/position = Vector2( -2660, 20 )
+nodes/fragment/17/node = SubResource( 87 )
+nodes/fragment/17/position = Vector2( -2620, 280 )
+nodes/fragment/19/node = SubResource( 88 )
+nodes/fragment/19/position = Vector2( -2440, 120 )
+nodes/fragment/20/node = SubResource( 89 )
+nodes/fragment/20/position = Vector2( -1993.07, 185.246 )
+nodes/fragment/21/node = SubResource( 90 )
+nodes/fragment/21/position = Vector2( -2160, 140 )
+nodes/fragment/22/node = SubResource( 91 )
+nodes/fragment/22/position = Vector2( -2220, 340 )
+nodes/fragment/23/node = SubResource( 92 )
+nodes/fragment/23/position = Vector2( -3240, -20 )
+nodes/fragment/24/node = SubResource( 93 )
+nodes/fragment/24/position = Vector2( -3060, -20 )
+nodes/fragment/25/node = SubResource( 94 )
+nodes/fragment/25/position = Vector2( -3380, 40 )
+nodes/fragment/26/node = SubResource( 95 )
+nodes/fragment/26/position = Vector2( -2880, 60 )
+nodes/fragment/27/node = SubResource( 96 )
+nodes/fragment/27/position = Vector2( -3060, 120 )
+nodes/fragment/30/node = SubResource( 97 )
+nodes/fragment/30/position = Vector2( 240, -420 )
+nodes/fragment/31/node = SubResource( 98 )
+nodes/fragment/31/position = Vector2( -220, -480 )
+nodes/fragment/32/node = SubResource( 99 )
+nodes/fragment/32/position = Vector2( -40, -480 )
+nodes/fragment/33/node = SubResource( 100 )
+nodes/fragment/33/position = Vector2( -2140, -260 )
+nodes/fragment/34/node = SubResource( 101 )
+nodes/fragment/34/position = Vector2( -1900, -240 )
+nodes/fragment/35/node = SubResource( 102 )
+nodes/fragment/35/position = Vector2( -1660, -260 )
+nodes/fragment/connections = PoolIntArray( 3, 0, 7, 2, 5, 0, 0, 1, 7, 1, 5, 1, 6, 0, 8, 0, 8, 0, 4, 0, 10, 0, 11, 0, 11, 0, 12, 0, 12, 0, 4, 1, 2, 0, 13, 0, 7, 0, 0, 0, 15, 0, 19, 0, 20, 0, 13, 1, 19, 0, 21, 0, 21, 0, 20, 0, 17, 0, 22, 0, 22, 0, 20, 1, 23, 0, 24, 0, 25, 0, 24, 1, 24, 0, 26, 0, 27, 0, 26, 1, 26, 0, 15, 0, 9, 0, 5, 0, 4, 0, 30, 5, 4, 0, 30, 3, 4, 0, 31, 0, 31, 0, 32, 0, 4, 0, 30, 0, 32, 0, 30, 4, 30, 0, 9, 0, 17, 0, 33, 0, 21, 0, 34, 1, 33, 0, 34, 0, 2, 0, 35, 0, 34, 0, 35, 1, 35, 0, 6, 0 )

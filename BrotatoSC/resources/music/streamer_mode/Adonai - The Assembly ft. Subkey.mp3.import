@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Adonai - The Assembly ft. Subkey.mp3-64237a9bbfb1caa28e8161a35473a5fc.mp3str"
+
+[deps]
+
+source_file="res://resources/music/streamer_mode/Adonai - The Assembly ft. Subkey.mp3"
+dest_files=[ "res://.import/Adonai - The Assembly ft. Subkey.mp3-64237a9bbfb1caa28e8161a35473a5fc.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

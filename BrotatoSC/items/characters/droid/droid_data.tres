@@ -1,0 +1,58 @@
+[gd_resource type="Resource" load_steps=25 format=2]
+
+[ext_resource path="res://weapons/melee/wrench/1/wrench_data.tres" type="Resource" id=1]
+[ext_resource path="res://items/characters/character_data.gd" type="Script" id=2]
+[ext_resource path="res://weapons/melee/screwdriver/1/screwdriver_data.tres" type="Resource" id=3]
+[ext_resource path="res://weapons/ranged/shredder/1/shredder_data.tres" type="Resource" id=4]
+[ext_resource path="res://weapons/ranged/laser_gun/1/laser_gun_data.tres" type="Resource" id=5]
+[ext_resource path="res://weapons/ranged/medical_gun/1/medical_gun_data.tres" type="Resource" id=6]
+[ext_resource path="res://weapons/ranged/smg/1/smg_data.tres" type="Resource" id=7]
+[ext_resource path="res://weapons/ranged/rail_gun/1/rail_gun_1_data.tres" type="Resource" id=8]
+[ext_resource path="res://weapons/ranged/double_barrel_shotgun/1/double_barrel_shotgun_data.tres" type="Resource" id=9]
+[ext_resource path="res://weapons/ranged/pistol/1/pistol_data.tres" type="Resource" id=10]
+[ext_resource path="res://items/characters/droid/droid_icon.png" type="Texture" id=13]
+[ext_resource path="res://items/characters/droid/appearance/droid_app_skin.tres" type="Resource" id=14]
+[ext_resource path="res://items/characters/droid/appearance/droid_app_leg_r.tres" type="Resource" id=15]
+[ext_resource path="res://items/characters/droid/appearance/droid_app_mouth.tres" type="Resource" id=16]
+[ext_resource path="res://items/characters/droid/appearance/droid_app_eyes.tres" type="Resource" id=17]
+[ext_resource path="res://items/characters/droid/appearance/droid_app_leg_l.tres" type="Resource" id=18]
+[ext_resource path="res://items/characters/droid/appearance/droid_app_top_left.tres" type="Resource" id=19]
+[ext_resource path="res://items/characters/droid/droid_effect_meca_only.tres" type="Resource" id=20]
+[ext_resource path="res://items/characters/droid/droid_effect_evolution_end_of_wave.tres" type="Resource" id=21]
+[ext_resource path="res://items/characters/droid/droid_effect_no_level_upgrades.tres" type="Resource" id=22]
+[ext_resource path="res://items/characters/droid/droid_effect_materials_as_health.tres" type="Resource" id=23]
+[ext_resource path="res://items/characters/droid/droid_effect_enemy_damage_on_level_up.tres" type="Resource" id=24]
+[ext_resource path="res://items/characters/droid/droid_effect_meca_parts_on_level_up.tres" type="Resource" id=25]
+[ext_resource path="res://weapons/ranged/carbon_bow/1/carbon_bow_1_data.tres" type="Resource" id=26]
+
+[resource]
+script = ExtResource( 2 )
+my_id = "character_droid"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 13 )
+name = "CHARACTER_DROID"
+tier = 0
+value = 1
+effects = [ ExtResource( 23 ), ExtResource( 20 ), ExtResource( 25 ), ExtResource( 24 ), ExtResource( 22 ), ExtResource( 21 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = "evolution"
+max_nb = -1
+item_appearances = [ ExtResource( 17 ), ExtResource( 18 ), ExtResource( 15 ), ExtResource( 16 ), ExtResource( 14 ), ExtResource( 19 ) ]
+tags = [  ]
+minimum_difficulty = 0
+wanted_tags = [  ]
+banned_item_groups = [  ]
+banned_items = [ "item_acid", "item_alien_baby", "item_cake", "item_extra_stomach", "item_jelly", "item_padding", "item_stone_skin", "item_weird_ghost", "item_baby_squid", "item_coral", "item_fairy", "item_fried_rice", "item_medikit", "item_mushroom", "item_penguin", "item_plant", "item_potion", "item_sad_tomato", "item_bat", "item_butterfly", "item_whetstone", "item_alien_magic", "item_alien_worm", "item_blood_leech", "item_broken_mouth", "item_decomposing_flesh", "item_estys_couch", "item_fresh_meat", "item_grinds_magical_leaf", "item_octopus", "item_shmoop", "item_cute_monkey", "item_goblet", "item_jerky", "item_lemonade", "item_weird_food", "item_torture", "item_fruit_basket", "item_garden", "item_doc_moth", "item_turret_healing", "item_sunken_bell", "item_failsafe_core", "item_barnacle", "item_pocket_watch", "item_sad_tomato" ]
+banned_upgrades = [  ]
+banned_meca_stats = [ "stat_max_hp", "stat_hp_regeneration", "stat_lifesteal" ]
+banned_consumables = [  ]
+starting_weapons = [ ExtResource( 3 ), ExtResource( 1 ), ExtResource( 9 ), ExtResource( 5 ), ExtResource( 6 ), ExtResource( 10 ), ExtResource( 8 ), ExtResource( 4 ), ExtResource( 7 ), ExtResource( 26 ) ]
+starting_items = [  ]
+required_item_set = "primal_dread"

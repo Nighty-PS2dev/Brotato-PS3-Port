@@ -1,0 +1,68 @@
+[gd_resource type="Resource" load_steps=35 format=2]
+
+[ext_resource path="res://items/characters/variant/variant_icon.png" type="Texture" id=1]
+[ext_resource path="res://items/characters/character_data.gd" type="Script" id=2]
+[ext_resource path="res://items/characters/variant/variant_effect_mutate_on_equip.tres" type="Resource" id=3]
+[ext_resource path="res://items/characters/variant/appearance/variant_app_pocket_left.tres" type="Resource" id=16]
+[ext_resource path="res://items/characters/variant/appearance/variant_app_leg_l.tres" type="Resource" id=17]
+[ext_resource path="res://items/characters/variant/appearance/variant_app_eyes.tres" type="Resource" id=18]
+[ext_resource path="res://items/characters/variant/appearance/variant_app_top_right.tres" type="Resource" id=19]
+[ext_resource path="res://items/characters/variant/appearance/variant_app_mouth.tres" type="Resource" id=20]
+[ext_resource path="res://items/characters/variant/appearance/variant_app_leg_r.tres" type="Resource" id=21]
+[ext_resource path="res://items/characters/variant/appearance/variant_app_skin.tres" type="Resource" id=22]
+[ext_resource path="res://items/characters/variant/appearance/variant_app_pocket_right.tres" type="Resource" id=23]
+[ext_resource path="res://items/characters/variant/variant_effect_mutant_only.tres" type="Resource" id=24]
+[ext_resource path="res://items/characters/variant/variant_effect_less_xp.tres" type="Resource" id=25]
+[ext_resource path="res://items/characters/variant/variant_effect_mutate_end_of_wave.tres" type="Resource" id=26]
+[ext_resource path="res://weapons/melee/ghost_flint/1/ghost_flint_data.tres" type="Resource" id=31]
+[ext_resource path="res://weapons/ranged/pistol/1/pistol_data.tres" type="Resource" id=33]
+[ext_resource path="res://weapons/ranged/smg/1/smg_data.tres" type="Resource" id=34]
+[ext_resource path="res://weapons/ranged/double_barrel_shotgun/1/double_barrel_shotgun_data.tres" type="Resource" id=35]
+[ext_resource path="res://weapons/ranged/slingshot/1/slingshot_data.tres" type="Resource" id=36]
+[ext_resource path="res://weapons/ranged/taser/1/taser_data.tres" type="Resource" id=37]
+[ext_resource path="res://weapons/ranged/wand/1/wand_data.tres" type="Resource" id=38]
+[ext_resource path="res://weapons/ranged/icicle/1/icicle_data.tres" type="Resource" id=39]
+[ext_resource path="res://weapons/melee/awl/1/awl_data.tres" type="Resource" id=42]
+[ext_resource path="res://weapons/melee/crowbar/1/crowbar_data.tres" type="Resource" id=43]
+[ext_resource path="res://weapons/melee/whip/1/whip_data.tres" type="Resource" id=46]
+[ext_resource path="res://weapons/ranged/blowgun/1/blowgun_data.tres" type="Resource" id=47]
+[ext_resource path="res://weapons/ranged/sticky_grenade/1/sticky_grenade_data.tres" type="Resource" id=50]
+[ext_resource path="res://weapons/ranged/machinegun/1/machinegun_data.tres" type="Resource" id=51]
+[ext_resource path="res://weapons/ranged/molotov/1/molotov_data.tres" type="Resource" id=52]
+[ext_resource path="res://weapons/ranged/pan_flute/1/pan_flute_data.tres" type="Resource" id=53]
+[ext_resource path="res://weapons/melee/meat_tenderizer/1/meat_tenderizer_1_data.tres" type="Resource" id=54]
+[ext_resource path="res://weapons/melee/flail/1/flail_1_data.tres" type="Resource" id=56]
+[ext_resource path="res://weapons/ranged/carbon_bow/1/carbon_bow_1_data.tres" type="Resource" id=57]
+[ext_resource path="res://weapons/melee/shovel/1/shovel_data.tres" type="Resource" id=58]
+
+[resource]
+script = ExtResource( 2 )
+my_id = "character_variant"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 1 )
+name = "CHARACTER_VARIANT"
+tier = 0
+value = 1
+effects = [ ExtResource( 25 ), ExtResource( 24 ), ExtResource( 26 ), ExtResource( 3 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = "evolution"
+max_nb = -1
+item_appearances = [ ExtResource( 18 ), ExtResource( 17 ), ExtResource( 21 ), ExtResource( 20 ), ExtResource( 16 ), ExtResource( 23 ), ExtResource( 22 ), ExtResource( 19 ) ]
+tags = [  ]
+minimum_difficulty = 0
+wanted_tags = [  ]
+banned_item_groups = [  ]
+banned_items = [  ]
+banned_upgrades = [  ]
+banned_meca_stats = [  ]
+banned_consumables = [  ]
+starting_weapons = [ ExtResource( 31 ), ExtResource( 33 ), ExtResource( 34 ), ExtResource( 35 ), ExtResource( 36 ), ExtResource( 37 ), ExtResource( 38 ), ExtResource( 39 ), ExtResource( 42 ), ExtResource( 43 ), ExtResource( 58 ), ExtResource( 54 ), ExtResource( 46 ), ExtResource( 47 ), ExtResource( 50 ), ExtResource( 51 ), ExtResource( 52 ), ExtResource( 53 ), ExtResource( 56 ), ExtResource( 57 ) ]
+starting_items = [  ]
+required_item_set = "primal_dread"

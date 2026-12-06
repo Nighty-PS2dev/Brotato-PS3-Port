@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/ambiant_jungle.mp3-4e4b64ee84a5767f4629d694679edf8c.mp3str"
+
+[deps]
+
+source_file="res://zones/zone_3_jungle/ambiant_jungle.mp3"
+dest_files=[ "res://.import/ambiant_jungle.mp3-4e4b64ee84a5767f4629d694679edf8c.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

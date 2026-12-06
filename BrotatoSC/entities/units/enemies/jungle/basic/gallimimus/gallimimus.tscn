@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://entities/units/enemies/enemy.tscn" type="PackedScene" id=1]
+[ext_resource path="res://entities/units/enemies/jungle/basic/gallimimus/gallimimus_stats.tres" type="Resource" id=2]
+[ext_resource path="res://entities/units/enemies/jungle/basic/gallimimus/gallimimus.png" type="Texture" id=3]
+[ext_resource path="res://entities/units/enemies/jungle/basic/gallimimus/gallimimus_mutant.png" type="Texture" id=5]
+[ext_resource path="res://entities/units/enemies/jungle/basic/gallimimus/gallimimus_mecha.png" type="Texture" id=6]
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 22.0
+
+[node name="Enemy2" instance=ExtResource( 1 )]
+stats = ExtResource( 2 )
+flash_shield_mat = null
+enemy_id = "gallimimus"
+is_flying = false
+to_be_removed_in_priority = true
+evolution_meca = ExtResource( 6 )
+evolution_mutant = ExtResource( 5 )
+_is_mutant = false
+_is_meca = false
+_is_charmed = false
+
+[node name="Sprite" parent="Animation" index="0"]
+texture = ExtResource( 3 )
+
+[node name="Collision" parent="." index="1"]
+shape = SubResource( 2 )
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]

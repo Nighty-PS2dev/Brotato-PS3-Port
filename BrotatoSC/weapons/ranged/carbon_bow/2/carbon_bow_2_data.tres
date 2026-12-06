@@ -1,0 +1,37 @@
+[gd_resource type="Resource" load_steps=12 format=2]
+
+[ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
+[ext_resource path="res://weapons/ranged/carbon_bow/carbon_bow_icon.png" type="Texture" id=2]
+[ext_resource path="res://weapons/ranged/carbon_bow/2/carbon_bow_2_stats.tres" type="Resource" id=3]
+[ext_resource path="res://weapons/ranged/carbon_bow/carbon_bow.tscn" type="PackedScene" id=4]
+[ext_resource path="res://items/sets/precise/precise_set_data.tres" type="Resource" id=5]
+[ext_resource path="res://weapons/ranged/carbon_bow/2/carbon_bow_2_effect_main.tres" type="Resource" id=7]
+[ext_resource path="res://weapons/ranged/carbon_bow/2/carbon_bow_2_effect_melee.tres" type="Resource" id=8]
+[ext_resource path="res://weapons/ranged/carbon_bow/2/carbon_bow_2_effect_ranged.tres" type="Resource" id=9]
+[ext_resource path="res://weapons/ranged/carbon_bow/2/carbon_bow_2_effect_elemental.tres" type="Resource" id=10]
+[ext_resource path="res://weapons/ranged/carbon_bow/2/carbon_bow_2_effect_engineering.tres" type="Resource" id=11]
+[ext_resource path="res://weapons/ranged/carbon_bow/3/carbon_bow_3_data.tres" type="Resource" id=12]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "weapon_carbon_bow_2"
+unlocked_by_default = false
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "WEAPON_CARBON_BOW"
+tier = 1
+value = 37
+effects = [ ExtResource( 7 ), ExtResource( 8 ), ExtResource( 9 ), ExtResource( 10 ), ExtResource( 11 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+weapon_id = "weapon_carbon_bow"
+type = 1
+sets = [ ExtResource( 5 ) ]
+scene = ExtResource( 4 )
+stats = ExtResource( 3 )
+upgrades_into = ExtResource( 12 )

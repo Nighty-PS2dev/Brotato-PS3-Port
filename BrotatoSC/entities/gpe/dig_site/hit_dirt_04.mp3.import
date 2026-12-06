@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/hit_dirt_04.mp3-022d5b3efc6acf4e457139029608312d.mp3str"
+
+[deps]
+
+source_file="res://entities/gpe/dig_site/hit_dirt_04.mp3"
+dest_files=[ "res://.import/hit_dirt_04.mp3-022d5b3efc6acf4e457139029608312d.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

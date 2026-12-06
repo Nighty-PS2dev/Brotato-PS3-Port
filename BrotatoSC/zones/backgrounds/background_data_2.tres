@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://zones/backgrounds/background_data.gd" type="Script" id=1]
+[ext_resource path="res://resources/tiles/tiles_2.png" type="Texture" id=2]
+[ext_resource path="res://resources/tiles/icon_2.png" type="Texture" id=3]
+[ext_resource path="res://items/consumables/item_box/item_box.png" type="Texture" id=4]
+[ext_resource path="res://items/consumables/fruit/fruit.png" type="Texture" id=5]
+[ext_resource path="res://items/consumables/legendary_item_box/legendary_item_box.png" type="Texture" id=6]
+
+[resource]
+script = ExtResource( 1 )
+name = "BG_FOREST"
+icon = ExtResource( 3 )
+outline_color = Color( 0.313726, 0.364706, 0.360784, 1 )
+tiles_sprite = ExtResource( 2 )
+structures_generation = [  ]
+ambient_volume_db = 0.0
+fruit_sprite = ExtResource( 5 )
+item_box_sprite = ExtResource( 4 )
+legendary_box_sprite = ExtResource( 6 )

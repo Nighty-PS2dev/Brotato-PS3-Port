@@ -1,0 +1,52 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://entities/units/enemies/enemy.tscn" type="PackedScene" id=1]
+[ext_resource path="res://entities/units/enemies/jungle/basic/oviraptor/oviraptor_stats.tres" type="Resource" id=2]
+[ext_resource path="res://entities/units/enemies/jungle/basic/oviraptor/oviraptor.png" type="Texture" id=3]
+[ext_resource path="res://entities/units/movement_behaviors/go_towards_border_opposite_movement_behavior.gd" type="Script" id=4]
+[ext_resource path="res://entities/units/enemies/jungle/basic/oviraptor/oviraptor_meca.png" type="Texture" id=5]
+[ext_resource path="res://entities/units/enemies/jungle/basic/oviraptor/oviraptor_mutant.png" type="Texture" id=6]
+[ext_resource path="res://entities/units/enemies/jungle/basic/oviraptor/oviraptor.gd" type="Script" id=7]
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 35.0
+
+[node name="Enemy" instance=ExtResource( 1 )]
+collision_mask = 0
+script = ExtResource( 7 )
+stats = ExtResource( 2 )
+should_collide_with_borders = false
+flash_shield_mat = null
+enemy_id = "oviraptor"
+is_flying = false
+to_be_removed_in_priority = true
+evolution_meca = ExtResource( 5 )
+evolution_mutant = ExtResource( 6 )
+_is_mutant = false
+_is_meca = false
+_is_charmed = false
+
+[node name="Animation" parent="." index="0"]
+unique_name_in_owner = true
+
+[node name="Sprite" parent="Animation" index="0"]
+unique_name_in_owner = true
+position = Vector2( -20, 0 )
+texture = ExtResource( 3 )
+
+[node name="Collision" parent="." index="1"]
+unique_name_in_owner = true
+position = Vector2( 0, -8 )
+shape = SubResource( 2 )
+one_way_collision = true
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 0, -10 )
+
+[node name="MovementBehavior" parent="." index="6"]
+script = ExtResource( 4 )
+max_Y_diff = 3.0
+warning_time = 0.35
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]

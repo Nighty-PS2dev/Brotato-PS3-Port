@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
+[ext_resource path="res://items/all/04_primal_dread/eldritch_figurine/eldritch_figurine_icon.png" type="Texture" id=2]
+[ext_resource path="res://items/all/04_primal_dread/eldritch_figurine/eldritch_figurine_effect_0.tres" type="Resource" id=3]
+[ext_resource path="res://items/all/04_primal_dread/eldritch_figurine/eldritch_figurine_effect_1.tres" type="Resource" id=4]
+[ext_resource path="res://items/all/04_primal_dread/eldritch_figurine/eldritch_figurine_appearance.tres" type="Resource" id=5]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "item_eldritch_figurine"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "ITEM_ELDRITCH_FIGURINE"
+tier = 1
+value = 30
+effects = [ ExtResource( 3 ), ExtResource( 4 ) ]
+tracking_text = "HEALTH_RECOVERED"
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+max_nb = 2
+item_appearances = [ ExtResource( 5 ) ]
+tags = [ "stat_evolution" ]
+minimum_difficulty = 0

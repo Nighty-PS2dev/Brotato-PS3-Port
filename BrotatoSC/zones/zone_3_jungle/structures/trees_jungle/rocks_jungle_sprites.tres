@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://zones/generation_elements/sprite_with_random_parameters.gd" type="Script" id=1]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/rock_4.PNG" type="Texture" id=2]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/rock_1.PNG" type="Texture" id=3]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/rock_2.PNG" type="Texture" id=4]
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/rock_3.PNG" type="Texture" id=5]
+
+[resource]
+script = ExtResource( 1 )
+all_sprites = [ ExtResource( 3 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 2 ) ]
+can_be_flip_horizontally = true
+can_be_flip_vertically = false
+modulate_color = Color( 0.333333, 0.470588, 0.431373, 1 )
+pivot = Vector2( 0.5, 0.75 )
+noise_material_random_wave_size = 0.0
+noise_material_random_wave_speed = 0.0

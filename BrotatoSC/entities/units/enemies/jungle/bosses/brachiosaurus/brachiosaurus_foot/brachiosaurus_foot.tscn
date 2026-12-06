@@ -1,0 +1,284 @@
+[gd_scene load_steps=24 format=2]
+
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_foot/brachiosaurus_foot.gd" type="Script" id=1]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/enemy_charge_prep_animation.tres" type="Animation" id=2]
+[ext_resource path="res://entities/units/enemies/enemy.tscn" type="PackedScene" id=3]
+[ext_resource path="res://resources/shaders/projectile_outline_shadermat.tres" type="Material" id=4]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_foot/brachiosaurus_foot_stats.tres" type="Resource" id=5]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_foot.png" type="Texture" id=6]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_foot_meca.png" type="Texture" id=7]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_foot_mutant.png" type="Texture" id=8]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_foot/brachiosaurus_foot_release.png" type="Texture" id=9]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_foot/brachiosaurus_foot.png" type="Texture" id=10]
+[ext_resource path="res://particles/sprites/particle_4.png" type="Texture" id=11]
+[ext_resource path="res://entities/units/enemies/jungle/bosses/brachiosaurus/brachiosaurus_foot_impact.wav" type="AudioStream" id=12]
+[ext_resource path="res://entities/units/movement_behaviors/follow_target_avoid_forbidden_zones_movement_behavior.gd" type="Script" id=13]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/shooting_attack_behavior.gd" type="Script" id=14]
+[ext_resource path="res://projectiles/acid_projectile/acid_projectile.tscn" type="PackedScene" id=16]
+[ext_resource path="res://projectiles/laser_enemy/enemy_laser.tscn" type="PackedScene" id=17]
+
+[sub_resource type="CircleShape2D" id=4]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id=6]
+radius = 70.0643
+
+[sub_resource type="CircleShape2D" id=5]
+radius = 70.0
+
+[sub_resource type="Animation" id=7]
+resource_name = "stomp_charge"
+length = 2.5
+step = 0.025
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite2:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1.9, 2, 2.025, 2.05 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( -3.9, -688 ), Vector2( -3.9, -727 ), Vector2( -3.9, -354 ), Vector2( -3.9, -288.814 ), Vector2( -3.9, -354 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Sprite2:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 1.9, 1.925, 2, 2.025, 2.05 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.25, 1.25 ), Vector2( 0.912, 2.068 ), Vector2( 1.25, 1.25 ), Vector2( 1.811, 1.018 ), Vector2( 1.25, 1.25 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Sprite2:rotation_degrees")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.5, 1, 1.5, 1.9 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 0.0, 7.8, 0.0, -12.2, 0.0 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("CPUParticles2D:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 1.925, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ false, true, false ]
+}
+
+[sub_resource type="Animation" id=8]
+resource_name = "stomp_end"
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite2:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2, 0.5 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( -3.9, -354 ), Vector2( -3.9, -670.8 ), Vector2( -3.9, -750 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Sprite2:rotation_degrees")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0.0, -19.8 ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Sprite2:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.5 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.25, 1.25 ), Vector2( 0.837, 1.629 ), Vector2( 1.25, 1.25 ), Vector2( 1.25, 1.25 ) ]
+}
+
+[sub_resource type="Gradient" id=9]
+offsets = PoolRealArray( 0.465455, 1 )
+colors = PoolColorArray( 1, 1, 1, 1, 1, 1, 1, 0 )
+
+[sub_resource type="Gradient" id=10]
+colors = PoolColorArray( 0.523438, 0.511489, 0.488678, 1, 0.171875, 0.171141, 0.169189, 1 )
+
+[node name="Enemy2" instance=ExtResource( 3 )]
+mass = 200.0
+script = ExtResource( 1 )
+stats = ExtResource( 5 )
+flash_shield_mat = null
+aim_shape_path = NodePath("")
+enemy_id = "brachiosaurus_foot"
+is_flying = false
+evolution_meca = ExtResource( 7 )
+evolution_mutant = ExtResource( 8 )
+_is_mutant = false
+_is_meca = false
+_is_charmed = false
+
+[node name="Animation" parent="." index="0"]
+position = Vector2( 0, -20 )
+
+[node name="Sprite" parent="Animation" index="0"]
+unique_name_in_owner = true
+position = Vector2( 8, 37.7778 )
+texture = ExtResource( 10 )
+offset = Vector2( 0, -20 )
+
+[node name="Collision" parent="." index="1"]
+position = Vector2( 0, -35 )
+shape = SubResource( 4 )
+
+[node name="Collision" parent="Hurtbox" index="0"]
+position = Vector2( 0, -50 )
+shape = SubResource( 6 )
+
+[node name="Hitbox" parent="." index="3"]
+position = Vector2( 0, -1 )
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 0, -50 )
+shape = SubResource( 5 )
+
+[node name="AnimationPlayer" parent="." index="4"]
+anims/shoot = ExtResource( 2 )
+anims/stomp_charge = SubResource( 7 )
+anims/stomp_end = SubResource( 8 )
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="MovementBehavior" parent="." index="6"]
+script = ExtResource( 13 )
+stop_close_to_target = true
+anticipation_time = 0.3
+avoidance_margin = 30.0
+avoidance_lookahead = 150.0
+avoidance_strength = 2.0
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." index="11"]
+position = Vector2( -2, 4 )
+scale = Vector2( 1.25, 1 )
+z_index = 11
+emitting = false
+lifetime = 0.5
+explosiveness = 1.0
+texture = ExtResource( 11 )
+spread = 180.0
+gravity = Vector2( 0, 10 )
+initial_velocity = 1000.0
+initial_velocity_random = 0.18
+damping = 4000.0
+damping_random = 0.24
+angle = 720.0
+angle_random = 1.0
+scale_amount = 2.0
+scale_amount_random = 1.0
+color_ramp = SubResource( 9 )
+color_initial_ramp = SubResource( 10 )
+
+[node name="Sprite3" type="Sprite" parent="." index="12"]
+unique_name_in_owner = true
+visible = false
+material = ExtResource( 4 )
+position = Vector2( 0, 7 )
+scale = Vector2( 2, 2 )
+texture = ExtResource( 9 )
+
+[node name="Sprite2" type="Sprite" parent="." index="13"]
+unique_name_in_owner = true
+position = Vector2( -3.9, -688 )
+scale = Vector2( 1.25, 1.25 )
+texture = ExtResource( 6 )
+
+[node name="audio_stream" type="AudioStreamPlayer2D" parent="." index="14"]
+unique_name_in_owner = true
+stream = ExtResource( 12 )
+volume_db = 15.0
+bus = "Sound"
+
+[node name="AttackBehaviorNormal" type="Node2D" parent="." index="15"]
+unique_name_in_owner = true
+script = ExtResource( 14 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_speed = 400
+cooldown = 45.0
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 1
+long_cooldown = 45
+damage_increase_each_wave = 1.15
+max_range = 99999
+number_projectiles = 8
+projectile_spawn_spread = 25
+projectile_spawn_only_on_borders = true
+constant_spread = true
+shoot_away_from_unit = true
+rotate_projectile = false
+
+[node name="AttackBehaviorMutant" type="Node2D" parent="." index="16"]
+unique_name_in_owner = true
+script = ExtResource( 14 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 16 )
+projectile_speed = 400
+cooldown = 45.0
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 1
+long_cooldown = 45
+damage_increase_each_wave = 1.15
+max_range = 99999
+number_projectiles = 8
+projectile_spawn_spread = 25
+projectile_spawn_only_on_borders = true
+constant_spread = true
+shoot_away_from_unit = true
+rotate_projectile = false
+
+[node name="AttackBehaviorMeca" type="Node2D" parent="." index="17"]
+unique_name_in_owner = true
+position = Vector2( 0, -70 )
+script = ExtResource( 14 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 17 )
+projectile_speed = 500
+cooldown = 100.0
+max_cd_randomization = 0
+damage_increase_each_wave = 1.2
+max_range = 9999
+attack_anim_speed = 2.0
+number_projectiles = 8
+specific_degrees_spawns = [ 0, 45, 90, 135, 180, 225, 270, 315 ]
+use_specific_angle = true
+use_transform_offset = true
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]

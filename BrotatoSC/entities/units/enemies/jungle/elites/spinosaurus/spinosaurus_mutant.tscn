@@ -1,0 +1,157 @@
+[gd_scene load_steps=15 format=2]
+
+[ext_resource path="res://entities/units/enemies/bosses/boss.tscn" type="PackedScene" id=2]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/shooting_attack_behavior.gd" type="Script" id=3]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/enemy_charge_prep_animation.tres" type="Animation" id=4]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/charging_attack_behavior.gd" type="Script" id=5]
+[ext_resource path="res://entities/units/enemies/bosses/boss_state.tscn" type="PackedScene" id=6]
+[ext_resource path="res://entities/units/enemies/jungle/elites/spinosaurus/spinosaurus_stats.tres" type="Resource" id=7]
+[ext_resource path="res://entities/units/enemies/jungle/elites/spinosaurus/spinosaurus.gd" type="Script" id=8]
+[ext_resource path="res://entities/units/movement_behaviors/target_rand_pos_around_player_movement_behavior.gd" type="Script" id=9]
+[ext_resource path="res://entities/units/enemies/jungle/elites/spinosaurus/spinosaurus_meca.png" type="Texture" id=10]
+[ext_resource path="res://entities/units/enemies/jungle/elites/spinosaurus/spinosaurus_mutant.png" type="Texture" id=11]
+[ext_resource path="res://projectiles/acid_projectile/acid_projectile.tscn" type="PackedScene" id=12]
+
+[sub_resource type="CircleShape2D" id=4]
+radius = 34.1321
+
+[sub_resource type="CircleShape2D" id=3]
+radius = 48.0104
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 43.0116
+
+[node name="Boss" instance=ExtResource( 2 )]
+script = ExtResource( 8 )
+can_be_boosted = false
+stats = ExtResource( 7 )
+flash_shield_mat = null
+enemy_id = "spinosaurus"
+is_flying = false
+evolution_meca = ExtResource( 10 )
+evolution_mutant = ExtResource( 11 )
+_is_mutant = true
+_is_meca = false
+_is_charmed = false
+
+[node name="Sprite" parent="Animation" index="0"]
+position = Vector2( 8, -31.1252 )
+texture = ExtResource( 11 )
+
+[node name="Collision" parent="." index="1"]
+position = Vector2( 2, -10 )
+shape = SubResource( 4 )
+
+[node name="Collision" parent="Hurtbox" index="0"]
+position = Vector2( 2, -8 )
+shape = SubResource( 3 )
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 2, -19 )
+shape = SubResource( 2 )
+
+[node name="AnimationPlayer" parent="." index="4"]
+anims/shoot = ExtResource( 4 )
+
+[node name="MovementBehavior" parent="." index="6"]
+position = Vector2( 74, -113 )
+script = ExtResource( 9 )
+range_around_player = 300
+range_randomization = 0
+update_every_x_frames = 60
+
+[node name="AttackBehavior" parent="." index="7"]
+script = ExtResource( 5 )
+cooldown = 20.0
+long_cooldown_every_x_shoots = 5
+long_cooldown = 120.0
+max_cd_randomization = 0
+min_range = 0
+max_range = 600
+range_X = -1
+range_Y = -1
+attack_anim_speed = 1.5
+charge_duration = 0.5
+charge_speed = 1000.0
+target_calculation_timing = 0
+target = 1
+rand_target_size = -1
+only_positions_in_target_direction = false
+scale_charge_duration_with_range = false
+recovery_duration = 0.05
+
+[node name="ChargingShootProjectilesBehavior" type="Node2D" parent="." index="8"]
+position = Vector2( 50, -40 )
+script = ExtResource( 3 )
+projectile_scene = ExtResource( 12 )
+projectile_speed = 600
+cooldown = 20.0
+max_cd_randomization = 0
+damage_increase_each_wave = 1.15
+max_range = 99999
+projectile_spawn_spread = 100
+shoot_in_unit_direction = true
+use_transform_offset = true
+
+[node name="ChargingShootProjectilesBehavior3" type="Node2D" parent="." index="9"]
+script = ExtResource( 3 )
+projectile_scene = ExtResource( 12 )
+projectile_speed = 600
+max_cd_randomization = 0
+damage_increase_each_wave = 1.15
+max_range = 99999
+number_projectiles = 10
+projectile_spread = 1.0
+projectile_spawn_spread = 500
+shoot_in_unit_direction = true
+rotate_projectile = false
+
+[node name="ChargingShootProjectilesBehavior2" type="Node2D" parent="." index="10"]
+script = ExtResource( 3 )
+projectile_scene = ExtResource( 12 )
+projectile_speed = 500
+projectile_speed_randomization = 200
+cooldown = 20.0
+max_cd_randomization = 0
+damage_increase_each_wave = 1.15
+max_range = 99999
+number_projectiles = 12
+projectile_spawn_spread = 300
+projectile_spawn_only_on_borders = true
+constant_spread = true
+shoot_away_from_unit = true
+rotate_projectile = false
+
+[node name="State1" parent="States" index="0" instance=ExtResource( 6 )]
+hp_start = 0.3
+
+[node name="MovementBehavior" parent="States/State1" index="0"]
+script = ExtResource( 9 )
+range_around_player = 300
+range_randomization = 0
+update_every_x_frames = 60
+
+[node name="AttackBehavior" parent="States/State1" index="1"]
+script = ExtResource( 5 )
+long_cooldown_every_x_shoots = 3
+long_cooldown = 120.0
+max_cd_randomization = 0
+max_range = 1500
+range_X = -1
+range_Y = -1
+charge_duration = 0.5
+charge_speed = 1200.0
+target_calculation_timing = 0
+target = 1
+rand_target_size = -1
+only_positions_in_target_direction = false
+scale_charge_duration_with_range = false
+recovery_duration = 0.05
+
+[node name="LifeBar" parent="." index="15"]
+margin_top = -152.0
+margin_bottom = -136.0
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]
+[editable path="States/State1"]

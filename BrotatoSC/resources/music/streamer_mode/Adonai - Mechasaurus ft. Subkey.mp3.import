@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Adonai - Mechasaurus ft. Subkey.mp3-2ceb8b012fa329a922e988dba9258134.mp3str"
+
+[deps]
+
+source_file="res://resources/music/streamer_mode/Adonai - Mechasaurus ft. Subkey.mp3"
+dest_files=[ "res://.import/Adonai - Mechasaurus ft. Subkey.mp3-2ceb8b012fa329a922e988dba9258134.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

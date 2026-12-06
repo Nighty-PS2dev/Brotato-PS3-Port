@@ -1,0 +1,1002 @@
+[gd_scene load_steps=29 format=2]
+
+[ext_resource path="res://entities/units/pet/pet.tscn" type="PackedScene" id=1]
+[ext_resource path="res://entities/units/pet/hungry_hungry_dinosaur/hungry_hungry_dinosaur.gd" type="Script" id=2]
+[ext_resource path="res://entities/units/target_behavior/hungry_hungry_dinosaur_target_behavior.gd" type="Script" id=3]
+[ext_resource path="res://entities/units/pet/hungry_hungry_dinosaur/hungry_hungry_dinosaur_stats.tres" type="Resource" id=4]
+[ext_resource path="res://overlap/hitbox.gd" type="Script" id=5]
+[ext_resource path="res://entities/units/pet/hungry_hungry_dinosaur/hhd_sp_jaw.png" type="Texture" id=6]
+[ext_resource path="res://entities/units/pet/hungry_hungry_dinosaur/hhd_sp_body.png" type="Texture" id=7]
+[ext_resource path="res://entities/units/pet/hungry_hungry_dinosaur/hhd_sp_napkin.png" type="Texture" id=8]
+[ext_resource path="res://entities/units/pet/hungry_hungry_dinosaur/hhd_sp_hand_l.png" type="Texture" id=9]
+[ext_resource path="res://entities/units/pet/hungry_hungry_dinosaur/hhd_sp_head.png" type="Texture" id=10]
+[ext_resource path="res://entities/units/pet/ammosaurus/ammosaurus_shadow.png" type="Texture" id=11]
+[ext_resource path="res://entities/units/pet/hand_pet.png" type="Texture" id=12]
+[ext_resource path="res://entities/units/pet/hungry_hungry_dinosaur/hhd_sp_tail.png" type="Texture" id=13]
+[ext_resource path="res://entities/units/pet/hungry_hungry_dinosaur/hhd_sp_napkin_tail.png" type="Texture" id=14]
+[ext_resource path="res://entities/units/pet/hungry_hungry_dinosaur/hhd_sp_hand_r.png" type="Texture" id=15]
+[ext_resource path="res://entities/units/pet/hungry_hungry_dinosaur/hhd_sp_head_blink.png" type="Texture" id=16]
+[ext_resource path="res://entities/units/pet/hungry_hungry_dinosaur/hhd_pet_sound.wav" type="AudioStream" id=17]
+
+[sub_resource type="ViewportTexture" id=1]
+flags = 4
+viewport_path = NodePath("Animation/Viewport")
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id=3]
+radius = 22.0
+
+[sub_resource type="Animation" id=10]
+resource_name = "eat"
+length = 0.3
+step = 0.025
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Viewport/offset/body:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.06745, 0.932552 ), Vector2( 1.06745, 0.932552 ), Vector2( 1.07303, 0.926755 ), Vector2( 1.094, 0.905 ), Vector2( 1.08577, 0.913544 ), Vector2( 1.06745, 0.932552 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Animation/Viewport/offset/body/head:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( -11, -29.1279 ), Vector2( -6.257, -38.016 ), Vector2( -4.81775, -37.6973 ), Vector2( -0.5, -36.741 ), Vector2( -9.05357, -28.8422 ), Vector2( -11, -29.1279 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Animation/Viewport/offset/body/head:rotation_degrees")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 5.50595, 15.5, 20.725, 36.4, 52.1, 5.50595 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Animation/Viewport/offset/body/head:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.01013, 0.988988 ), Vector2( 0.949, 1.364 ), Vector2( 0.896, 1.35775 ), Vector2( 0.737, 1.339 ), Vector2( 0.979532, 1.1767 ), Vector2( 1.01013, 0.988988 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Animation/Viewport/offset/body/head/jaw:rotation_degrees")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -8.71071, -8.7, -13.425, -27.6, -19.9, -8.71071 ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Animation/Viewport/offset/body/head/jaw:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.175, 0.2, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0, -6.5085 ), Vector2( 0, 3.883 ), Vector2( 0, 4.7916 ), Vector2( 0, 8.426 ), Vector2( 0, -4.025 ), Vector2( 0, -10.152 ), Vector2( 0, -6.5085 ) ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Animation/Viewport/offset/body/head/jaw:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.01736, 1.03954 ), Vector2( 1.067, 1.129 ), Vector2( 1.1085, 1.0515 ), Vector2( 1.233, 0.819 ), Vector2( 1.14572, 0.908264 ), Vector2( 1.01736, 1.03954 ) ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("Animation/Viewport/offset/body/napkin:rotation_degrees")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -3.17143, 15.6, 11.75, 0.2, 17.3, -3.17143 ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("Animation/Viewport/offset/body/napkin:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.01189, 0.969167 ), Vector2( 1.01189, 0.969167 ), Vector2( 1.00892, 0.976875 ), Vector2( 1, 1 ), Vector2( 1.00481, 0.98752 ), Vector2( 1.01189, 0.969167 ) ]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath("Animation/Viewport/offset/body/napkin/napkin_tail:rotation_degrees")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -9.12857, -46.8, -20.825, 57.1, 71.9, -9.12857 ]
+}
+tracks/10/type = "value"
+tracks/10/path = NodePath("Animation/Viewport/offset/body/hand_r:rotation_degrees")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 8.075, -58.3, -56.15, -49.7, 6.18512, 8.075 ]
+}
+tracks/11/type = "value"
+tracks/11/path = NodePath("Animation/Viewport/offset/body/hand_l:rotation_degrees")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 12.2143, -67.5, -57.825, -28.8, 26.7296, 12.2143 ]
+}
+tracks/12/type = "value"
+tracks/12/path = NodePath("Animation/Viewport/offset/body/tail:rotation_degrees")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 1.31786, -40.0, -48.45, -73.8, -43.3952, 1.31786 ]
+}
+tracks/13/type = "value"
+tracks/13/path = NodePath("Animation/Viewport/offset/body/tail:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.01617, 0.989833 ), Vector2( 1.13, 0.99 ), Vector2( 1.17825, 0.9755 ), Vector2( 1.323, 0.932 ), Vector2( 1.19881, 0.955409 ), Vector2( 1.01617, 0.989833 ) ]
+}
+tracks/14/type = "value"
+tracks/14/path = NodePath("Animation/Viewport/offset/body:rotation_degrees")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.25, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 0.0, 12.5, 17.325, 31.8, 8.1, 0.0 ]
+}
+
+[sub_resource type="Animation" id=8]
+resource_name = "idle_pet"
+length = 1.2
+loop = true
+step = 0.025
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Viewport/offset/body:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.6, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ), Vector2( 1.1, 0.9 ), Vector2( 1, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Animation/Viewport/offset/body/head:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.075, 0.2, 0.55, 0.675, 0.8, 1.15, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( -11, -29.901 ), Vector2( -11, -30 ), Vector2( -11, -29.835 ), Vector2( -11, -28.185 ), Vector2( -11, -28.02 ), Vector2( -11, -28.185 ), Vector2( -11, -29.835 ), Vector2( -11, -29.901 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Animation/Viewport/offset/body/head:rotation_degrees")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.075, 0.2, 0.55, 0.675, 0.8, 1.15, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 0.625, 0.0, 1.04167, 11.4583, 12.5, 11.4583, 1.04167, 0.625 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Animation/Viewport/offset/body/head:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.075, 0.2, 0.55, 0.675, 0.8, 1.15, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.00115, 0.99875 ), Vector2( 1, 1 ), Vector2( 1.00192, 0.997917 ), Vector2( 1.02108, 0.977083 ), Vector2( 1.023, 0.975 ), Vector2( 1.02108, 0.977083 ), Vector2( 1.00192, 0.997917 ), Vector2( 1.00115, 0.99875 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Animation/Viewport/offset/body/head/jaw:rotation_degrees")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.125, 0.25, 0.6, 0.725, 0.85, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -2.25833, 0.0, -2.25833, -24.8417, -27.1, -24.8417, -2.25833 ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Animation/Viewport/offset/body/head/jaw:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.125, 0.25, 0.6, 0.725, 0.85, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0, -6.13183 ), Vector2( 0, -6 ), Vector2( 0, -6.13183 ), Vector2( 0, -7.45017 ), Vector2( 0, -7.582 ), Vector2( 0, -7.45017 ), Vector2( 0, -6.13183 ) ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Animation/Viewport/offset/body/head/jaw:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0, 0.125, 0.25, 0.6, 0.725, 0.85, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.0045, 1.01025 ), Vector2( 1, 1 ), Vector2( 1.0045, 1.01025 ), Vector2( 1.0495, 1.11275 ), Vector2( 1.054, 1.123 ), Vector2( 1.0495, 1.11275 ), Vector2( 1.0045, 1.01025 ) ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("Animation/Viewport/offset/body/napkin:rotation_degrees")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0, 0.075, 0.2, 0.55, 0.675, 0.8, 1.15, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -0.36, 0.0, -0.6, -6.6, -7.2, -6.6, -0.6, -0.36 ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("Animation/Viewport/offset/body/napkin:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0, 0.075, 0.2, 0.55, 0.675, 0.8, 1.15, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.00135, 0.9965 ), Vector2( 1, 1 ), Vector2( 1.00225, 0.994167 ), Vector2( 1.02475, 0.935833 ), Vector2( 1.027, 0.93 ), Vector2( 1.02475, 0.935833 ), Vector2( 1.00225, 0.994167 ), Vector2( 1.00135, 0.9965 ) ]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath("Animation/Viewport/offset/body/napkin/napkin_tail:rotation_degrees")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/keys = {
+"times": PoolRealArray( 0, 0.125, 0.25, 0.6, 0.725, 0.85, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -2.36667, 0.0, -2.36667, -26.0333, -28.4, -26.0333, -2.36667 ]
+}
+tracks/10/type = "value"
+tracks/10/path = NodePath("Animation/Viewport/offset/body/hand_r:rotation_degrees")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/keys = {
+"times": PoolRealArray( 0, 0.05, 0.175, 0.3, 0.65, 0.775, 0.9, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 8.07501, 3.325, 0.0, 3.325, 36.575, 39.9, 36.575, 8.07501 ]
+}
+tracks/11/type = "value"
+tracks/11/path = NodePath("Animation/Viewport/offset/body/hand_l:rotation_degrees")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/keys = {
+"times": PoolRealArray( 0, 0.125, 0.25, 0.6, 0.725, 0.85, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 3.16667, 0.0, 3.16667, 34.8333, 38.0, 34.8333, 3.16667 ]
+}
+tracks/12/type = "value"
+tracks/12/path = NodePath("Animation/Viewport/offset/body/tail:rotation_degrees")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/keys = {
+"times": PoolRealArray( 0, 0.125, 0.25, 0.6, 0.725, 0.85, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 0.341667, 0.0, 0.341667, 3.75833, 4.1, 3.75833, 0.341667 ]
+}
+tracks/13/type = "value"
+tracks/13/path = NodePath("Animation/Viewport/offset/body/tail:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/keys = {
+"times": PoolRealArray( 0, 0.1, 0.225, 0.35, 0.7, 0.825, 0.95, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.06236, 0.960786 ), Vector2( 1.01617, 0.989833 ), Vector2( 1, 1 ), Vector2( 1.01617, 0.989833 ), Vector2( 1.17783, 0.888167 ), Vector2( 1.194, 0.878 ), Vector2( 1.17783, 0.888167 ), Vector2( 1.06236, 0.960786 ) ]
+}
+tracks/14/type = "value"
+tracks/14/path = NodePath("Animation/Viewport/offset/body:rotation_degrees")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.0 ]
+}
+
+[sub_resource type="Animation" id=9]
+resource_name = "move"
+length = 1.2
+loop = true
+step = 0.025
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Viewport/offset/body:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.3, 0.6, 0.9, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ), Vector2( 1.15, 0.85 ), Vector2( 1, 1 ), Vector2( 1.15, 0.85 ), Vector2( 1, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Animation/Viewport/offset/body/head:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.25, 0.35, 0.4, 0.575, 0.6, 0.65, 0.7, 0.85, 0.95, 1, 1.175, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( -11, -29.901 ), Vector2( -11, -30 ), Vector2( -11, -29.835 ), Vector2( -11, -28.185 ), Vector2( -11, -28.02 ), Vector2( -11, -28.185 ), Vector2( -11, -29.835 ), Vector2( -11, -29.901 ), Vector2( -11, -30 ), Vector2( -11, -29.835 ), Vector2( -11, -28.185 ), Vector2( -11, -28.02 ), Vector2( -11, -28.185 ), Vector2( -11, -29.835 ), Vector2( -11, -29.901 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Animation/Viewport/offset/body/head:rotation_degrees")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.25, 0.35, 0.4, 0.575, 0.6, 0.65, 0.7, 0.85, 0.95, 1, 1.175, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 0.625, 0.0, 1.04167, 11.4583, 12.5, 11.4583, 1.04167, 0.625, 0.0, 1.04167, 11.4583, 12.5, 11.4583, 1.04167, 0.625 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Animation/Viewport/offset/body/head:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.25, 0.35, 0.4, 0.575, 0.6, 0.65, 0.7, 0.85, 0.95, 1, 1.175, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.00115, 0.99875 ), Vector2( 1, 1 ), Vector2( 1.00192, 0.997917 ), Vector2( 1.02108, 0.977083 ), Vector2( 1.023, 0.975 ), Vector2( 1.02108, 0.977083 ), Vector2( 1.00192, 0.997917 ), Vector2( 1.00115, 0.99875 ), Vector2( 1, 1 ), Vector2( 1.00192, 0.997917 ), Vector2( 1.02108, 0.977083 ), Vector2( 1.023, 0.975 ), Vector2( 1.02108, 0.977083 ), Vector2( 1.00192, 0.997917 ), Vector2( 1.00115, 0.99875 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Animation/Viewport/offset/body/head/jaw:rotation_degrees")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.075, 0.125, 0.3, 0.375, 0.425, 0.6, 0.675, 0.725, 0.9, 0.975, 1.025, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -2.25833, 0.0, -2.25833, -24.8417, -27.1, -24.8417, -2.25833, 0.0, -2.25833, -24.8417, -27.1, -24.8417, -2.25833 ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Animation/Viewport/offset/body/head/jaw:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.075, 0.125, 0.3, 0.375, 0.425, 0.6, 0.675, 0.725, 0.9, 0.975, 1.025, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0, -6.13183 ), Vector2( 0, -6 ), Vector2( 0, -6.13183 ), Vector2( 0, -7.45017 ), Vector2( 0, -7.582 ), Vector2( 0, -7.45017 ), Vector2( 0, -6.13183 ), Vector2( 0, -6 ), Vector2( 0, -6.13183 ), Vector2( 0, -7.45017 ), Vector2( 0, -7.582 ), Vector2( 0, -7.45017 ), Vector2( 0, -6.13183 ) ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Animation/Viewport/offset/body/head/jaw:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0, 0.075, 0.125, 0.3, 0.375, 0.425, 0.6, 0.675, 0.725, 0.9, 0.975, 1.025, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.0045, 1.01025 ), Vector2( 1, 1 ), Vector2( 1.0045, 1.01025 ), Vector2( 1.0495, 1.11275 ), Vector2( 1.054, 1.123 ), Vector2( 1.0495, 1.11275 ), Vector2( 1.0045, 1.01025 ), Vector2( 1, 1 ), Vector2( 1.0045, 1.01025 ), Vector2( 1.0495, 1.11275 ), Vector2( 1.054, 1.123 ), Vector2( 1.0495, 1.11275 ), Vector2( 1.0045, 1.01025 ) ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("Animation/Viewport/offset/body/napkin:rotation_degrees")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.25, 0.35, 0.4, 0.575, 0.6, 0.65, 0.7, 0.85, 0.95, 1, 1.175, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -0.36, 0.0, -0.6, -6.6, -7.2, -6.6, -0.6, -0.36, 0.0, -0.6, -6.6, -7.2, -6.6, -0.6, -0.36 ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("Animation/Viewport/offset/body/napkin:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.25, 0.35, 0.4, 0.575, 0.6, 0.65, 0.7, 0.85, 0.95, 1, 1.175, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.00135, 0.9965 ), Vector2( 1, 1 ), Vector2( 1.00225, 0.994167 ), Vector2( 1.02475, 0.935833 ), Vector2( 1.027, 0.93 ), Vector2( 1.02475, 0.935833 ), Vector2( 1.00225, 0.994167 ), Vector2( 1.00135, 0.9965 ), Vector2( 1, 1 ), Vector2( 1.00225, 0.994167 ), Vector2( 1.02475, 0.935833 ), Vector2( 1.027, 0.93 ), Vector2( 1.02475, 0.935833 ), Vector2( 1.00225, 0.994167 ), Vector2( 1.00135, 0.9965 ) ]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath("Animation/Viewport/offset/body/napkin/napkin_tail:rotation_degrees")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.35, 0.4, 0.45, 0.6, 0.65, 0.7, 0.75, 0.95, 1, 1.05, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -14.2458, -22.1417, -25.3, -22.1417, 9.44167, 12.6, 9.44167, -14.2458, -22.1417, -25.3, -22.1417, 9.44167, 12.6, 9.44167, -14.2458 ]
+}
+tracks/10/type = "value"
+tracks/10/path = NodePath("Animation/Viewport/offset/body/hand_r:rotation_degrees")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.3, 0.35, 0.4, 0.6, 0.65, 0.7, 0.9, 0.95, 1, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -28.789, -31.4061, -28.789, -2.61718, 0.0, -2.61718, -28.789, -31.4061, -28.789, -2.61718, 0.0, -2.61718, -28.789 ]
+}
+tracks/11/type = "value"
+tracks/11/path = NodePath("Animation/Viewport/offset/body/hand_l:rotation_degrees")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.3, 0.35, 0.4, 0.6, 0.65, 0.7, 0.9, 0.95, 1, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -2.24719, 0.0, -2.24719, -24.7191, -26.9663, -24.7191, -2.24719, 0.0, -2.24719, -24.7191, -26.9663, -24.7191, -2.24719 ]
+}
+tracks/12/type = "value"
+tracks/12/path = NodePath("Animation/Viewport/offset/body/tail:rotation_degrees")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/keys = {
+"times": PoolRealArray( 0, 0.075, 0.125, 0.3, 0.375, 0.425, 0.6, 0.675, 0.725, 0.9, 0.975, 1.025, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 0.341667, 0.0, 0.341667, 3.75833, 4.1, 3.75833, 0.341667, 0.0, 0.341667, 3.75833, 4.1, 3.75833, 0.341667 ]
+}
+tracks/13/type = "value"
+tracks/13/path = NodePath("Animation/Viewport/offset/body/tail:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/keys = {
+"times": PoolRealArray( 0, 0.075, 0.1, 0.175, 0.35, 0.4, 0.475, 0.6, 0.675, 0.7, 0.775, 0.95, 1, 1.075, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.06236, 0.960786 ), Vector2( 1.01617, 0.989833 ), Vector2( 1, 1 ), Vector2( 1.01617, 0.989833 ), Vector2( 1.17783, 0.888167 ), Vector2( 1.194, 0.878 ), Vector2( 1.17783, 0.888167 ), Vector2( 1.06236, 0.960786 ), Vector2( 1.01617, 0.989833 ), Vector2( 1, 1 ), Vector2( 1.01617, 0.989833 ), Vector2( 1.17783, 0.888167 ), Vector2( 1.194, 0.878 ), Vector2( 1.17783, 0.888167 ), Vector2( 1.06236, 0.960786 ) ]
+}
+tracks/14/type = "value"
+tracks/14/path = NodePath("Animation/Viewport/offset/body:rotation_degrees")
+tracks/14/interp = 2
+tracks/14/loop_wrap = true
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/keys = {
+"times": PoolRealArray( 0, 0.6, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ 8.7, -8.7, 8.7 ]
+}
+
+[sub_resource type="Animation" id=11]
+resource_name = "pet"
+length = 1.2
+step = 0.025
+tracks/0/type = "value"
+tracks/0/path = NodePath("Animation/Viewport/offset/body:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.075, 0.575, 0.675, 1.075, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ), Vector2( 1.065, 0.917 ), Vector2( 1.125, 0.89 ), Vector2( 1.065, 0.917 ), Vector2( 1.125, 0.89 ), Vector2( 1, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Animation/Viewport/offset/body/head:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.1, 0.6, 0.7, 1.075, 1.125, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( -11, -29.901 ), Vector2( -11, -20.569 ), Vector2( -11, -18.97 ), Vector2( -11, -20.569 ), Vector2( -11, -18.7316 ), Vector2( -11, -18.97 ), Vector2( -11, -29.901 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Animation/Viewport/offset/body/head:rotation_degrees")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.1, 0.6, 0.7, 1.075, 1.125, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 0.625, 0.625, 6.4, 0.625, 6.33514, 14.5, 0.625 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Animation/Viewport/offset/body/head:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.1, 0.6, 0.7, 1.075, 1.125, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.00115, 0.99875 ), Vector2( 1.00115, 0.99875 ), Vector2( 1.00115, 0.99875 ), Vector2( 1.00115, 0.99875 ), Vector2( 1.00115, 0.99875 ), Vector2( 1.00115, 0.99875 ), Vector2( 1.00115, 0.99875 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Animation/Viewport/offset/body/head/jaw:rotation_degrees")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.125, 0.625, 0.725, 1.125, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -2.25833, -5.0, -3.5, -5.0, -3.5, -2.25833 ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Animation/Viewport/offset/body/head/jaw:position")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.125, 0.625, 0.725, 1.125, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0, -6.13183 ), Vector2( 0, -14.611 ), Vector2( 0, -15.606 ), Vector2( 0, -14.611 ), Vector2( 0, -15.606 ), Vector2( 0, -6.13183 ) ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Animation/Viewport/offset/body/head/jaw:scale")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0, 0.125, 0.625, 0.725, 1.125, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.0045, 1.01025 ), Vector2( 1.005, 1.25 ), Vector2( 1.005, 1.25 ), Vector2( 1.005, 1.25 ), Vector2( 1.005, 1.25 ), Vector2( 1.0045, 1.01025 ) ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("Animation/Viewport/offset/body/napkin:rotation_degrees")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0, 0.075, 0.575, 0.675, 1.075, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -0.36, 3.2, 6.3, 3.2, 6.3, -0.36 ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("Animation/Viewport/offset/body/napkin:scale")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0, 0.075, 0.575, 0.675, 1.075, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.00135, 0.9965 ), Vector2( 1.00135, 0.9965 ), Vector2( 1.00135, 0.9965 ), Vector2( 1.00135, 0.9965 ), Vector2( 1.00135, 0.9965 ), Vector2( 1.00135, 0.9965 ) ]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath("Animation/Viewport/offset/body/napkin/napkin_tail:rotation_degrees")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/keys = {
+"times": PoolRealArray( 0, 0.125, 0.625, 0.725, 1.125, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -2.36667, -35.1, -47.2, -35.1, -47.2, -2.36667 ]
+}
+tracks/10/type = "value"
+tracks/10/path = NodePath("Animation/Viewport/offset/body/hand_r:rotation_degrees")
+tracks/10/interp = 2
+tracks/10/loop_wrap = true
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/keys = {
+"times": PoolRealArray( 0, 0.125, 0.625, 0.725, 1.125, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 8.07501, 91.7, 102.4, 91.7, 102.4, 8.07501 ]
+}
+tracks/11/type = "value"
+tracks/11/path = NodePath("Animation/Viewport/offset/body/hand_l:rotation_degrees")
+tracks/11/interp = 2
+tracks/11/loop_wrap = true
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/keys = {
+"times": PoolRealArray( 0, 0.125, 0.625, 0.725, 1.125, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 3.16667, 119.0, 129.7, 119.0, 129.7, 3.16667 ]
+}
+tracks/12/type = "value"
+tracks/12/path = NodePath("Animation/Viewport/offset/body/tail:rotation_degrees")
+tracks/12/interp = 2
+tracks/12/loop_wrap = true
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/keys = {
+"times": PoolRealArray( 0, 0.075, 0.575, 0.675, 1.075, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 0.341667, -10.0, -13.1, -10.0, -13.1, 0.341667 ]
+}
+tracks/13/type = "value"
+tracks/13/path = NodePath("Animation/Viewport/offset/body/tail:scale")
+tracks/13/interp = 2
+tracks/13/loop_wrap = true
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/keys = {
+"times": PoolRealArray( 0, 0.075, 0.575, 0.675, 1.075, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1.06236, 0.960786 ), Vector2( 1.156, 0.784 ), Vector2( 1.222, 0.754 ), Vector2( 1.156, 0.784 ), Vector2( 1.222, 0.754 ), Vector2( 1.06236, 0.960786 ) ]
+}
+tracks/14/type = "value"
+tracks/14/path = NodePath("Animation/Viewport/offset/body:rotation_degrees")
+tracks/14/interp = 2
+tracks/14/loop_wrap = true
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/keys = {
+"times": PoolRealArray( 0, 0.075, 0.575, 0.675, 1.075, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 0.0, -1.9, -0.9, -1.9, -0.9, 0.0 ]
+}
+tracks/15/type = "value"
+tracks/15/path = NodePath("Animation/hand_pet:visible")
+tracks/15/interp = 2
+tracks/15/loop_wrap = true
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/keys = {
+"times": PoolRealArray( 0, 0.025, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ false, true, false ]
+}
+tracks/16/type = "value"
+tracks/16/path = NodePath("Animation/hand_pet:position")
+tracks/16/interp = 2
+tracks/16/loop_wrap = true
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/keys = {
+"times": PoolRealArray( 0, 0.075, 0.55, 0.6, 0.65, 1.075, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 67.2862, -82.5688 ), Vector2( 9.75698, -40.295 ), Vector2( 36.8614, -35.2069 ), Vector2( 13.5111, -80.3664 ), Vector2( 6.37211, -46.8577 ), Vector2( 32.2782, -37.2272 ), Vector2( 67.2862, -82.5688 ) ]
+}
+tracks/17/type = "value"
+tracks/17/path = NodePath("Animation/hand_pet:rotation_degrees")
+tracks/17/interp = 2
+tracks/17/loop_wrap = true
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/keys = {
+"times": PoolRealArray( 0, 0.075, 0.55, 0.6, 0.65, 1.075, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 22.7, -7.1, 28.0, -26.4, -18.9, 31.2, 22.7 ]
+}
+tracks/18/type = "value"
+tracks/18/path = NodePath("Animation/hand_pet:modulate")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/keys = {
+"times": PoolRealArray( 0, 0.05, 1.125, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 0 ) ]
+}
+tracks/19/type = "value"
+tracks/19/path = NodePath("Animation/Viewport/offset/body/head:texture")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/keys = {
+"times": PoolRealArray( 0, 0.1, 0.7, 1.075, 1.125, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ ExtResource( 10 ), ExtResource( 16 ), ExtResource( 16 ), ExtResource( 16 ), ExtResource( 10 ), ExtResource( 10 ) ]
+}
+
+[sub_resource type="CircleShape2D" id=4]
+radius = 600.0
+
+[sub_resource type="CircleShape2D" id=5]
+radius = 40.0
+
+[sub_resource type="CircleShape2D" id=6]
+resource_local_to_scene = true
+radius = 150.0
+
+[sub_resource type="CircleShape2D" id=7]
+radius = 34.0
+
+[node name="HungryHungryDinosaur" instance=ExtResource( 1 )]
+script = ExtResource( 2 )
+stats = ExtResource( 4 )
+should_collide_with_borders = true
+flash_shield_mat = null
+shoot_projectiles = false
+bonus_damage_per_fruit = 2
+damage_tracking_id = "item_hungry_hungry_dinosaur"
+pet_sound = ExtResource( 17 )
+
+[node name="Animation" parent="." index="0"]
+position = Vector2( 0, -19.8171 )
+
+[node name="shadow" type="Sprite" parent="Animation" index="0"]
+position = Vector2( 0, -26.656 )
+texture = ExtResource( 11 )
+
+[node name="Viewport" type="Viewport" parent="Animation" index="1"]
+size = Vector2( 200, 200 )
+transparent_bg = true
+hdr = false
+disable_3d = true
+render_target_v_flip = true
+render_target_update_mode = 3
+
+[node name="offset" type="Node2D" parent="Animation/Viewport" index="0"]
+position = Vector2( 98.158, 104.786 )
+
+[node name="body" type="Sprite" parent="Animation/Viewport/offset" index="0"]
+position = Vector2( 0, 16.7946 )
+texture = ExtResource( 7 )
+offset = Vector2( 6.689, -40.328 )
+
+[node name="hand_r" type="Sprite" parent="Animation/Viewport/offset/body" index="0"]
+position = Vector2( 19, -19 )
+texture = ExtResource( 15 )
+offset = Vector2( -12.311, -21.328 )
+
+[node name="tail" type="Sprite" parent="Animation/Viewport/offset/body" index="1"]
+position = Vector2( -9.157, -7.388 )
+texture = ExtResource( 13 )
+offset = Vector2( 17.689, -33.328 )
+
+[node name="head" type="Sprite" parent="Animation/Viewport/offset/body" index="2"]
+position = Vector2( -11, -30 )
+scale = Vector2( 1.023, 0.975 )
+texture = ExtResource( 10 )
+offset = Vector2( 17.689, -10.328 )
+
+[node name="jaw" type="Sprite" parent="Animation/Viewport/offset/body/head" index="0"]
+position = Vector2( 0, -6 )
+texture = ExtResource( 6 )
+offset = Vector2( 17.689, -4.328 )
+
+[node name="napkin" type="Sprite" parent="Animation/Viewport/offset/body" index="3"]
+position = Vector2( -11, -28.957 )
+texture = ExtResource( 8 )
+offset = Vector2( 17.689, -10.328 )
+
+[node name="napkin_tail" type="Sprite" parent="Animation/Viewport/offset/body/napkin" index="0"]
+position = Vector2( -4, -1 )
+texture = ExtResource( 14 )
+offset = Vector2( 21.689, -9.328 )
+
+[node name="hand_l" type="Sprite" parent="Animation/Viewport/offset/body" index="4"]
+position = Vector2( -9, -21 )
+texture = ExtResource( 9 )
+offset = Vector2( 15.689, -19.328 )
+
+[node name="Sprite" parent="Animation" index="2"]
+position = Vector2( 0, 23.9166 )
+texture = SubResource( 1 )
+offset = Vector2( 0, -23.9166 )
+
+[node name="hand_pet" type="Sprite" parent="Animation" index="3"]
+visible = false
+position = Vector2( 67.2862, -82.5688 )
+rotation = 0.39619
+texture = ExtResource( 12 )
+offset = Vector2( -14.2688, 31.621 )
+
+[node name="Collision" parent="." index="1"]
+visible = false
+position = Vector2( 0, -18 )
+shape = SubResource( 2 )
+
+[node name="Hurtbox" parent="." index="2"]
+visible = false
+position = Vector2( 0, -19 )
+
+[node name="Collision" parent="Hurtbox" index="0"]
+shape = SubResource( 3 )
+
+[node name="AnimationPlayer" parent="." index="3"]
+anims/eat = SubResource( 10 )
+anims/idle_pet = SubResource( 8 )
+anims/move = SubResource( 9 )
+anims/pet = SubResource( 11 )
+blend_times = [ "idle_pet", "RESET", 0.1, "idle_pet", "move", 0.1, "move", "idle_pet", 0.2 ]
+
+[node name="MovementBehavior" parent="." index="5"]
+stop_close_to_target = true
+distance_to_target = 40.0
+
+[node name="TargetBehavior" parent="." index="6"]
+visible = false
+script = ExtResource( 3 )
+target_player_if_no_target = false
+pet_id = "hungry_hungry_dinosaur"
+exclude_elite_and_boss_target = false
+
+[node name="Range" type="Area2D" parent="TargetBehavior" index="0"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetBehavior/Range" index="0"]
+shape = SubResource( 4 )
+
+[node name="Hitbox" type="Area2D" parent="." index="10"]
+unique_name_in_owner = true
+visible = false
+position = Vector2( 0, -18 )
+collision_layer = 1024
+collision_mask = 0
+script = ExtResource( 5 )
+
+[node name="Collision" type="CollisionShape2D" parent="Hitbox" index="0"]
+shape = SubResource( 5 )
+
+[node name="FruitArea" type="Area2D" parent="." index="11"]
+visible = false
+position = Vector2( 0, -18 )
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FruitArea" index="0"]
+shape = SubResource( 6 )
+
+[node name="FruitEatArea" type="Area2D" parent="." index="12"]
+visible = false
+position = Vector2( 0, -18 )
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FruitEatArea" index="0"]
+shape = SubResource( 7 )
+
+[connection signal="target_found" from="TargetBehavior" to="MovementBehavior" method="_on_TargetBehavior_target_found"]
+[connection signal="target_player" from="TargetBehavior" to="MovementBehavior" method="_on_TargetBehavior_target_player"]
+[connection signal="body_entered" from="TargetBehavior/Range" to="TargetBehavior" method="_on_Range_body_entered"]
+[connection signal="body_exited" from="TargetBehavior/Range" to="TargetBehavior" method="_on_Range_body_exited"]
+[connection signal="hit_something" from="Hitbox" to="." method="_on_Hitbox_hit_something"]
+[connection signal="area_entered" from="FruitArea" to="." method="_on_FruitArea_area_entered"]
+[connection signal="area_exited" from="FruitArea" to="." method="_on_FruitArea_area_exited"]
+[connection signal="area_entered" from="FruitEatArea" to="." method="_on_FruitEatArea_area_entered"]
+
+[editable path="Hurtbox"]

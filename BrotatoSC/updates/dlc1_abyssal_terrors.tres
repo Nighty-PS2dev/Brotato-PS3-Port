@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=8 format=2]
+
+[ext_resource path="res://global/update_data.gd" type="Script" id=1]
+[ext_resource path="res://updates/item_sets/dlc1_abyssal_terrors_set.tres" type="Resource" id=2]
+[ext_resource path="res://dlcs/dlc_1/title_screen_background/abyssal_terrors_title_screen_data.tres" type="Resource" id=3]
+[ext_resource path="res://updates/item_sets_art/dlc1_abyssal_terror_baner.png" type="Texture" id=4]
+[ext_resource path="res://dlcs/dlc_1/title_screen_background/logo_abyssal_terrors.png" type="Texture" id=5]
+[ext_resource path="res://updates/item_sets_art/dlc1_abyssal_terror_icon.png" type="Texture" id=6]
+[ext_resource path="res://dlcs/dlc_1/dlc_data.tres" type="Resource" id=7]
+
+[resource]
+script = ExtResource( 1 )
+id = "abyssal_terrors"
+name = "ITEM_SET_ABYSSAL_TERRORS"
+item_set = ExtResource( 2 )
+update_type = 0
+icon = ExtResource( 6 )
+color = Color( 0.352941, 0.466667, 0.698039, 1 )
+baner_logo = ExtResource( 5 )
+baner_illu = ExtResource( 4 )
+title_screen_background_data = ExtResource( 3 )
+dlc_data = ExtResource( 7 )

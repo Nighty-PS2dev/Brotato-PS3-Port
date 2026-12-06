@@ -1,0 +1,23 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/dismantle_weapon.wav-033f572c540a82b01659397754d78767.sample"
+
+[deps]
+
+source_file="res://items/consumables/meca_parts/dismantle_weapon.wav"
+dest_files=[ "res://.import/dismantle_weapon.wav-033f572c540a82b01659397754d78767.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

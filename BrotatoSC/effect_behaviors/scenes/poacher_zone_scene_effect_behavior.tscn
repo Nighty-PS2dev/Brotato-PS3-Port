@@ -1,0 +1,10 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://effect_behaviors/scenes/poacher_zone_scene_effect_behavior.gd" type="Script" id=1]
+[ext_resource path="res://entities/gpe/poacher_zone/poacher_zone.tscn" type="PackedScene" id=2]
+[ext_resource path="res://entities/gpe/poacher_zone/poacher_mark.tscn" type="PackedScene" id=3]
+
+[node name="PoacherZoneSceneEffectBehavior" type="Node"]
+script = ExtResource( 1 )
+poacher_zone_scene = ExtResource( 2 )
+poacher_mark = ExtResource( 3 )

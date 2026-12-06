@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://effects/weapons/spawn_structure_every_killed_enemies_effect.gd" type="Script" id=1]
+[ext_resource path="res://items/all/04_primal_dread/blood_turret/bleeding_turret_effect_1.tres" type="Resource" id=2]
+
+[resource]
+script = ExtResource( 1 )
+key = "spawn_structure_every_killed_enemies"
+text_key = "EFFECT_SPAWN_TURRET_EVERY_KILLED_ENEMIES"
+value = 16
+custom_key = ""
+storage_method = 0
+effect_sign = 3
+custom_args = [  ]
+structure_effect = ExtResource( 2 )

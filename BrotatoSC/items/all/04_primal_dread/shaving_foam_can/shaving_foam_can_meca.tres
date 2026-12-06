@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
+[ext_resource path="res://items/all/04_primal_dread/shaving_foam_can/shaving_foam_can_meca_effect_0.tres" type="Resource" id=2]
+[ext_resource path="res://items/all/04_primal_dread/shaving_foam_can/shaving_foam_can.png" type="Texture" id=3]
+[ext_resource path="res://items/all/04_primal_dread/shaving_foam_can/shaving_foam_can_meca_effect_1.tres" type="Resource" id=4]
+[ext_resource path="res://items/all/04_primal_dread/shaving_foam_can/shaving_foam_appearance.tres" type="Resource" id=5]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "item_shaving_foam_can_meca"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 3 )
+name = "ITEM_SHAVING_FOAM_CAN"
+tier = 2
+value = 65
+effects = [ ExtResource( 4 ), ExtResource( 2 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+max_nb = 1
+item_appearances = [ ExtResource( 5 ) ]
+tags = [ "stat_evolution" ]
+minimum_difficulty = 0

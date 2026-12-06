@@ -1,0 +1,92 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://projectiles/player_projectile.tscn" type="PackedScene" id=1]
+[ext_resource path="res://projectiles/molotov/molotov.png" type="Texture" id=2]
+[ext_resource path="res://particles/burning/torch_burning_particles.tscn" type="PackedScene" id=3]
+[ext_resource path="res://projectiles/molotov/molotov_projectile.gd" type="Script" id=4]
+[ext_resource path="res://projectiles/molotov/molotov_impact_0.wav" type="AudioStream" id=5]
+[ext_resource path="res://projectiles/molotov/molotov_impact_1.wav" type="AudioStream" id=6]
+[ext_resource path="res://projectiles/molotov/molotov_impact_2.wav" type="AudioStream" id=7]
+
+[sub_resource type="Animation" id=1]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("BurningParticles:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 28, 17 ) ]
+}
+
+[sub_resource type="Animation" id=2]
+resource_name = "idle"
+length = 0.5
+loop = true
+step = 0.013
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0.0, -360.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("BurningParticles:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.065, 0.125, 0.195, 0.25, 0.312, 0.375, 0.442, 0.5 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 28, 17 ), Vector2( 32, -10 ), Vector2( 12, -34 ), Vector2( -18, -29 ), Vector2( -30, -14 ), Vector2( -29, 14 ), Vector2( -10, 34 ), Vector2( 17, 34 ), Vector2( 28, 17 ) ]
+}
+
+[node name="MolotovProjectile" instance=ExtResource( 1 )]
+script = ExtResource( 4 )
+impacts_sounds = [ ExtResource( 5 ), ExtResource( 6 ), ExtResource( 7 ) ]
+
+[node name="Sprite" parent="." index="0"]
+position = Vector2( 1, 0 )
+texture = ExtResource( 2 )
+
+[node name="Hitbox" parent="." index="1"]
+position = Vector2( -18, 1 )
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 19, -2 )
+
+[node name="BurningParticles" parent="." index="2" instance=ExtResource( 3 )]
+unique_name_in_owner = true
+position = Vector2( 28, 17 )
+amount = 8
+
+[node name="idle_animation" type="AnimationPlayer" parent="." index="4"]
+autoplay = "idle"
+anims/RESET = SubResource( 1 )
+anims/idle = SubResource( 2 )
+
+[editable path="Hitbox"]

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://zones/zone_3_jungle/structures/trees_jungle/rocks_jungle_sprites.tres" type="Resource" id=1]
+[ext_resource path="res://zones/generation_elements/outside_entities.gd" type="Script" id=2]
+
+[resource]
+script = ExtResource( 2 )
+sprite_with_random_parameter = ExtResource( 1 )
+margin_left = 140.0
+margin_right = 125.0
+margin_top = 95.0
+margin_bottom = 155.0
+spacing_min = 256.0
+spacing_max = 480.0
+random_offset = 64.0

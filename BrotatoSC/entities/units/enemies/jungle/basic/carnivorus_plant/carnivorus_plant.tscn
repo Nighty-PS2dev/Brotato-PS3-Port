@@ -1,0 +1,134 @@
+[gd_scene load_steps=15 format=2]
+
+[ext_resource path="res://entities/units/enemies/enemy.tscn" type="PackedScene" id=1]
+[ext_resource path="res://projectiles/laser_enemy/enemy_laser.tscn" type="PackedScene" id=2]
+[ext_resource path="res://entities/units/enemies/jungle/basic/carnivorus_plant/carnivorus_plant.gd" type="Script" id=3]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/shooting_attack_behavior.gd" type="Script" id=4]
+[ext_resource path="res://entities/units/enemies/jungle/basic/carnivorus_plant/carnivorus_plant_stats.tres" type="Resource" id=5]
+[ext_resource path="res://entities/units/enemies/jungle/basic/carnivorus_plant/carnivorus_plant.png" type="Texture" id=6]
+[ext_resource path="res://entities/units/movement_behaviors/stay_in_range_from_player_movement_behavior.gd" type="Script" id=7]
+[ext_resource path="res://entities/units/enemies/jungle/basic/carnivorus_plant/carnivorus_plant_mutant.png" type="Texture" id=8]
+[ext_resource path="res://entities/units/enemies/jungle/basic/carnivorus_plant/carnivorus_plant_meca.png" type="Texture" id=9]
+[ext_resource path="res://entities/units/movement_behaviors/detect_evolution_attack_behavior.gd" type="Script" id=10]
+[ext_resource path="res://projectiles/acid_projectile/acid_projectile.tscn" type="PackedScene" id=11]
+
+[sub_resource type="CircleShape2D" id=4]
+radius = 33.2415
+
+[sub_resource type="CircleShape2D" id=5]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id=6]
+radius = 65.0
+
+[node name="Enemy4" instance=ExtResource( 1 )]
+mass = 50.0
+script = ExtResource( 3 )
+stats = ExtResource( 5 )
+mirror_sprite_with_movement = false
+flash_shield_mat = null
+enemy_id = "carnivorus_plant"
+is_flying = false
+can_be_cursed = false
+evolution_meca = ExtResource( 9 )
+evolution_mutant = ExtResource( 8 )
+_is_mutant = false
+_is_meca = false
+_is_charmed = false
+
+[node name="Sprite" parent="Animation" index="0"]
+position = Vector2( 6, -29.1252 )
+texture = ExtResource( 6 )
+
+[node name="Collision" parent="." index="1"]
+position = Vector2( 0, 0 )
+shape = SubResource( 4 )
+
+[node name="Hurtbox" parent="." index="2"]
+position = Vector2( 0, -24 )
+
+[node name="Collision" parent="Hurtbox" index="0"]
+position = Vector2( 1, 25 )
+
+[node name="Hitbox" parent="." index="3"]
+position = Vector2( 0, -8 )
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 0, 5 )
+shape = SubResource( 5 )
+
+[node name="MovementBehavior" parent="." index="6"]
+script = ExtResource( 7 )
+target_range = 9999
+target_range_randomization = 0
+should_turn_to_player_side = true
+
+[node name="AttackBehavior" parent="." index="7"]
+script = ExtResource( 10 )
+
+[node name="AttackBehaviorNormal" type="Node2D" parent="AttackBehavior" index="0"]
+position = Vector2( 0, -70 )
+script = ExtResource( 4 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_speed = 500
+cooldown = 120.0
+initial_cooldown = 20
+max_cd_randomization = 0
+damage_increase_each_wave = 1.2
+max_range = 9999
+attack_anim_speed = 2.0
+number_projectiles = 4
+specific_degrees_spawns = [ 0, 90, 180, 270 ]
+use_specific_angle = true
+use_transform_offset = true
+
+[node name="AttackBehaviorMeca" type="Node2D" parent="AttackBehavior" index="1"]
+position = Vector2( 0, -70 )
+script = ExtResource( 4 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 2 )
+projectile_speed = 500
+cooldown = 120.0
+initial_cooldown = 40
+max_cd_randomization = 0
+damage_increase_each_wave = 1.2
+max_range = 9999
+attack_anim_speed = 2.0
+number_projectiles = 4
+specific_degrees_spawns = [ 0, 90, 180, 270 ]
+use_specific_angle = true
+use_transform_offset = true
+
+[node name="AttackBehaviorMutant" type="Node2D" parent="AttackBehavior" index="2"]
+position = Vector2( 0, -70 )
+script = ExtResource( 4 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 11 )
+projectile_speed = 850
+cooldown = 80.0
+initial_cooldown = 20
+max_cd_randomization = 0
+damage_increase_each_wave = 1.2
+max_range = 9999
+attack_anim_speed = 2.0
+number_projectiles = 4
+specific_degrees_spawns = [ 0, 90, 180, 270 ]
+use_specific_angle = true
+use_transform_offset = true
+
+[node name="DetectionZone" type="Area2D" parent="." index="11"]
+collision_layer = 0
+collision_mask = 516
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone" index="0"]
+position = Vector2( 0, -27 )
+shape = SubResource( 6 )
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]

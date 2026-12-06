@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=5 format=2]
+
+[ext_resource path="res://items/consumables/consumable_data.gd" type="Script" id=1]
+[ext_resource path="res://items/consumables/meca_parts/get_meca_part.wav" type="AudioStream" id=2]
+[ext_resource path="res://items/consumables/meca_parts/meca_parts.png" type="Texture" id=3]
+[ext_resource path="res://items/consumables/meca_parts/meca_parts_effect.tres" type="Resource" id=4]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "meca_parts_consumable"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 3 )
+name = "MECA_PARTS_CONSUMABLE"
+tier = 0
+value = 1
+effects = [ ExtResource( 4 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 5
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+max_nb = -1
+item_appearances = [  ]
+tags = [  ]
+to_be_processed_at_end_of_wave = false
+attracted_at_end_of_wave = true
+pickup_sounds = [ ExtResource( 2 ) ]

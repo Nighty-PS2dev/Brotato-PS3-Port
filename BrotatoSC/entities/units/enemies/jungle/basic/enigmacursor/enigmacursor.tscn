@@ -1,0 +1,142 @@
+[gd_scene load_steps=15 format=2]
+
+[ext_resource path="res://entities/units/enemies/enemy.tscn" type="PackedScene" id=1]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/enemy_charge_prep_animation.tres" type="Animation" id=2]
+[ext_resource path="res://entities/units/enemies/attack_behaviors/shooting_attack_behavior.gd" type="Script" id=3]
+[ext_resource path="res://projectiles/pillar_enemy/pillar_projectile.tscn" type="PackedScene" id=4]
+[ext_resource path="res://entities/units/enemies/jungle/basic/enigmacursor/enigmacursor.png" type="Texture" id=5]
+[ext_resource path="res://entities/units/enemies/jungle/basic/enigmacursor/enigmacursor_stats.tres" type="Resource" id=6]
+[ext_resource path="res://entities/units/movement_behaviors/stay_in_range_from_player_movement_behavior.gd" type="Script" id=7]
+[ext_resource path="res://entities/units/enemies/jungle/basic/enigmacursor/enigmacursor_meca.png" type="Texture" id=8]
+[ext_resource path="res://entities/units/enemies/jungle/basic/enigmacursor/enigmacursor_mutant.png" type="Texture" id=9]
+[ext_resource path="res://entities/units/movement_behaviors/detect_evolution_attack_behavior.gd" type="Script" id=10]
+[ext_resource path="res://projectiles/acid_projectile/acid_projectile.tscn" type="PackedScene" id=11]
+
+[sub_resource type="CircleShape2D" id=4]
+radius = 19.0263
+
+[sub_resource type="CircleShape2D" id=5]
+radius = 48.0104
+
+[sub_resource type="CircleShape2D" id=6]
+radius = 29.0172
+
+[node name="Enemy2" instance=ExtResource( 1 )]
+stats = ExtResource( 6 )
+mirror_sprite_with_movement = false
+flash_shield_mat = null
+aim_shape_path = NodePath("")
+enemy_id = "enigmacursor"
+is_flying = false
+evolution_meca = ExtResource( 8 )
+evolution_mutant = ExtResource( 9 )
+_is_mutant = false
+_is_meca = false
+_is_charmed = false
+
+[node name="Sprite" parent="Animation" index="0"]
+texture = ExtResource( 5 )
+
+[node name="Collision" parent="." index="1"]
+position = Vector2( 0, 10 )
+shape = SubResource( 4 )
+
+[node name="Hurtbox" parent="." index="2"]
+position = Vector2( 0, -19 )
+
+[node name="Collision" parent="Hurtbox" index="0"]
+shape = SubResource( 5 )
+
+[node name="Hitbox" parent="." index="3"]
+position = Vector2( 0, 9 )
+
+[node name="Collision" parent="Hitbox" index="0"]
+position = Vector2( 1, -9 )
+shape = SubResource( 6 )
+
+[node name="AnimationPlayer" parent="." index="4"]
+anims/shoot = ExtResource( 2 )
+
+[node name="MovementBehavior" parent="." index="6"]
+script = ExtResource( 7 )
+target_range = 300
+target_range_randomization = 50
+should_turn_to_player_side = true
+
+[node name="AttackBehavior" parent="." index="7"]
+script = ExtResource( 10 )
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="AttackBehaviorNormal" type="Node2D" parent="AttackBehavior" index="0"]
+position = Vector2( 20, -30 )
+script = ExtResource( 3 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 4 )
+projectile_speed = 600
+speed_change_after_each_projectile = -20
+cooldown = 0.0
+initial_cooldown = 15
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 2
+long_cooldown = 200
+min_range = 50
+attack_anim_speed = 3.0
+number_projectiles = 2
+projectile_spread = 0.1
+constant_spread = true
+min_projectile_scale = 0.7
+forward_spawn_offset = 10.0
+use_transform_offset = true
+
+[node name="AttackBehaviorMutant" type="Node2D" parent="AttackBehavior" index="1"]
+position = Vector2( 20, -30 )
+script = ExtResource( 3 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 11 )
+projectile_speed = 600
+speed_change_after_each_projectile = -20
+cooldown = 0.0
+initial_cooldown = 15
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 2
+long_cooldown = 150
+damage = 2
+min_range = 50
+attack_anim_speed = 3.0
+projectile_spread = 0.1
+constant_spread = true
+min_projectile_scale = 0.7
+forward_spawn_offset = 10.0
+use_transform_offset = true
+
+[node name="AttackBehaviorMeca" type="Node2D" parent="AttackBehavior" index="2"]
+position = Vector2( 20, -30 )
+script = ExtResource( 3 )
+__meta__ = {
+"_editor_description_": ""
+}
+projectile_scene = ExtResource( 4 )
+projectile_speed = 600
+speed_change_after_each_projectile = -20
+cooldown = 0.0
+initial_cooldown = 15
+max_cd_randomization = 0
+long_cooldown_every_x_shoots = 2
+long_cooldown = 250
+min_range = 50
+attack_anim_speed = 3.0
+number_projectiles = 3
+projectile_spread = 0.1
+constant_spread = true
+min_projectile_scale = 0.7
+forward_spawn_offset = 10.0
+use_transform_offset = true
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]

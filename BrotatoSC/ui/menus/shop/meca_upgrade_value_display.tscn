@@ -1,0 +1,35 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://ui/menus/shop/meca_upgrade_value_display.gd" type="Script" id=1]
+[ext_resource path="res://items/materials/meca_part_ui.png" type="Texture" id=2]
+
+[node name="MecaUpgradeValueDisplay" type="HBoxContainer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+custom_constants/separation = 2
+alignment = 1
+script = ExtResource( 1 )
+
+[node name="TextLabel" type="Label" parent="."]
+margin_right = 1.0
+margin_bottom = 14.0
+mouse_filter = 2
+size_flags_vertical = 6
+
+[node name="MecaPartsIcon" type="TextureRect" parent="."]
+margin_left = 3.0
+margin_right = 3.0
+margin_bottom = 14.0
+mouse_filter = 2
+size_flags_vertical = 4
+texture = ExtResource( 2 )
+expand = true
+stretch_mode = 6
+
+[node name="EndLabel" type="Label" parent="."]
+margin_left = 5.0
+margin_right = 6.0
+margin_bottom = 14.0
+mouse_filter = 2
+size_flags_vertical = 6

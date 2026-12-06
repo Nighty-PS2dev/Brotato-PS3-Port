@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://effect_behaviors/scenes/dig_site_scene_effect_behavior.gd" type="Script" id=1]
+[ext_resource path="res://entities/gpe/dig_site/dig_site.tscn" type="PackedScene" id=2]
+
+[node name="DigSiteSceneEffectBehavior" type="Node"]
+script = ExtResource( 1 )
+dig_site_scene = ExtResource( 2 )
