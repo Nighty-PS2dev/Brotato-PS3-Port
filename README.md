@@ -1,3 +1,8 @@
+# Brotato-PS3-Port
+Es un port de brotato en su ultima version con sus dlc incluidos para PS3
+
+## Estado del port nativo actual
+
 # Brotato PS3 base-game slice
 
 This is a native C++ PSL1GHT slice for a 1280x720 PS3 display. It now runs three short Crash Zone waves using the base wave durations and spawn groups, awards gold and XP from pickups, opens level-up choices, and shows a between-wave shop. The shop uses original base-game Coffee, Helmet, and Cake icons; purchase costs and effects use their base item values in a simplified single-player economy. The title artwork, animated potato, Baby Aliens and Chasers, pistol, projectiles, and materials are decoded from PNGs with PSL1GHT's PNGDEC module.
