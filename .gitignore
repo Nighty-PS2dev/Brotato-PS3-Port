@@ -1,0 +1,10 @@
+/build/
+/.asset-work/
+/brotato_ps3.elf
+/brotato_ps3.elf.map
+/brotato_ps3.self
+/brotato_ps3.pkg
+*.pkg
+*.self
+/content/ICON0.PNG
+/content/USRDIR/assets/base/
